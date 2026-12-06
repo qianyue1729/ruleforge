@@ -518,6 +518,7 @@
 
   async function sendAction(actionPayload, fxMeta) {
     if (busy || !gameId) return;
+    hideTip();
     busy = true;
     selectedHandIndex = null;
     prevState = state ? JSON.parse(JSON.stringify(state)) : null;
@@ -736,8 +737,14 @@
     }
   }
 
+  function hideTip() {
+    const tip = document.getElementById("adTip");
+    if (tip) tip.classList.remove("show");
+  }
+
   function renderAll() {
     if (!state) return;
+    hideTip();
     syncModeButtons();
     syncPaceButtons();
     renderActMapAndRelics();
@@ -2110,10 +2117,17 @@
     });
     document.addEventListener("mousemove", (e) => {
       if (!tip.classList.contains("show")) return;
+      /* Fengshen 2.0 fix: re-rendered/destroyed targets never fire mouseout -> hide when nothing tip-able is under the cursor */
+      if (!e.target.closest || !e.target.closest("[data-tip-title]")) {
+        tip.classList.remove("show");
+        return;
+      }
       const clampedX = Math.max(145, Math.min(window.innerWidth - 145, e.clientX));
       tip.style.left = clampedX + "px";
       tip.style.top = e.clientY + "px";
     });
+    document.addEventListener("click", () => tip.classList.remove("show"), true);
+    document.addEventListener("keydown", () => tip.classList.remove("show"), true);
     document.addEventListener("mouseout", (e) => {
       const target = e.target.closest("[data-tip-title]");
       if (target && !target.contains(e.relatedTarget)) {
