@@ -88,7 +88,17 @@
     treasure_chime: "treasure_burst",
     fire_roar: "fire_hood",
     curse_whisper: "curse_mist",
-    law_chime: "law_pulse"
+    law_chime: "law_pulse",
+    water_splash: "water_surge",
+    sluice_chime: "sluice_ripple",
+    heat_wind: "drought_heat",
+    levee_thud: "levee_shield",
+    ship_bell: "ship_sail",
+    wind_gust: "monsoon_gust",
+    cannon_boom: "pirate_raid",
+    wax_seal: "customs_seal",
+    abacus_clack: "customs_seal",
+    coin_clink: "treasure_burst"
   };
 
   function play(cue) {
@@ -142,6 +152,38 @@
     } else if (c === "defeat_bell") {
       tone(ac, "sine", 196, 174, 0, 0.9, 0.16);
       tone(ac, "triangle", 293.66, 261.63, 0.1, 0.75, 0.08);
+    } else if (c === "water_surge") {
+      filteredNoise(ac, "bandpass", 520, 0.85, 0, 0.34, 0.18);
+      filteredNoise(ac, "highpass", 1800, 1.1, 0.06, 0.18, 0.09);
+      tone(ac, "sine", 240, 130, 0, 0.24, 0.08);
+    } else if (c === "sluice_ripple") {
+      filteredNoise(ac, "bandpass", 1150, 1.5, 0, 0.16, 0.09);
+      tone(ac, "sine", 659.25, 783.99, 0.02, 0.26, 0.085);
+      tone(ac, "sine", 987.77, 987.77, 0.07, 0.30, 0.06);
+    } else if (c === "drought_heat") {
+      filteredNoise(ac, "bandpass", 880, 1.3, 0, 0.32, 0.11);
+      tone(ac, "triangle", 260, 190, 0, 0.22, 0.07);
+    } else if (c === "levee_shield") {
+      tone(ac, "sine", 150, 62, 0, 0.24, 0.21);
+      tone(ac, "sine", 523.25, 523.25, 0.04, 0.30, 0.08);
+      tone(ac, "sine", 783.99, 783.99, 0.09, 0.34, 0.065);
+    } else if (c === "ship_sail") {
+      filteredNoise(ac, "bandpass", 920, 1.0, 0, 0.24, 0.12);
+      tone(ac, "sine", 880, 872, 0.03, 0.28, 0.075);
+      tone(ac, "sine", 1318.5, 1310, 0.09, 0.32, 0.055);
+    } else if (c === "monsoon_gust") {
+      filteredNoise(ac, "bandpass", 640, 1.6, 0, 0.42, 0.17);
+      filteredNoise(ac, "highpass", 2400, 0.9, 0.08, 0.28, 0.08);
+    } else if (c === "pirate_raid") {
+      tone(ac, "sine", 140, 42, 0, 0.32, 0.24);
+      filteredNoise(ac, "lowpass", 480, 0.8, 0, 0.28, 0.20);
+      tone(ac, "sawtooth", 960, 340, 0.05, 0.14, 0.07);
+    } else if (c === "customs_seal") {
+      // Crisp wooden abacus bead clacks + cinnabar wax-seal stamp thud
+      tone(ac, "triangle", 1520, 1180, 0, 0.035, 0.09);
+      tone(ac, "triangle", 1860, 1420, 0.045, 0.035, 0.08);
+      tone(ac, "sine", 190, 58, 0.09, 0.22, 0.22);
+      filteredNoise(ac, "lowpass", 520, 1.0, 0.09, 0.14, 0.13);
     }
   }
 

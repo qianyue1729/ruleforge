@@ -1,0 +1,29 @@
+{
+  "bundle": "portledger_web/py_bundle/portledger_bundle.zip",
+  "size_kb": 107.89,
+  "file_count": 19,
+  "evolved_included": true,
+  "causal_rows": 5,
+  "codex_ui_exported": true,
+  "files": [
+    "src/ruleforge_core/__init__.py",
+    "src/ruleforge_core/agent_loop.py",
+    "src/ruleforge_core/compiler.py",
+    "src/ruleforge_core/env.py",
+    "src/ruleforge_core/invariants.py",
+    "src/ruleforge_core/llm_client.py",
+    "src/ruleforge_core/mcp_gateway.py",
+    "src/ruleforge_core/spec_v2.py",
+    "src/ruleforge_core/veil.py",
+    "src/portledger/__init__.py",
+    "src/portledger/atlas.py",
+    "src/portledger/engine.py",
+    "src/portledger/env.py",
+    "src/portledger/models.py",
+    "src/portledger/policies.py",
+    "src/portledger/veil_spec.py",
+    "src/portledger/web_bridge.py",
+    "data/portledger/portledger_catalog.json",
+    "data/portledger/evolved_mechanics_v1.json"
+  ]
+}

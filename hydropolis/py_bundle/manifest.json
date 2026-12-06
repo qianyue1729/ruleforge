@@ -1,0 +1,29 @@
+{
+  "bundle": "hydropolis_web/py_bundle/hydropolis_bundle.zip",
+  "size_kb": 103.94,
+  "file_count": 19,
+  "evolved_included": true,
+  "causal_rows": 5,
+  "codex_ui_exported": true,
+  "files": [
+    "src/ruleforge_core/__init__.py",
+    "src/ruleforge_core/agent_loop.py",
+    "src/ruleforge_core/compiler.py",
+    "src/ruleforge_core/env.py",
+    "src/ruleforge_core/invariants.py",
+    "src/ruleforge_core/llm_client.py",
+    "src/ruleforge_core/mcp_gateway.py",
+    "src/ruleforge_core/spec_v2.py",
+    "src/ruleforge_core/veil.py",
+    "src/hydropolis/__init__.py",
+    "src/hydropolis/atlas.py",
+    "src/hydropolis/engine.py",
+    "src/hydropolis/env.py",
+    "src/hydropolis/models.py",
+    "src/hydropolis/policies.py",
+    "src/hydropolis/veil_spec.py",
+    "src/hydropolis/web_bridge.py",
+    "data/hydropolis/hydropolis_catalog.json",
+    "data/hydropolis/evolved_mechanics_v1.json"
+  ]
+}

@@ -8,6 +8,8 @@
      - controller.burst(preset, x, y, opts)
          presets: 'sword_slash' | 'lightning_whip' | 'seal_slam' | 'banner_ward'
                   | 'treasure_burst' | 'fire_hood' | 'curse_mist' | 'law_pulse'
+                  | 'water_surge' | 'sluice_ripple' | 'drought_heat' | 'levee_shield'
+                  | 'ship_sail' | 'monsoon_gust' | 'pirate_raid' | 'customs_seal'
      - controller.playCardTrail(fromRect, toRect, opts)
      - controller.floatNumber(x, y, text, tone)
      - controller.screenShake(dx, dy, durationMs)
@@ -26,6 +28,10 @@
     gold: "#c7963e",
     goldBright: "#f3d286",
     indigo: "#2c528c",
+    azurite: "#1d5f8a",
+    foam: "#e3f4f6",
+    verdigris: "#1b8a7a",
+    sand: "#d49b4b",
     ink: "#1c1917",
     paper: "#fffdf9"
   };
@@ -69,6 +75,7 @@
     const trails = [];
     const floats = [];
     const ambient = [];
+    const stamps = [];
 
     function initAmbient() {
       ambient.length = 0;
@@ -214,6 +221,79 @@
         rings.push({ x, y, r0: 18, r1: Math.max(width, height) * 0.46, color: MINERAL.celadon, width: 4, age: 0, life: 0.65, oct: true });
         rings.push({ x, y, r0: 10, r1: Math.max(width, height) * 0.34, color: MINERAL.gold, width: 2.5, age: 0, life: 0.55 });
         spawnSparks(x, y, 24, [MINERAL.celadonGlow, MINERAL.goldBright], 80, 260, 2, 4.5, 0.6);
+      } else if (p === "water_surge") {
+        // Rushing Qinglv azurite wave arcs + splashing foam droplets
+        slashes.push({ x: x - 10, y, angle: -0.25, radius: 68 * scale, color: MINERAL.azurite, core: MINERAL.foam, age: 0, life: 0.42 });
+        slashes.push({ x: x + 12, y: y + 8, angle: 0.35, radius: 52 * scale, color: MINERAL.verdigris, core: MINERAL.foam, age: 0, life: 0.36 });
+        rings.push({ x, y, r0: 12, r1: 86 * scale, color: MINERAL.azurite, width: 4, age: 0, life: 0.48, double: true });
+        spawnSparks(x, y, 26, [MINERAL.azurite, MINERAL.verdigris, MINERAL.foam], 70, 230, 2, 4.8, 0.54);
+        screenShake(4, 2.5, 160);
+      } else if (p === "sluice_ripple") {
+        // Concentric celadon water ripples + shimmering droplet diamonds
+        rings.push({ x, y, r0: 8, r1: 72 * scale, color: MINERAL.verdigris, width: 3.2, age: 0, life: 0.56, double: true });
+        rings.push({ x, y, r0: 4, r1: 48 * scale, color: MINERAL.foam, width: 2, age: 0, life: 0.44 });
+        spawnSparks(x, y, 16, [MINERAL.verdigris, MINERAL.foam, MINERAL.goldBright], 35, 130, 1.8, 3.8, 0.50);
+      } else if (p === "drought_heat") {
+        // Shimmering sandstone-ochre heatwave rings + rising dry dust motes
+        rings.push({ x, y, r0: 14, r1: 84 * scale, color: MINERAL.sand, width: 3.5, age: 0, life: 0.58 });
+        rings.push({ x, y, r0: 8, r1: 58 * scale, color: MINERAL.cinnabarGlow, width: 2.2, age: 0, life: 0.48 });
+        for (let i = 0; i < 20; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 24 + Math.random() * 95;
+          particles.push({
+            x: x + (Math.random() - 0.5) * 38,
+            y: y + (Math.random() - 0.5) * 20,
+            vx: Math.cos(ang) * spd * 0.6,
+            vy: -40 - Math.random() * 90,
+            drag: 0.95,
+            gravity: -24,
+            r: 2.4 + Math.random() * 4.2,
+            color: i % 3 === 0 ? MINERAL.cinnabarGlow : MINERAL.sand,
+            age: 0,
+            life: 0.58 + Math.random() * 0.25,
+            shape: "mist"
+          });
+        }
+      } else if (p === "levee_shield") {
+        // Solid stone embankment octagonal ward + golden-jade mortar sparks
+        rings.push({ x, y, r0: 16, r1: 82 * scale, color: MINERAL.gold, width: 4.5, age: 0, life: 0.50, oct: true });
+        rings.push({ x, y, r0: 10, r1: 62 * scale, color: MINERAL.celadon, width: 2.6, age: 0, life: 0.44, oct: true });
+        spawnSparks(x, y, 20, [MINERAL.gold, MINERAL.goldBright, MINERAL.celadonGlow], 50, 165, 2.2, 4.4, 0.52);
+      } else if (p === "ship_sail") {
+        // Compass-rose wake ripples + billowing gold/azurite wind streaks
+        rings.push({ x, y, r0: 10, r1: 66 * scale, color: MINERAL.azurite, width: 3, age: 0, life: 0.48 });
+        slashes.push({ x, y: y - 10, angle: -0.35, radius: 56 * scale, color: MINERAL.gold, core: MINERAL.paper, age: 0, life: 0.36 });
+        spawnSparks(x, y, 18, [MINERAL.foam, MINERAL.goldBright, MINERAL.azurite], 55, 175, 1.8, 4, 0.50);
+      } else if (p === "monsoon_gust") {
+        // Diagonal monsoon shear ribbons across sea chart + rain streaks
+        for (let b = 0; b < 4; b++) {
+          const sy = y + (b - 1.5) * 28;
+          const pts = [];
+          for (let s = 0; s <= 5; s++) {
+            const u = s / 5;
+            pts.push({
+              x: x - 110 * scale + u * 220 * scale,
+              y: sy + u * 48 * scale + Math.sin(u * Math.PI * 2 + b) * 10
+            });
+          }
+          bolts.push({ pts, color: MINERAL.foam, glow: MINERAL.azurite, age: 0, life: 0.44 });
+        }
+        spawnSparks(x, y, 22, [MINERAL.azurite, MINERAL.foam, MINERAL.indigo], 110, 260, 1.8, 3.6, 0.48);
+        screenShake(4.5, 2, 170);
+      } else if (p === "pirate_raid") {
+        // Crimson cutlass cross-slash + cannon smoke puffs + burning embers
+        slashes.push({ x, y, angle: -0.75, radius: 60 * scale, color: MINERAL.cinnabar, core: MINERAL.goldBright, age: 0, life: 0.32 });
+        slashes.push({ x, y, angle: 0.75, radius: 54 * scale, color: MINERAL.ink, core: MINERAL.cinnabarGlow, age: 0, life: 0.30 });
+        rings.push({ x, y, r0: 10, r1: 80 * scale, color: MINERAL.cinnabar, width: 4, age: 0, life: 0.40 });
+        spawnSparks(x, y, 24, [MINERAL.cinnabar, MINERAL.goldBright, MINERAL.ink], 85, 265, 2.2, 5, 0.52);
+        hitStop(46);
+        screenShake(7, 3.5, 200);
+      } else if (p === "customs_seal") {
+        // Crisp cinnabar Ming customs square chop stamp impact + brass sparks
+        stamps.push({ x, y, size: 54 * scale, color: MINERAL.cinnabar, label: (burstOpts && burstOpts.label) || "市舶印", age: 0, life: 0.62 });
+        rings.push({ x, y, r0: 14, r1: 76 * scale, color: MINERAL.gold, width: 3.4, age: 0, life: 0.42 });
+        spawnSparks(x, y, 20, [MINERAL.cinnabar, MINERAL.goldBright, MINERAL.gold], 60, 195, 2, 4.2, 0.48);
+        hitStop(36);
       }
     }
 
@@ -445,7 +525,36 @@
         ctx.restore();
       }
 
-      // 7. Calligraphic floating damage / block numbers
+      // 7. Cinnabar imperial chop stamps (customs_seal)
+      for (let i = stamps.length - 1; i >= 0; i--) {
+        const st = stamps[i];
+        st.age += dt;
+        const t = st.age / st.life;
+        if (t >= 1) { stamps.splice(i, 1); continue; }
+        const sc = t < 0.16 ? 1.45 - (t / 0.16) * 0.45 : 1 + t * 0.06;
+        const alpha = t > 0.62 ? Math.max(0, (1 - t) / 0.38) : 0.92;
+        const half = st.size * 0.5;
+        ctx.save();
+        ctx.translate(st.x, st.y);
+        ctx.scale(sc, sc);
+        ctx.rotate(-0.07);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = "rgba(255, 250, 244, 0.85)";
+        ctx.fillRect(-half, -half, st.size, st.size);
+        ctx.strokeStyle = st.color;
+        ctx.lineWidth = 3.2;
+        ctx.strokeRect(-half, -half, st.size, st.size);
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(-half + 4, -half + 4, st.size - 8, st.size - 8);
+        ctx.fillStyle = st.color;
+        ctx.font = `700 ${Math.round(st.size * 0.27)}px "Ma Shan Zheng", "Kalam", serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(st.label, 0, 1);
+        ctx.restore();
+      }
+
+      // 8. Calligraphic floating damage / block numbers
       for (let i = floats.length - 1; i >= 0; i--) {
         const fl = floats[i];
         fl.age += dt;

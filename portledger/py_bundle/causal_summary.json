@@ -1,0 +1,117 @@
+{
+  "llm_model": "glm-5.3-flash",
+  "seed_partitions": {
+    "S_train_live": "12000..12999",
+    "S_train_mc": "22000..22499 (N=500)",
+    "S_test_live": "52000..52008 (N=9)",
+    "S_test_mc": "62000..62499 (N=500)"
+  },
+  "demo_contrast_seeds": [
+    62001,
+    62051,
+    62053,
+    62067,
+    62083
+  ],
+  "rows": [
+    {
+      "key": "B0",
+      "label_en": "Baseline M0 (B0)",
+      "label_zh": "基线 M0 (B0)",
+      "verbs": 10,
+      "collapse_rate": 0.408,
+      "exploit_rate": 0.564,
+      "mean_nfo": 0.6756,
+      "skill_ceiling": 0.5589,
+      "violations": 0,
+      "highlight": false,
+      "warn": false
+    },
+    {
+      "key": "B1-BestOfN",
+      "label_en": "B1-BestOfN",
+      "label_zh": "B1-BestOfN",
+      "verbs": 11,
+      "collapse_rate": 0.258,
+      "exploit_rate": 0.564,
+      "mean_nfo": 0.7631,
+      "skill_ceiling": 0.6577,
+      "violations": 0,
+      "highlight": false,
+      "warn": false
+    },
+    {
+      "key": "B2b-TelemetryEvoQD",
+      "label_en": "B2b-TelemetryEvoQD",
+      "label_zh": "B2b-TelemetryEvoQD",
+      "verbs": 11,
+      "collapse_rate": 0.288,
+      "exploit_rate": 0.0,
+      "mean_nfo": 0.7397,
+      "skill_ceiling": 0.6279,
+      "violations": 0,
+      "highlight": false,
+      "warn": false
+    },
+    {
+      "key": "E3c",
+      "label_en": "E3c (Bypass Gate 3)",
+      "label_zh": "E3c（跳过 Gate 3）",
+      "verbs": 11,
+      "collapse_rate": 0.286,
+      "exploit_rate": 1.0,
+      "mean_nfo": 0.7398,
+      "skill_ceiling": 0.6373,
+      "violations": 0,
+      "highlight": false,
+      "warn": true
+    },
+    {
+      "key": "Ours-Auto-4R",
+      "label_en": "RuleForge Evolved M*",
+      "label_zh": "RuleForge 演化版 M*",
+      "verbs": 11,
+      "collapse_rate": 0.26,
+      "exploit_rate": 0.272,
+      "mean_nfo": 0.7545,
+      "skill_ceiling": 0.6374,
+      "violations": 0,
+      "highlight": true,
+      "warn": false
+    }
+  ],
+  "stats_vs_b0": {
+    "mpb_diff_ci": {
+      "mean_diff": -0.1097,
+      "ci_lo": -0.1297,
+      "ci_hi": -0.0886
+    },
+    "nfo_diff_ci": {
+      "mean_diff": 0.0789,
+      "ci_lo": 0.0611,
+      "ci_hi": 0.0968
+    },
+    "collapse_diff_ci": {
+      "mean_diff": -0.148,
+      "ci_lo": -0.184,
+      "ci_hi": -0.112
+    },
+    "collapse_mcnemar": {
+      "b0_only_collapse": 82,
+      "cand_only_collapse": 8,
+      "p_value": 0.0
+    },
+    "exploit_diff_ci": {
+      "mean_diff": -0.292,
+      "ci_lo": -0.334,
+      "ci_hi": -0.252
+    },
+    "exploit_mcnemar": {
+      "b0_only_exploit": 149,
+      "cand_only_exploit": 3,
+      "p_value": 0.0
+    },
+    "live_mpb_perm_p": 0.09375,
+    "live_nur_perm_p": 0.1875
+  }
+}

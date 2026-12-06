@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>安澜水城 · 治水舆图 (HydroPolis) — RuleForge 零服务器水利守恒沙箱</title>
+  <meta
+    name="description"
+    content="安澜水城 (HydroPolis): RuleForge 第三款跨品类零战斗水利沙箱。基于《河防通议》《河防一览》《农政全书》水利原典与纯浏览器 Pyodide WASM，同种子对比基线 M0 与演化版 M*。"
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%231e4b6e'/%3E%3Cpath d='M6 21q6-6 12 0t12 0M6 27q6-6 12 0t12 0' stroke='%23f8f4ea' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='18' cy='11' r='3.5' fill='%23b8860b'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Kalam:wght@400;700&family=Ma+Shan+Zheng&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css?v=2" />
+</head>
+<body>
+  <div class="rf-tip" id="rfTip" role="tooltip"></div>
+  <div class="toast-banner" id="toastBanner" role="alert" aria-live="assertive"></div>
+
+  <!-- Pyodide Cold-Boot Overlay -->
+  <div class="boot-overlay" id="bootOverlay" role="status" aria-live="polite">
+    <div class="boot-card">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <rect x="4" y="4" width="40" height="40" rx="10" fill="#eef6f4" stroke="#1e4b6e" stroke-width="2.4" />
+        <path d="M10 27q7-7 14 0t14 0M10 34q7-7 14 0t14 0" stroke="#2f6f62" stroke-width="2.6" stroke-linecap="round" />
+        <circle cx="24" cy="15" r="4.2" fill="#b8860b" />
+      </svg>
+      <h1>安澜水城 · 治水舆图</h1>
+      <p id="bootSubtitle">正在唤醒零战斗水利流图守恒沙箱（ΔV_in − ΔV_out = ΔS · $0/季）...</p>
+      <div class="boot-bar"><div class="boot-bar-fill" id="bootBarFill"></div></div>
+      <div class="boot-stage" id="bootStageText">正在初始化 Pyodide WebAssembly 运行时...</div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- 1. TOP BAR -->
+    <header class="topbar">
+      <div class="brand-group">
+        <a class="back-home" href="../" data-i18n="back_home">← 返回 RuleForge</a>
+        <div class="brand-seal">
+          <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="32" height="32" rx="8" fill="#f8f4ea" stroke="#1e4b6e" stroke-width="2.2" />
+            <path d="M8 20q5-5 10 0t10 0M8 26q5-5 10 0t10 0" stroke="#2f6f62" stroke-width="2.2" stroke-linecap="round" />
+            <circle cx="18" cy="11" r="3" fill="#b8860b" />
+          </svg>
+          <span class="brand-title" data-i18n="brand_title">安澜水城</span>
+          <span class="brand-sub" data-i18n="wasm_pill">$0/季 WASM</span>
+        </div>
+      </div>
+
+      <div class="ab-cluster">
+        <div class="mode-switch" role="radiogroup" aria-label="RuleForge Evolution Mode">
+          <button type="button" class="mode-btn m0" id="btnModeM0" data-mode="baseline" role="radio" aria-checked="false">
+            <span class="m-dot"></span>
+            <span data-i18n="mode_m0">基线 M0 (演化前)</span>
+          </button>
+          <button type="button" class="mode-btn mstar active" id="btnModeMStar" data-mode="evolved" role="radio" aria-checked="true">
+            <span class="m-dot"></span>
+            <span data-i18n="mode_mstar">演化版 M* (RuleForge)</span>
+          </button>
+        </div>
+
+        <div class="seed-box">
+          <span data-i18n="seed_lbl">种子</span>
+          <input type="number" id="seedInput" value="63149" min="1" max="999999" aria-label="Run Seed" />
+          <button type="button" class="icon-pill-btn" id="btnReplaySeed" data-i18n="btn_replay">重开</button>
+          <button type="button" class="icon-pill-btn" id="btnRandomSeed" data-i18n="btn_rand">新种子</button>
+        </div>
+      </div>
+
+      <div class="top-tools">
+        <button type="button" class="tool-btn rules-btn" id="btnOpenRules">
+          <span data-i18n="btn_rules">演化法则</span>
+          <span class="badge-num" id="rulesCountBadge">0</span>
+        </button>
+        <button type="button" class="tool-btn codex-btn" id="btnOpenCodex">
+          <span data-i18n="btn_codex">治水考据</span>
+        </button>
+        <button type="button" class="tool-btn byok-btn" id="btnOpenByok">
+          <span data-i18n="btn_byok">BYOK 河督</span>
+        </button>
+        <button type="button" class="mute-btn" id="btnMuteToggle" title="音效开关 / Toggle SFX" aria-label="Toggle Sound" aria-pressed="false"></button>
+        <button type="button" class="lang-btn" id="btnLangToggle" title="Switch 中文 / EN">EN</button>
+      </div>
+    </header>
+
+    <!-- 2. SEASON & HYDROLOGY CONSERVATION STRIP -->
+    <section class="status-strip" aria-label="Basin Telemetry">
+      <div class="pace-switch" role="radiogroup" aria-label="Simulation Pace">
+        <button type="button" class="pace-btn active" id="btnPaceExpress" data-pace="express" role="radio" aria-checked="true" data-i18n="pace_express">6季快闪</button>
+        <button type="button" class="pace-btn" id="btnPaceStandard" data-pace="standard" role="radio" aria-checked="false" data-i18n="pace_standard">12季完整</button>
+      </div>
+      <div class="season-stepper" id="seasonStepper"></div>
+      <div class="kpi-pills" id="hydroKpiPills">
+        <span class="kpi-pill teal" id="kpiMassBal">ΔV_in−ΔV_out=ΔS</span>
+        <span class="kpi-pill gold" id="kpiTreasury">国库 --</span>
+        <span class="kpi-pill red" id="kpiHoarder">囤水势 --</span>
+      </div>
+      <div class="turn-meta" id="turnMetaBadge">第 1 季 · 行动 2/2</div>
+    </section>
+
+    <!-- 3. SONG-MING BLUE-GREEN HYDRAULIC BASIN STAGE -->
+    <main class="basin-stage" id="basinStage">
+      <!-- Left/Center: Interactive Flow-Graph Basin Map (100% unobstructed landmark canvas) -->
+      <div class="basin-map-col" id="basinMapCol">
+        <canvas id="vfxCanvas" class="vfx-canvas" aria-hidden="true"></canvas>
+        <span class="arena-corner-mark tl" id="arenaRuleTag">RULEFORGE · EVOLVED M*</span>
+        <span class="arena-corner-mark tr" id="arenaSeedTag">SEED #63149 · MASS CONSERVED</span>
+        <svg class="flow-links-svg" id="flowLinksSvg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="basin-nodes-layer" id="basinNodesLayer"></div>
+      </div>
+
+      <!-- Right: Frosted Xuan Hydrology Chronicle & Compiled Laws -->
+      <aside class="side-hud" id="sideHud">
+        <div class="mode-callout evolved" id="modeCallout">
+          <span id="modeCalloutTitle">演化版 M* 治水法则生效中</span>
+          <span id="modeCalloutBadge">I1–I6: 0 违例</span>
+        </div>
+
+        <div class="forecast-box" id="forecastBox">
+          <div class="box-kicker">
+            <span data-i18n="forecast_lbl">水情预报 &amp; 豪右囤水</span>
+            <span id="seasonClimateTag">--</span>
+          </div>
+          <div class="forecast-body" id="forecastBody">--</div>
+        </div>
+
+        <div class="laws-box">
+          <div class="box-kicker">
+            <span data-i18n="laws_kicker">RuleForge 编译水政法则</span>
+            <span id="lawsCountHint"></span>
+          </div>
+          <div class="laws-list-inline" id="activeLawsInline"></div>
+        </div>
+
+        <div class="chronicle-log" id="chronicleLog" aria-live="polite"></div>
+      </aside>
+    </main>
+
+    <!-- 4. BOTTOM HYDRAULIC DECREE DOCK -->
+    <section class="command-dock" aria-label="Hydraulic Policy Deck">
+      <div class="dock-side">
+        <div class="ap-orb" id="apOrb">
+          <span class="ap-val" id="apVal">2/2</span>
+          <span class="ap-lbl" data-i18n="ap_lbl">政令</span>
+        </div>
+        <div class="target-chip" id="selectedNodeChip" data-i18n="target_all">全流域</div>
+      </div>
+
+      <div class="policy-deck" id="policyDeck" aria-label="Hydraulic Decrees"></div>
+
+      <div class="dock-side">
+        <button type="button" class="end-turn-btn" id="btnEndSeason">
+          <span data-i18n="btn_end_season">推进下季</span>
+          <small>[E]</small>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL: Run Complete Summary -->
+  <div class="modal-backdrop" id="summaryModal" role="dialog" aria-modal="true" aria-labelledby="summaryTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <h2 id="summaryTitle">治水周期结束</h2>
+          <p id="summarySub"></p>
+        </div>
+        <button type="button" class="close-x" id="btnCloseSummary" aria-label="Close">×</button>
+      </div>
+      <div class="summary-kpis" id="summaryKpis"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="btnSummaryNewSeed" data-i18n="sum_new_seed">开启新随机种子</button>
+        <button type="button" class="btn-primary" id="btnSummarySwitchMode">用同种子切换对比 M0 / M*</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: BYOK Civic Hydrology Advisor -->
+  <div class="modal-backdrop" id="byokModal" role="dialog" aria-modal="true" aria-labelledby="byokModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <h2 id="byokModalTitle" data-i18n="byok_title">BYOK 个人大模型治水参赞</h2>
+          <p data-i18n="byok_sub">可选客户端大模型建议，所有治水政令强制经过确定性合法投影 Π_legal(u_LLM) 校验。</p>
+        </div>
+        <button type="button" class="close-x" id="btnCloseByok" aria-label="Close">×</button>
+      </div>
+      <div class="byok-notice" data-i18n="byok_notice">
+        隐私与防作弊承诺：API Key 仅保存在本机浏览器 localStorage，直接由浏览器发往所选厂商接口，绝不经过 RuleForge 服务器；所有建议经 Pyodide 内 Python Π_legal(u_LLM) 投影校验。
+      </div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="byokPreset" data-i18n="byok_preset">模型厂商预设</label>
+          <select id="byokPreset">
+            <option value="zhipu">Zhipu GLM (open.bigmodel.cn)</option>
+            <option value="deepseek">DeepSeek (api.deepseek.com)</option>
+            <option value="openai">OpenAI (api.openai.com)</option>
+            <option value="custom">Custom OpenAI-Compatible</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="byokModel" data-i18n="byok_model">模型名称</label>
+          <input type="text" id="byokModel" value="glm-4-flash" />
+        </div>
+        <div class="form-field full">
+          <label for="byokBaseUrl" data-i18n="byok_url">Chat Completions 接口地址</label>
+          <input type="url" id="byokBaseUrl" value="https://open.bigmodel.cn/api/paas/v4/chat/completions" />
+        </div>
+        <div class="form-field full">
+          <label for="byokApiKey" data-i18n="byok_key">API Key（仅存本机浏览器）</label>
+          <input type="password" id="byokApiKey" placeholder="sk-... (optional)" autocomplete="off" />
+        </div>
+      </div>
+      <div class="modal-actions" style="justify-content:space-between">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn-secondary" id="btnByokClear" data-i18n="byok_clear">清除密钥</button>
+          <button type="button" class="btn-secondary" id="btnByokSave" data-i18n="byok_save">本地保存</button>
+          <button type="button" class="btn-secondary" id="btnByokTestGuard" data-i18n="byok_test_guard">测试 Π_legal 防作弊</button>
+        </div>
+        <button type="button" class="btn-primary" id="btnByokAsk" data-i18n="byok_ask">询问河督（Π_legal 校验）</button>
+      </div>
+      <div class="advisor-output" id="advisorOutput"></div>
+    </div>
+  </div>
+
+  <!-- DRAWER: Dual-Tab Evolved Rules & Hydraulic Corpus Codex -->
+  <div class="drawer-backdrop" id="rulesDrawer" role="dialog" aria-modal="true" aria-labelledby="rulesDrawerTitle">
+    <div class="drawer-panel">
+      <div class="modal-head" style="margin-bottom:8px;padding-bottom:10px">
+        <div>
+          <h2 id="rulesDrawerTitle" data-i18n="rules_title">RuleForge 水政法则与治水典籍</h2>
+          <p data-i18n="rules_sub">查看 Phase C 500 局守恒铁闸编译法则，与《河防通议》《河防一览》《农政全书》原典考据。</p>
+        </div>
+        <button type="button" class="close-x" id="btnCloseRules" aria-label="Close">×</button>
+      </div>
+
+      <div class="drawer-tabs" role="tablist">
+        <button type="button" class="drawer-tab active" id="tabBtnLaws" data-drawer-tab="laws" role="tab" aria-selected="true" data-i18n="tab_laws">演化法则 · Gate 3</button>
+        <button type="button" class="drawer-tab" id="tabBtnCodex" data-drawer-tab="codex" role="tab" aria-selected="false" data-i18n="tab_codex">治水典籍 · 原典考据</button>
+      </div>
+
+      <div class="drawer-pane active" id="paneLaws">
+        <div id="rulesGate3Summary"></div>
+        <div class="probe-card">
+          <div class="probe-head">
+            <strong data-i18n="probe_title">实时豪右囤水套利红队探针</strong>
+            <button type="button" class="icon-pill-btn" id="btnRunProbe" data-i18n="probe_btn">在当前规则下运行探针</button>
+          </div>
+          <div class="contrast-seed-bar" id="contrastSeedBar"></div>
+          <p class="probe-sub" id="probeResultText" data-i18n="probe_hint">实测当前规则（基线 M0 vs 演化版 M*）下，豪右囤水套利能否吸干流域水库。</p>
+        </div>
+        <div id="rulesLawList" style="display:flex;flex-direction:column;gap:10px"></div>
+      </div>
+
+      <div class="drawer-pane" id="paneCodex">
+        <div id="codexStatsGrid" class="codex-kpis"></div>
+        <div id="codexFilterBar" class="codex-filters"></div>
+        <div id="codexEntryList" class="codex-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./ruleforge_vfx.js?v=2"></script>
+  <script src="./ruleforge_sfx.js?v=2"></script>
+  <script src="./art.js?v=2"></script>
+  <script src="./app.js?v=2"></script>
+</body>
+</html>
