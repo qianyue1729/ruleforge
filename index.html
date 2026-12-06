@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RuleForge — From Agent Harness to Living Worlds</title>
+  <meta
+    name="description"
+    content="RuleForge: Minimalist hand-drawn technical preview of Harness-native 1:1 historical sandbox modeling (10M+ chars) and compile-time multi-agent rule self-evolution."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%231e2229'/%3E%3Cpath d='M10 26V10h9.5c3.5 0 5.5 1.8 5.5 4.8 0 2.3-1.3 3.9-3.6 4.4L26 26h-4.2l-4-6.2H14V26h-4zm4-9.5h5c1.5 0 2.4-.7 2.4-1.8s-.9-1.8-2.4-1.8h-5v3.6z' fill='%23faf7f0'/%3E%3Crect x='25' y='25' width='7' height='7' rx='2' fill='%23c83b31'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Kalam:wght@400;700&family=Ma+Shan+Zheng&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css?v=3" />
+</head>
+<body>
+  <!-- Global Hand-Drawn Sketch Filters & Mineral Hatch Patterns -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <defs>
+      <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.038" numOctaves="2" seed="17" result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="1.7" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="rough2" filterUnits="userSpaceOnUse" x="-140" y="-90" width="1260" height="560">
+        <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="9" result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <pattern id="hatchOchre" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+        <rect width="7" height="7" fill="#fffdf9" />
+        <line x1="0" y1="0" x2="0" y2="7" stroke="#b47422" stroke-width="2" />
+      </pattern>
+      <pattern id="hatchRed" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+        <rect width="7" height="7" fill="#fff8f6" />
+        <line x1="0" y1="0" x2="0" y2="7" stroke="#c83b31" stroke-width="2.1" />
+      </pattern>
+      <pattern id="dotsSlate" width="5" height="5" patternUnits="userSpaceOnUse">
+        <rect width="5" height="5" fill="#fffdf9" />
+        <circle cx="2.2" cy="2.2" r="1.15" fill="#7c8492" />
+      </pattern>
+    </defs>
+  </svg>
+
+  <div class="rf-tip" id="rfTip" role="tooltip"></div>
+
+  <div class="w">
+    <!-- ======================================================================
+         1. MINIMAL TOP BAR & HAND-DRAWN CENTERED HERO (.landing)
+         ====================================================================== -->
+    <div class="landing">
+      <header class="top" id="top">
+        <a class="brand-top" href="#top" aria-label="RuleForge Home">
+          <!-- Hand-Drawn Cinnabar Seal + Ink R Monogram -->
+          <svg width="34" height="36" viewBox="0 0 38 40" fill="none" aria-hidden="true">
+            <rect x="3" y="4" width="32" height="32" rx="7" fill="#fffdf9" stroke="#1e2229" stroke-width="2.4" filter="url(#rough)" />
+            <path d="M12 29V11h8.5c3 0 5 1.7 5 4.4 0 2.4-1.5 4-4.2 4.4L26 29" stroke="#0f766e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)" />
+            <circle cx="29" cy="29" r="3.4" fill="#c83b31" />
+          </svg>
+          <span class="wordmark">RuleForge</span>
+        </a>
+
+        <div class="top-actions">
+          <!-- Minimal 6-Stage Master Plan Popover -->
+          <div class="aos" id="aosWrap">
+            <button class="aos-btn" id="aosBtn" type="button" aria-haspopup="true" aria-expanded="false">
+              <span class="aos-dots" aria-hidden="true">
+                <i style="background:#0f766e"></i>
+                <i style="background:#b47422"></i>
+                <i style="background:#c83b31"></i>
+              </span>
+              <span data-i18n="pop_btn">Master plan</span>
+              <svg class="aos-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+
+            <div class="aos-panel" id="aosPanel" role="menu">
+              <div class="aos-head">
+                <strong data-i18n="pop_head">RuleForge · Research to Studio</strong>
+                <span data-i18n="pop_sub">6-Stage Trajectory</span>
+              </div>
+              <div class="aos-scroll" id="aosList"></div>
+            </div>
+          </div>
+
+          <button class="lang-toggle" id="langToggle" type="button" title="Switch English / 中文">中文</button>
+          <a class="demo-chip" data-demo-link href="./demo/" target="_blank" rel="noopener">
+            <span class="dot-live" aria-hidden="true"></span>
+            <span data-i18n="nav_play">Live 3D Build</span>
+          </a>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-eyebrow" data-i18n="hero_kicker">Agent Harness Customization × 10M-Char Historical Sandbox</div>
+
+        <h1>
+          <span data-i18n="hero_l1">From Agent Harness to</span><br />
+          <span class="ink-accent">
+            <span data-i18n="hero_l2">Living Worlds</span>
+            <svg class="brush-underline" viewBox="0 0 420 28" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M 8 18 Q 130 6 240 15 T 412 12" />
+            </svg>
+          </span>
+        </h1>
+
+        <p class="sub" data-i18n="hero_sub"></p>
+
+        <div class="authors">
+          <strong data-i18n="hero_authors"></strong>
+          <span class="affil" data-i18n="hero_affil"></span>
+        </div>
+
+        <div class="hero-pills">
+          <span class="pill-sketch"><i style="background:#b47422"></i><span data-i18n="b1">10M+ Chars → 64 Tables</span></span>
+          <span class="pill-sketch"><i style="background:#2c528c"></i><span data-i18n="b2">8-Layer Harness 1:1 Map</span></span>
+          <span class="pill-sketch"><i style="background:#c83b31"></i><span data-i18n="b3">500-Game MC Ratchet</span></span>
+          <span class="pill-sketch"><i style="background:#0f766e"></i><span data-i18n="b4">$0/Turn WASM + BYOK</span></span>
+        </div>
+
+        <div class="resources">
+          <a class="resource" href="#harness-map">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <rect x="3" y="4" width="18" height="4" rx="1" /><rect x="3" y="10" width="18" height="4" rx="1" /><rect x="3" y="16" width="18" height="4" rx="1" />
+            </svg>
+            <span data-i18n="res_map">Harness 1:1 Map</span>
+          </a>
+          <a class="resource" href="#pillar-sandbox">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5z" /><path d="M8 7h8M8 11h6" />
+            </svg>
+            <span data-i18n="res_sandbox">10M Sandbox</span>
+          </a>
+          <a class="resource primary-link" data-demo-link href="./demo/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="6 4 20 12 6 20 6 4" />
+            </svg>
+            <span data-i18n="res_demo">Live 3D Demo</span>
+          </a>
+          <a class="resource aegis-link" data-aegis-link href="./aegisdeck/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l8 3.2v5.8c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6.2L12 3z" />
+              <circle cx="12" cy="12" r="2.2" />
+            </svg>
+            <span data-i18n="res_aegis">Play AegisDeck</span>
+          </a>
+          <a class="resource" href="#roadmap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="9" cy="8" r="3" /><circle cx="17" cy="9" r="2.5" /><path d="M3 20c0-3.5 3-5.5 6-5.5s6 2 6 5.5M14.5 14.8c2.2.3 4.5 1.8 4.5 5.2" />
+            </svg>
+            <span data-i18n="res_crowd">Crowd-Eval</span>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         2. SCROLL-PINNED 5-STAGE HAND-DRAWN STORYBOARD (#pin) — DUAL PILLARS
+         ====================================================================== -->
+    <section class="pin" id="pin" aria-label="The architecture, drawn">
+      <div class="pin-in">
+        <div class="sec-head">
+          <h2 class="sec-title"><span data-i18n="sec_comic">Two pillars, sketched in five frames</span></h2>
+        </div>
+
+        <svg id="comic" viewBox="0 0 980 356" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Shared Pencil Ground Line -->
+          <g filter="url(#rough2)">
+            <path d="M 24 308 Q 490 305 956 309" stroke="#1e2229" stroke-width="2.8" stroke-linecap="round" />
+          </g>
+
+          <!-- STAGE 0: Pillar 1 — 10M+ Chars Chronicles -> 1:1 Deterministic Sandbox -->
+          <g id="stage-0" class="stage-layer on" filter="url(#rough2)">
+            <!-- Left: Stack of Classical Scrolls -->
+            <g transform="translate(68 112)">
+              <rect x="0" y="96" width="196" height="44" rx="10" fill="#fffdf9" stroke="#b47422" stroke-width="2.4" />
+              <rect x="10" y="48" width="196" height="44" rx="10" fill="#fffdf9" stroke="#b47422" stroke-width="2.4" />
+              <rect x="4" y="0" width="196" height="44" rx="10" fill="#faf3df" stroke="#b47422" stroke-width="2.6" />
+              <text x="102" y="29" text-anchor="middle" font-family="Kalam, cursive" font-size="22" font-weight="700" fill="#b47422">10M+ Chars</text>
+              <text x="108" y="76" text-anchor="middle" font-family="Newsreader, serif" font-size="14" fill="#3a404b">Zizhi Tongjian · Wudai</text>
+              <text x="98" y="124" text-anchor="middle" font-family="Newsreader, serif" font-size="14" fill="#3a404b">Liao · Song · Shihuo Zhi</text>
+              <text x="100" y="172" text-anchor="middle" font-family="Kalam, cursive" font-size="20" fill="#676d78">impossible by hand</text>
+            </g>
+
+            <!-- Center: ZCode Modeling Funnel -->
+            <path class="draw-stroke" pathLength="1" d="M 284 184 Q 338 172 384 184" stroke="#b47422" stroke-width="3" stroke-linecap="round" />
+            <polygon points="380,177 392,184 380,191" fill="#b47422" />
+            <g transform="translate(396 124)">
+              <rect x="0" y="0" width="184" height="122" rx="14" fill="#fffdf9" stroke="#2c528c" stroke-width="2.6" />
+              <text x="92" y="34" text-anchor="middle" font-family="Kalam, cursive" font-size="24" font-weight="700" fill="#2c528c">ZCode Audit</text>
+              <text x="92" y="62" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#1e2229">A / B / C grading</text>
+              <text x="92" y="84" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#c83b31">cutoff: 954-02</text>
+              <text x="92" y="108" text-anchor="middle" font-family="Kalam, cursive" font-size="18" fill="#676d78">64 SQLite tables</text>
+            </g>
+
+            <path class="draw-stroke" pathLength="1" d="M 584 184 Q 634 172 678 184" stroke="#0f766e" stroke-width="3" stroke-linecap="round" />
+            <polygon points="674,177 686,184 674,191" fill="#0f766e" />
+
+            <!-- Right: 1:1 Hex Sandbox -->
+            <g transform="translate(692 98)">
+              <rect x="0" y="0" width="228" height="174" rx="14" fill="#f3faf8" stroke="#0f766e" stroke-width="2.8" />
+              <text x="114" y="34" text-anchor="middle" font-family="Kalam, cursive" font-size="25" font-weight="700" fill="#0f766e">1:1 World Sandbox</text>
+              <!-- Mini sketched hex trio -->
+              <polygon points="84,56 98,64 98,80 84,88 70,80 70,64" fill="#fffdf9" stroke="#0f766e" stroke-width="2" />
+              <polygon points="114,56 128,64 128,80 114,88 100,80 100,64" fill="#faf3df" stroke="#b47422" stroke-width="2" />
+              <polygon points="144,56 158,64 158,80 144,88 130,80 130,64" fill="#fffdf9" stroke="#0f766e" stroke-width="2" />
+              <text x="114" y="116" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#1e2229">48×34 · 1,632 hexes</text>
+              <text x="114" y="138" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#1e2229">32 cities · 46 disasters</text>
+              <text x="114" y="160" text-anchor="middle" font-family="Kalam, cursive" font-size="19" fill="#0f766e">3 currency zones · 41 corps</text>
+            </g>
+          </g>
+
+          <!-- STAGE 1: Agent Harness 1:1 Customization (AGENTS.md + MCP + Ledger) -->
+          <g id="stage-1" class="stage-layer" filter="url(#rough2)">
+            <!-- Left: Single AGENTS.md -->
+            <g transform="translate(54 114)">
+              <rect x="0" y="0" width="184" height="132" rx="12" fill="#fffdf9" stroke="#1e2229" stroke-width="2.6" />
+              <text x="92" y="36" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#2c528c">AGENTS.md</text>
+              <text x="92" y="58" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#676d78">CLAUDE.md · MCP</text>
+              <line x1="22" y1="74" x2="162" y2="74" stroke="#d4cec0" stroke-width="1.5" />
+              <text x="92" y="98" text-anchor="middle" font-family="Kalam, cursive" font-size="20" fill="#3a404b">standard harness</text>
+              <text x="92" y="120" text-anchor="middle" font-family="Kalam, cursive" font-size="18" fill="#676d78">(1 agent, fixed env)</text>
+            </g>
+
+            <!-- Split Arrows -->
+            <path class="draw-stroke" pathLength="1" d="M 244 156 Q 298 118 344 118" stroke="#c83b31" stroke-width="2.6" />
+            <path class="draw-stroke" pathLength="1" d="M 244 180 L 344 180" stroke="#c83b31" stroke-width="2.6" />
+            <path class="draw-stroke" pathLength="1" d="M 244 204 Q 298 242 344 242" stroke="#c83b31" stroke-width="2.6" />
+
+            <!-- Middle: 3 Conflicting Personas behind 954 Veil -->
+            <g transform="translate(352 72)">
+              <rect x="0" y="0" width="234" height="58" rx="10" fill="#fffdf9" stroke="#1e2229" stroke-width="2.2" />
+              <text x="117" y="26" text-anchor="middle" font-family="Kalam, cursive" font-size="21" font-weight="700" fill="#1e2229">3 Rival Sovereigns</text>
+              <text x="117" y="47" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.8" fill="#676d78">Chai Rong · Liu Chong · Li Jing</text>
+
+              <rect x="0" y="76" width="234" height="58" rx="10" fill="#fff8f6" stroke="#c83b31" stroke-width="2.2" />
+              <text x="117" y="102" text-anchor="middle" font-family="Kalam, cursive" font-size="21" font-weight="700" fill="#c83b31">Palace Guard Clique</text>
+              <text x="117" y="123" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.8" fill="#676d78">PAD_ROSTER · SKIM_TAX</text>
+
+              <rect x="0" y="152" width="234" height="58" rx="10" fill="#fffdf9" stroke="#b47422" stroke-width="2.2" />
+              <text x="117" y="178" text-anchor="middle" font-family="Kalam, cursive" font-size="21" font-weight="700" fill="#b47422">Zhaoyi Frontier Lord</text>
+              <text x="117" y="199" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.8" fill="#676d78">high autonomy (72) · petitions</text>
+            </g>
+
+            <!-- Right: MCP Gateway + ActorLedger -->
+            <path class="draw-stroke" pathLength="1" d="M 594 180 L 656 180" stroke="#0f766e" stroke-width="2.8" />
+            <polygon points="652,173 664,180 652,187" fill="#0f766e" />
+
+            <g transform="translate(670 90)">
+              <rect x="0" y="0" width="250" height="178" rx="14" fill="#f3faf8" stroke="#0f766e" stroke-width="2.6" />
+              <text x="125" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#0f766e">mcp_gateway.py</text>
+              <text x="125" y="64" text-anchor="middle" font-family="Newsreader, serif" font-size="14" fill="#1e2229">3-tier fog of war · &lt;=4 args</text>
+              <text x="125" y="88" text-anchor="middle" font-family="Newsreader, serif" font-size="14" fill="#1e2229">422 self-healing tool loop</text>
+              <line x1="24" y1="108" x2="226" y2="108" stroke="#b8dcd6" stroke-width="1.5" />
+              <text x="125" y="134" text-anchor="middle" font-family="Kalam, cursive" font-size="21" font-weight="700" fill="#2c528c">ActorLedger + Fast Loop</text>
+              <text x="125" y="160" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.2" fill="#0f766e">5.5–9× faster · 88% peak cache</text>
+            </g>
+          </g>
+
+          <!-- STAGE 2: Friction Under 954 Veil -> 0-AP Structured Petitions -->
+          <g id="stage-2" class="stage-layer" filter="url(#rough2)">
+            <!-- Temporal Veil Line -->
+            <line x1="258" y1="48" x2="258" y2="306" stroke="#2c528c" stroke-width="2.6" stroke-dasharray="8 6" />
+            <rect x="44" y="114" width="190" height="108" rx="12" fill="#f3f6fc" stroke="#2c528c" stroke-width="2.2" />
+            <text x="139" y="148" text-anchor="middle" font-family="Kalam, cursive" font-size="23" font-weight="700" fill="#2c528c">954-02 Veil</text>
+            <text x="139" y="176" text-anchor="middle" font-family="Newsreader, serif" font-size="13.5" fill="#3a404b">post-954 history</text>
+            <text x="139" y="198" text-anchor="middle" font-family="Newsreader, serif" font-size="13.5" fill="#3a404b">blocked by regex</text>
+
+            <!-- Worried Sovereign Character (Minimal Hand-Drawn Charm) -->
+            <g transform="translate(314 134)">
+              <rect x="0" y="0" width="154" height="172" rx="26" fill="#fffdf9" stroke="#1e2229" stroke-width="3" />
+              <path d="M 48 0 L 58 -22 L 77 -8 L 96 -22 L 106 0" stroke="#1e2229" stroke-width="2.4" fill="#f3dfab" stroke-linejoin="round" />
+              <path d="M 48 54 L 64 48" stroke="#1e2229" stroke-width="2.6" stroke-linecap="round" />
+              <path d="M 106 54 L 90 48" stroke="#1e2229" stroke-width="2.6" stroke-linecap="round" />
+              <circle class="eye" cx="58" cy="66" r="5" fill="#1e2229" />
+              <circle class="eye" cx="96" cy="66" r="5" fill="#1e2229" />
+              <path d="M 64 98 Q 77 88 90 98" stroke="#1e2229" stroke-width="2.8" stroke-linecap="round" />
+              <text x="77" y="144" text-anchor="middle" font-family="Kalam, cursive" font-size="21" fill="#c83b31">v0.1 (16 verbs)</text>
+              <text x="77" y="164" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#676d78">33% hollow · unrest 68</text>
+            </g>
+
+            <!-- Petition Arc -->
+            <path class="draw-stroke" pathLength="1" d="M 476 168 Q 566 112 652 146" stroke="#c83b31" stroke-width="3" stroke-linecap="round" />
+            <polygon points="648,138 660,148 645,151" fill="#c83b31" />
+
+            <!-- Floating Petition Ticket (Nested float-y avoids transform override!) -->
+            <g transform="translate(664 92)">
+              <g class="float-y">
+                <rect x="0" y="0" width="268" height="162" rx="12" fill="#fffdf9" stroke="#c83b31" stroke-width="2.6" />
+                <text x="134" y="33" text-anchor="middle" font-family="Kalam, cursive" font-size="24" font-weight="700" fill="#c83b31">0-AP Friction Petition</text>
+                <text x="20" y="64" font-family="JetBrains Mono, monospace" font-size="12" fill="#1e2229">evidence: HOLLOW_BLEED</text>
+                <text x="20" y="90" font-family="JetBrains Mono, monospace" font-size="12" fill="#1e2229">cost: loyalty -8, cd 2</text>
+                <text x="20" y="116" font-family="JetBrains Mono, monospace" font-size="12" fill="#1e2229">counter: proud DELAY</text>
+                <text x="134" y="146" text-anchor="middle" font-family="Kalam, cursive" font-size="19" fill="#0f766e">0.0% cheat · never live-hacked</text>
+              </g>
+            </g>
+          </g>
+
+          <!-- STAGE 3: 500-Game Monte Carlo Conservation Ratchet -->
+          <g id="stage-3" class="stage-layer" filter="url(#rough2)">
+            <!-- Left Rejected -->
+            <g transform="translate(56 102)">
+              <rect x="0" y="0" width="234" height="156" rx="12" fill="#fff8f6" stroke="#c83b31" stroke-width="2.6" />
+              <text x="117" y="34" text-anchor="middle" font-family="Kalam, cursive" font-size="23" font-weight="700" fill="#c83b31">Unguarded Rebuild</text>
+              <text x="117" y="72" text-anchor="middle" font-family="Newsreader, serif" font-size="31" font-weight="600" fill="#c83b31">11.4% / 33.6%</text>
+              <text x="117" y="104" text-anchor="middle" font-family="Kalam, cursive" font-size="20" fill="#676d78">hidden treasury collapse</text>
+              <rect x="44" y="118" width="146" height="26" rx="5" fill="#c83b31" />
+              <text x="117" y="135" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#ffffff">GATE 3: BLOCKED</text>
+            </g>
+
+            <!-- Arrow Left -> Center -->
+            <path class="draw-stroke" pathLength="1" d="M 296 180 L 364 180" stroke="#c83b31" stroke-width="3" />
+            <polygon points="360,173 372,180 360,187" fill="#c83b31" />
+
+            <!-- Center Shield -->
+            <g transform="translate(376 62)">
+              <path d="M 114 14 L 214 50 L 214 142 C 214 198 162 228 114 242 C 66 228 14 198 14 142 L 14 50 Z" fill="#fffdf9" stroke="#1e2229" stroke-width="3.2" />
+              <text x="114" y="92" text-anchor="middle" font-family="Kalam, cursive" font-size="27" font-weight="700" fill="#1e2229">500-Game MC</text>
+              <text x="114" y="124" text-anchor="middle" font-family="Kalam, cursive" font-size="25" font-weight="700" fill="#0f766e">Conservation Ratchet</text>
+              <text x="114" y="158" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#676d78">arrears &lt;= 3% · infl &lt;= 5×</text>
+              <text x="114" y="180" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#676d78">0 accounting violations</text>
+              <text x="114" y="208" text-anchor="middle" font-family="Kalam, cursive" font-size="20" fill="#0f766e">+ 25,000 redline guard</text>
+            </g>
+
+            <!-- Arrow Center -> Right -->
+            <path class="draw-stroke" pathLength="1" d="M 598 180 L 672 180" stroke="#0f766e" stroke-width="3.2" />
+            <polygon points="668,173 680,180 668,187" fill="#0f766e" />
+
+            <!-- Right Passed -->
+            <g transform="translate(686 102)">
+              <rect x="0" y="0" width="234" height="156" rx="12" fill="#f3faf8" stroke="#0f766e" stroke-width="2.6" />
+              <text x="117" y="34" text-anchor="middle" font-family="Kalam, cursive" font-size="23" font-weight="700" fill="#0f766e">Compiled v1.0 Law</text>
+              <text x="117" y="72" text-anchor="middle" font-family="Newsreader, serif" font-size="33" font-weight="600" fill="#0f766e">0.4% arrears</text>
+              <text x="117" y="104" text-anchor="middle" font-family="Kalam, cursive" font-size="20" fill="#676d78">2/500 seeds · 0 violations</text>
+              <rect x="40" y="118" width="154" height="26" rx="5" fill="#0f766e" />
+              <text x="117" y="135" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#ffffff">COMPILED TO ENGINE</text>
+            </g>
+          </g>
+
+          <!-- STAGE 4: RuleForge — Compile Once, Play Forever ($0/turn) -->
+          <g id="stage-4" class="stage-layer" filter="url(#rough2)">
+            <text x="174" y="108" text-anchor="middle" font-family="Kalam, cursive" font-size="29" font-weight="700" fill="#b47422">Model &amp; evolve offline,</text>
+            <text x="174" y="142" text-anchor="middle" font-family="Kalam, cursive" font-size="29" font-weight="700" fill="#0f766e">play at $0/turn!</text>
+            <text x="178" y="218" text-anchor="middle" font-family="Kalam, cursive" font-size="22" fill="#1e2229">20 compact verbs</text>
+            <text x="178" y="244" text-anchor="middle" font-family="Kalam, cursive" font-size="19" fill="#676d78">(9 laws · 5 zero-button)</text>
+            <path class="draw-stroke" pathLength="1" d="M 278 224 Q 340 230 392 216" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round" />
+
+            <!-- Smiling Minimalist Mascot -->
+            <g transform="translate(404 120)">
+              <rect x="0" y="0" width="172" height="186" rx="28" fill="#fffdf9" stroke="#1e2229" stroke-width="3.2" />
+              <circle class="eye" cx="64" cy="70" r="5.5" fill="#1e2229" />
+              <circle class="eye" cx="108" cy="70" r="5.5" fill="#1e2229" />
+              <path d="M 64 98 Q 86 122 108 98" stroke="#0f766e" stroke-width="3.2" stroke-linecap="round" />
+              <text x="86" y="158" text-anchor="middle" font-family="Kalam, cursive" font-size="24" font-weight="700" fill="#1e2229">RuleForge v1.0</text>
+              <path d="M 0 88 Q -32 58 -44 30" stroke="#1e2229" stroke-width="2.8" stroke-linecap="round" />
+              <circle cx="-46" cy="26" r="4.5" fill="#fffdf9" stroke="#1e2229" stroke-width="2.4" />
+              <path d="M 172 92 Q 206 92 234 82" stroke="#1e2229" stroke-width="2.8" stroke-linecap="round" />
+              <circle cx="238" cy="80" r="4.5" fill="#fffdf9" stroke="#1e2229" stroke-width="2.4" />
+            </g>
+
+            <!-- Right Compiled WASM + BYOK -->
+            <path class="draw-stroke" pathLength="1" d="M 652 200 L 698 196" stroke="#2c528c" stroke-width="2.8" stroke-linecap="round" />
+            <g transform="translate(704 136)">
+              <rect x="0" y="0" width="230" height="88" rx="11" fill="#fffdf9" stroke="#0f766e" stroke-width="2.8" />
+              <text x="115" y="36" text-anchor="middle" font-family="Kalam, cursive" font-size="27" font-weight="700" fill="#0f766e">Pyodide WASM</text>
+              <text x="115" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#2c528c">32.58 MB · $0 / turn</text>
+              <text x="115" y="116" text-anchor="middle" font-family="Kalam, cursive" font-size="20" fill="#676d78">+ legality-projected BYOK</text>
+            </g>
+
+            <text x="816" y="72" text-anchor="middle" font-family="Kalam, cursive" font-size="26" font-weight="700" fill="#1e2229">1:1 Historical Sandbox,</text>
+            <text x="816" y="102" text-anchor="middle" font-family="Kalam, cursive" font-size="26" font-weight="700" fill="#1e2229">Zero Runtime Hallucination</text>
+            <path class="draw-stroke" pathLength="1" d="M 692 114 Q 816 110 940 116" stroke="#c83b31" stroke-width="3.6" stroke-linecap="round" />
+          </g>
+        </svg>
+
+        <div class="capw" id="capw">
+          <p class="cap" id="capTitle"></p>
+          <p class="capsub" id="capSub"></p>
+        </div>
+
+        <div class="steps" id="comicSteps" role="tablist" aria-label="Story stages">
+          <button type="button" aria-label="Stage 1"></button>
+          <button type="button" aria-label="Stage 2"></button>
+          <button type="button" aria-label="Stage 3"></button>
+          <button type="button" aria-label="Stage 4"></button>
+          <button type="button" aria-label="Stage 5"></button>
+        </div>
+        <div class="hint" id="scrollHint" data-i18n="hint_scroll">keep scrolling ↓</div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. SECTION A — INTERACTIVE 1:1 AGENT HARNESS ↔ GAME ENGINE MAPPER
+         ====================================================================== -->
+    <section id="harness-map">
+      <div class="sec-head">
+        <span class="sec-kicker" data-i18n="sec_map_k">Architecture · 1:1 Structural Mapping</span>
+        <h2 class="sec-title"><span data-i18n="sec_map_h">Game engine as customized Agent Harness</span></h2>
+        <p class="sec-desc" data-i18n="sec_map_p"></p>
+      </div>
+
+      <div class="filter-strip" role="tablist" aria-label="Filter harness layers">
+        <button class="filter-link active" data-filter="all" type="button" data-i18n="f_all">All 8 layers</button>
+        <button class="filter-link" data-filter="direct" type="button" data-i18n="f_direct">6 direct mappings</button>
+        <button class="filter-link mut" data-filter="mutation" type="button" data-i18n="f_mut">★ 2 paradigm mutations</button>
+      </div>
+
+      <div class="mapper-grid">
+        <div class="layer-list" id="layerList" role="listbox" aria-label="Agent Harness 8 layers"></div>
+
+        <aside class="sketch-note" id="layerNote" aria-live="polite">
+          <div class="sn-top">
+            <span class="sn-tag" id="snTag"></span>
+            <span class="sn-file" id="snFile"></span>
+          </div>
+          <h3 id="snTitle"></h3>
+          <div class="sn-pair">
+            <div class="sn-box">
+              <small data-i18n="ins_std">Standard Agent Harness</small>
+              <strong id="snStd"></strong>
+            </div>
+            <div class="sn-box game">
+              <small data-i18n="ins_game">RuleForge 1:1 Counterpart</small>
+              <strong id="snGame"></strong>
+            </div>
+          </div>
+          <p class="sn-body" id="snBody"></p>
+          <div class="sn-delta">
+            <small data-i18n="ins_why">Key architectural delta</small>
+            <p id="snDiff"></p>
+          </div>
+          <div class="sn-chips" id="snChips"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. SECTION B — PILLAR 1: 10M+ CHARS CHRONICLES → 1:1 HISTORICAL SANDBOX
+         ====================================================================== -->
+    <section id="pillar-sandbox">
+      <div class="sec-head">
+        <span class="sec-kicker" data-i18n="sec_p1_k">Pillar 1 · Corpus-Grounded World Sandbox</span>
+        <h2 class="sec-title"><span data-i18n="sec_p1_h">10M+ characters of history, modeled 1:1</span></h2>
+        <p class="sec-desc" data-i18n="sec_p1_p"></p>
+      </div>
+
+      <div class="contrast-row">
+        <div class="contrast-col">
+          <small data-i18n="c_trad_tag">Traditional Game Dev</small>
+          <h3 data-i18n="c_trad_h">Hand-typed abstract sliders</h3>
+          <p data-i18n="c_trad_p"></p>
+        </div>
+        <div class="contrast-col ours">
+          <small data-i18n="c_ours_tag">RuleForge × ZCode Corpus Harness</small>
+          <h3 data-i18n="c_ours_h">1:1 multi-dimensional historical sandbox</h3>
+          <p data-i18n="c_ours_p"></p>
+        </div>
+      </div>
+
+      <!-- Airy Open-Paper Hand-Drawn Pipeline Sketch -->
+      <div class="sketch-figure">
+        <svg viewBox="0 0 980 144" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="10M-character historical corpus to deterministic sandbox pipeline">
+          <rect x="8" y="14" width="212" height="114" rx="11" fill="#fffdf9" stroke="#b47422" stroke-width="2" filter="url(#rough)" />
+          <text x="114" y="38" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#b47422">01 · PRIMARY CORPUS</text>
+          <text x="114" y="67" text-anchor="middle" font-family="Kalam, cursive" font-size="22" font-weight="700" fill="#1e2229">10M+ Characters</text>
+          <text x="114" y="92" text-anchor="middle" font-family="Newsreader, serif" font-size="13" fill="#676d78">Tongjian · Old/New Wudai</text>
+          <text x="114" y="112" text-anchor="middle" font-family="Newsreader, serif" font-size="13" fill="#676d78">Liao · Song · Shihuo Zhi</text>
+
+          <path d="M 224 71 L 254 71" stroke="#b47422" stroke-width="2.2" filter="url(#rough)" /><polygon points="252,65 262,71 252,77" fill="#b47422" />
+
+          <rect x="264" y="14" width="212" height="114" rx="11" fill="#fffdf9" stroke="#2c528c" stroke-width="2" filter="url(#rough)" />
+          <text x="370" y="38" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#2c528c">02 · ZCODE AUDIT</text>
+          <text x="370" y="67" text-anchor="middle" font-family="Kalam, cursive" font-size="22" font-weight="700" fill="#1e2229">Cross-Source Check</text>
+          <text x="370" y="92" text-anchor="middle" font-family="Newsreader, serif" font-size="13" fill="#676d78">A / B / C confidence tags</text>
+          <text x="370" y="112" text-anchor="middle" font-family="Newsreader, serif" font-size="13" fill="#c83b31">strict 954-02 cutoff</text>
+
+          <path d="M 480 71 L 510 71" stroke="#2c528c" stroke-width="2.2" filter="url(#rough)" /><polygon points="508,65 518,71 508,77" fill="#2c528c" />
+
+          <rect x="520" y="14" width="212" height="114" rx="11" fill="#fffdf9" stroke="#0f766e" stroke-width="2" filter="url(#rough)" />
+          <text x="626" y="38" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#0f766e">03 · WORLD ATLAS</text>
+          <text x="626" y="67" text-anchor="middle" font-family="Kalam, cursive" font-size="22" font-weight="700" fill="#1e2229">64-Table SQLite</text>
+          <text x="626" y="92" text-anchor="middle" font-family="Newsreader, serif" font-size="13" fill="#676d78">185 nodes · 359 edges</text>
+          <text x="626" y="112" text-anchor="middle" font-family="Newsreader, serif" font-size="13" fill="#676d78">46 disasters · 68 rulers</text>
+
+          <path d="M 736 71 L 766 71" stroke="#0f766e" stroke-width="2.2" filter="url(#rough)" /><polygon points="764,65 774,71 764,77" fill="#0f766e" />
+
+          <rect x="776" y="14" width="196" height="114" rx="11" fill="#f3faf8" stroke="#0f766e" stroke-width="2.4" filter="url(#rough)" />
+          <text x="874" y="38" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#0f766e">04 · LIVE SANDBOX</text>
+          <text x="874" y="67" text-anchor="middle" font-family="Kalam, cursive" font-size="22" font-weight="700" fill="#0f766e">48×34 Hex Engine</text>
+          <text x="874" y="92" text-anchor="middle" font-family="Newsreader, serif" font-size="13" fill="#1e2229">32 cities · 41 corps</text>
+          <text x="874" y="112" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#0f766e">1.5s/game · 3D map</text>
+        </svg>
+      </div>
+
+      <!-- 6-Dimension Minimalist Tabs -->
+      <div class="atlas-tabs" id="atlasTabs" role="tablist" aria-label="Historical sandbox dimensions"></div>
+
+      <div class="atlas-sheet" id="atlasSheet" aria-live="polite">
+        <div>
+          <h3 id="atlasTitle"></h3>
+          <p id="atlasDesc"></p>
+          <div class="atlas-stats" id="atlasStats"></div>
+        </div>
+        <div class="atlas-audit">
+          <div class="aa-head">
+            <span id="atlasSourceTag"></span>
+            <span id="atlasFileTag"></span>
+          </div>
+          <ul id="atlasBullets"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. SECTION C — VERIFIED TELEMETRY & HAND-DRAWN SPRING CHARTS (.chart)
+         ====================================================================== -->
+    <section class="chart" id="telemetry">
+      <div class="sec-head">
+        <span class="sec-kicker" data-i18n="sec_tel_k">Pillar 2 · Self-Evolution Measured</span>
+        <h2 class="sec-title"><span data-i18n="sec_tel_h">Ten live rounds &amp; 500-game conservation audits</span></h2>
+        <p class="sec-desc" data-i18n="sec_tel_p"></p>
+      </div>
+
+      <div class="kpi-strip">
+        <div>
+          <div class="kpi-num">10M+ → 64</div>
+          <div class="kpi-lbl" data-i18n="kpi1_l">chronicle chars to SQLite tables</div>
+        </div>
+        <div>
+          <div class="kpi-num teal">98.08%</div>
+          <div class="kpi-lbl" data-i18n="kpi2_l">R10 rule self-sufficiency (20 verbs)</div>
+        </div>
+        <div>
+          <div class="kpi-num red">33.6% → 0.4%</div>
+          <div class="kpi-lbl" data-i18n="kpi3_l">arrears via 25k MC ratchet</div>
+        </div>
+        <div>
+          <div class="kpi-num teal">$0 / turn</div>
+          <div class="kpi-lbl" data-i18n="kpi4_l">compiled 32.58 MB WASM runtime</div>
+        </div>
+      </div>
+
+      <!-- Chart 1: 10-Round Sawtooth Gap Convergence -->
+      <div class="chart-block">
+        <div class="chart-head">
+          <h3 data-i18n="c1_h">Sawtooth crisis-gap convergence across 4 pressure stages</h3>
+          <div class="lg">
+            <span class="lg-item"><i class="swatch hatch"></i> <span data-i18n="lg_1">New pressure unlocked</span></span>
+            <span class="lg-item"><i class="swatch teal"></i> <span data-i18n="lg_2">Post-compile convergence</span></span>
+          </div>
+        </div>
+        <p class="chart-sub" data-i18n="c1_s"></p>
+
+        <div class="wide">
+          <svg class="down" viewBox="0 0 980 300" style="min-width:740px" aria-label="10-round sawtooth crisis gap convergence chart">
+            <rect x="54" y="20" width="356" height="214" fill="rgba(44,82,140,0.045)" />
+            <rect x="414" y="20" width="178" height="214" fill="rgba(180,116,34,0.055)" />
+            <rect x="596" y="20" width="178" height="214" fill="rgba(200,59,49,0.04)" />
+            <rect x="778" y="20" width="182" height="214" fill="rgba(15,118,110,0.055)" />
+
+            <text x="232" y="40" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#2c528c">STAGE 1 · BASE (5 ACTORS)</text>
+            <text x="503" y="40" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#b47422">STAGE 2 · ECON</text>
+            <text x="685" y="40" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#c83b31">STAGE 3 · COURT (7)</text>
+            <text x="869" y="40" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#0f766e">STAGE 4 · FULL WORLD</text>
+
+            <line x1="54" y1="154" x2="960" y2="154" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="6 5" />
+            <text x="954" y="147" text-anchor="end" font-family="Kalam, cursive" font-size="18.5" fill="#0f766e">5% closure threshold</text>
+
+            <line x1="54" y1="234" x2="960" y2="234" stroke="#1e2229" stroke-width="2" filter="url(#rough)" />
+            <line x1="54" y1="50" x2="54" y2="234" stroke="#1e2229" stroke-width="1.8" filter="url(#rough)" />
+            <text x="44" y="238" text-anchor="end" font-family="Newsreader, serif" font-size="12.5" fill="#676d78">0%</text>
+            <text x="44" y="158" text-anchor="end" font-family="Newsreader, serif" font-size="12.5" fill="#0f766e">5%</text>
+            <text x="44" y="78" text-anchor="end" font-family="Newsreader, serif" font-size="12.5" fill="#676d78">10%</text>
+
+            <!-- 10 Hand-Drawn Bars (1% = 16px, base = 234) -->
+            <rect class="bar-rect" x="78" y="101.7" width="44" height="132.3" rx="2" fill="url(#hatchOchre)" stroke="#1e2229" stroke-width="1.6" filter="url(#rough)"
+              data-tip-title="R01 · Stage 1 BASE (v0.1, 16 verbs)" data-tip-body="133 wakeups · 12 petitions · 8.27% gap. Independently discovered Imperial Roster Audit (100% hit)." />
+            <text class="bar-lbl" x="100" y="93" text-anchor="middle" font-family="Newsreader, serif" font-size="13.5" font-weight="600" fill="#1e2229">8.27%</text>
+
+            <rect class="bar-rect" x="167" y="207.8" width="44" height="26.2" rx="2" fill="#168f84" stroke="#1e2229" stroke-width="1.6" filter="url(#rough)"
+              data-tip-title="R02 · Stage 1 Verify (v0.2, 17 verbs)" data-tip-body="122 wakeups · 3 petitions · 1.64% gap. Audit called 47×; unrest fell 67.8→17.3; triggered 2nd-order REBUILD_TROOPS." />
+            <text class="bar-lbl" x="189" y="199" text-anchor="middle" font-family="Newsreader, serif" font-size="13.5" font-weight="600" fill="#0f766e">1.64%</text>
+
+            <rect class="bar-rect" x="256" y="229" width="44" height="5" rx="1" fill="#168f84" stroke="#1e2229" stroke-width="1.4"
+              data-tip-title="R03 · Stage 1 Closure (v0.3, 17 verbs)" data-tip-body="130 wakeups · 0.00% valid gap (100% self-sufficiency). MC caught 11.4% arrears despite 0.4% win-rate shift." />
+            <text class="bar-lbl" x="278" y="220" text-anchor="middle" font-family="Newsreader, serif" font-size="13.5" font-weight="600" fill="#0f766e">0.00%</text>
+
+            <rect class="bar-rect" x="345" y="229" width="44" height="5" rx="1" fill="#168f84" stroke="#1e2229" stroke-width="1.4"
+              data-tip-title="R04 · 24-Turn Horizon Control" data-tip-body="228 wakeups · 0.00% valid gap with 25,000 redline active across 24 turns." />
+            <text class="bar-lbl" x="367" y="220" text-anchor="middle" font-family="Newsreader, serif" font-size="13.5" font-weight="600" fill="#0f766e">0.00%</text>
+
+            <rect class="bar-rect" x="436" y="72.6" width="44" height="161.4" rx="2" fill="url(#hatchRed)" stroke="#c83b31" stroke-width="1.7" filter="url(#rough)"
+              data-tip-title="R05 · Stage 2 ECON &amp; TRADE Unlocked" data-tip-body="228 wakeups · 28 petitions · 10.09% gap. Rediscovered Fiscal Land Census &amp; Trade Fairs." />
+            <text class="bar-lbl" x="458" y="64" text-anchor="middle" font-family="Newsreader, serif" font-size="13.5" font-weight="700" fill="#c83b31">10.09%</text>
+
+            <rect class="bar-rect" x="525" y="211" width="44" height="23" rx="2" fill="#168f84" stroke="#1e2229" stroke-width="1.6" filter="url(#rough)"
+              data-tip-title="R06 · Stage 2 Verify (v0.4, 19 verbs)" data-tip-body="208 wakeups · 6 petitions · 1.44% gap. Spawned 0-button SELL_GRAIN_FOR_CASH." />
+            <text class="bar-lbl" x="547" y="202" text-anchor="middle" font-family="Newsreader, serif" font-size="13.5" font-weight="600" fill="#0f766e">1.44%</text>
+
+            <rect class="bar-rect" x="618" y="217.4" width="44" height="16.6" rx="2" fill="url(#hatchOchre)" stroke="#1e2229" stroke-width="1.6" filter="url(#rough)"
+              data-tip-title="R07 · Stage 3 7-Actor Court" data-tip-body="288 wakeups · 10 petitions · 1.04% valid gap. Spawned Censorate Check-and-Balance &amp; Ally Renegotiation." />
+            <text class="bar-lbl" x="640" y="209" text-anchor="middle" font-family="Newsreader, serif" font-size="13.5" font-weight="600" fill="#1e2229">1.04%</text>
+
+            <rect class="bar-rect" x="707" y="220.6" width="44" height="13.4" rx="2" fill="#168f84" stroke="#1e2229" stroke-width="1.6" filter="url(#rough)"
+              data-tip-title="R08* · Stage 3 Verify (v0.6, 20 verbs)" data-tip-body="237 effective wakeups (32 SSL errors excluded) · 0.84%* gap. Spawned 0-button ESCORT_TRADE." />
+            <text class="bar-lbl" x="729" y="212" text-anchor="middle" font-family="Newsreader, serif" font-size="13.5" font-weight="600" fill="#0f766e">0.84%*</text>
+
+            <rect class="bar-rect" x="800" y="223" width="44" height="11" rx="2" fill="url(#hatchOchre)" stroke="#1e2229" stroke-width="1.6" filter="url(#rough)"
+              data-tip-title="R09 Clean · Stage 4 FULL WORLD" data-tip-body="288 wakeups · 9 petitions · 0.69% valid gap. Spawned 0-button PLEDGE_PURSE." />
+            <text class="bar-lbl" x="822" y="214" text-anchor="middle" font-family="Newsreader, serif" font-size="13.5" font-weight="600" fill="#1e2229">0.69%</text>
+
+            <rect class="bar-rect" x="889" y="203.3" width="44" height="30.7" rx="2" fill="#168f84" stroke="#1e2229" stroke-width="1.6" filter="url(#rough)"
+              data-tip-title="R10 Final · v1.0 Closure (20/28 verbs)" data-tip-body="261 wakeups · 6 petitions · 1.92% gap (98.08% self-sufficiency), 0 new missing domains." />
+            <text class="bar-lbl" x="911" y="194" text-anchor="middle" font-family="Newsreader, serif" font-size="13.5" font-weight="700" fill="#0f766e">1.92%</text>
+
+            <g font-family="Newsreader, serif" font-size="13" fill="#1e2229" text-anchor="middle">
+              <text x="100" y="256">R01</text><text x="189" y="256">R02</text><text x="278" y="256">R03</text><text x="367" y="256">R04</text>
+              <text x="458" y="256">R05</text><text x="547" y="256">R06</text>
+              <text x="640" y="256">R07</text><text x="729" y="256">R08*</text>
+              <text x="822" y="256">R09</text><text x="911" y="256" font-weight="700" fill="#0f766e">R10</text>
+            </g>
+            <g font-family="JetBrains Mono, monospace" font-size="11" fill="#676d78" text-anchor="middle">
+              <text x="50" y="278" text-anchor="end">verbs:</text>
+              <text x="100" y="278">16</text><text x="189" y="278">17</text><text x="278" y="278">17</text><text x="367" y="278">17</text>
+              <text x="458" y="278">17</text><text x="547" y="278">19</text>
+              <text x="640" y="278">19</text><text x="729" y="278">20</text>
+              <text x="822" y="278">20</text><text x="911" y="278" font-weight="700" fill="#0f766e">20/28</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Charts 2 & 3 Side-by-Side -->
+      <div class="chart-two-col">
+        <div class="chart-card">
+          <h4 data-i18n="c2_h">500-game conservation ratchet (arrears)</h4>
+          <p class="sub-note" data-i18n="c2_s"></p>
+          <svg class="down" viewBox="0 0 490 245" aria-label="500-game conservation ratchet arrears chart">
+            <line x1="42" y1="192" x2="420" y2="192" stroke="#1e2229" stroke-width="1.8" filter="url(#rough)" />
+            <line x1="42" y1="24" x2="42" y2="192" stroke="#1e2229" stroke-width="1.6" filter="url(#rough)" />
+            <line x1="42" y1="179.4" x2="420" y2="179.4" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="5 4" />
+            <text x="425" y="184" text-anchor="start" font-family="Kalam, cursive" font-size="16.5" font-weight="700" fill="#0f766e">3% gate</text>
+
+            <rect class="bar-rect" x="55" y="182.8" width="46" height="9.2" rx="2" fill="#cbd1da" stroke="#1e2229" stroke-width="1.4" filter="url(#rough)"
+              data-tip-title="v0.1 Skeleton (500 seeds)" data-tip-body="Later Zhou arrears >= 3 turns: 2.2% (max inflation 3.91)." />
+            <text class="bar-lbl" x="78" y="175" text-anchor="middle" font-family="Newsreader, serif" font-size="13" font-weight="600" fill="#1e2229">2.2%</text>
+
+            <rect class="bar-rect" x="131" y="144.1" width="46" height="47.9" rx="2" fill="url(#hatchOchre)" stroke="#b47422" stroke-width="1.6" filter="url(#rough)"
+              data-tip-title="R03 Harness Early Warning (500 seeds)" data-tip-body="Win-rate shift looked flat (0.4%), yet arrears jumped 0.8% → 11.4%. Caught early by Gate 3." />
+            <text class="bar-lbl" x="154" y="136" text-anchor="middle" font-family="Newsreader, serif" font-size="13" font-weight="700" fill="#b47422">11.4%</text>
+
+            <rect class="bar-rect" x="207" y="50.9" width="46" height="141.1" rx="2" fill="url(#hatchRed)" stroke="#c83b31" stroke-width="1.8" filter="url(#rough)"
+              data-tip-title="T-702 Engine w/o 25k Redline (500 seeds)" data-tip-body="Arrears exploded to 33.6% (168/500 bankrupt)! Blocked by Gate 3 until 25,000 redline added." />
+            <text class="bar-lbl" x="230" y="42" text-anchor="middle" font-family="Newsreader, serif" font-size="13.5" font-weight="700" fill="#c83b31">33.6%</text>
+            <text class="bar-delta" x="230" y="24" text-anchor="middle" font-family="Kalam, cursive" font-size="17" font-weight="700" fill="#c83b31">rejected!</text>
+
+            <rect class="bar-rect" x="283" y="182.8" width="46" height="9.2" rx="2" fill="#8b94a3" stroke="#1e2229" stroke-width="1.4" filter="url(#rough)"
+              data-tip-title="With 25,000 Redline (500 seeds)" data-tip-body="Arrears returned to 2.2%, inflation fell 3.91 → 2.71." />
+            <text class="bar-lbl" x="306" y="175" text-anchor="middle" font-family="Newsreader, serif" font-size="13" font-weight="600" fill="#1e2229">2.2%</text>
+
+            <rect class="bar-rect" x="359" y="187" width="46" height="5" rx="1.5" fill="#168f84" stroke="#1e2229" stroke-width="1.5" filter="url(#rough)"
+              data-tip-title="Full Compiled v1.0 Native AI (500 seeds)" data-tip-body="0.4% arrears (2/500 games), other 4 factions 0.0%, max inflation 2.75, 0 accounting violations." />
+            <text class="bar-lbl" x="382" y="175" text-anchor="middle" font-family="Newsreader, serif" font-size="13.5" font-weight="700" fill="#0f766e">0.4%</text>
+            <text class="bar-delta" x="382" y="157" text-anchor="middle" font-family="Kalam, cursive" font-size="17" font-weight="700" fill="#0f766e">-33.2pp</text>
+
+            <g font-family="Newsreader, serif" font-size="12" fill="#1e2229" text-anchor="middle">
+              <text x="78" y="210">v0.1</text><text x="78" y="226" fill="#676d78">skeleton</text>
+              <text x="154" y="210" fill="#b47422">R03</text><text x="154" y="226" fill="#b47422">warning</text>
+              <text x="230" y="210" fill="#c83b31">no guard</text><text x="230" y="226" fill="#c83b31">(collapse)</text>
+              <text x="306" y="210">w/ 25k</text><text x="306" y="226" fill="#676d78">redline</text>
+              <text x="382" y="210" font-weight="700" fill="#0f766e">RuleForge</text><text x="382" y="226" fill="#0f766e">full v1.0</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="chart-card">
+          <h4 data-i18n="c3_h">9 compiled laws · 24,945 MC triggers</h4>
+          <p class="sub-note" data-i18n="c3_s"></p>
+          <svg class="down" viewBox="0 0 460 245" aria-label="9 evolved mechanisms 500-game trigger shares">
+            <line x1="28" y1="192" x2="436" y2="192" stroke="#1e2229" stroke-width="1.8" filter="url(#rough)" />
+            <line x1="28" y1="174" x2="436" y2="174" stroke="#676d78" stroke-width="1.2" stroke-dasharray="4 4" />
+            <text x="434" y="144" text-anchor="end" font-family="Kalam, cursive" font-size="16" fill="#676d78">3% core tier</text>
+            <line x1="422" y1="149" x2="422" y2="172" stroke="#676d78" stroke-width="1" stroke-dasharray="2 2" />
+
+            <rect class="bar-rect" x="42" y="42" width="28" height="150" rx="2" fill="#168f84" stroke="#1e2229" stroke-width="1.4" filter="url(#rough)"
+              data-tip-title="Imperial Roster Audit (+1 NEW_VERB)" data-tip-body="25.00% share (5,596 triggers / 500 games)." />
+            <text class="bar-lbl" x="56" y="34" text-anchor="middle" font-family="Newsreader, serif" font-size="11.5" font-weight="600" fill="#0f766e">25.0</text>
+
+            <rect class="bar-rect" x="86" y="44.3" width="28" height="147.7" rx="2" fill="#168f84" stroke="#1e2229" stroke-width="1.4" filter="url(#rough)"
+              data-tip-title="Land Census &amp; Relief (+1 NEW_VERB)" data-tip-body="24.61% share (5,509 triggers / 500 games)." />
+            <text class="bar-lbl" x="100" y="36" text-anchor="middle" font-family="Newsreader, serif" font-size="11.5" font-weight="600" fill="#0f766e">24.6</text>
+
+            <rect class="bar-rect" x="130" y="91.4" width="28" height="100.6" rx="2" fill="#168f84" stroke="#1e2229" stroke-width="1.4" filter="url(#rough)"
+              data-tip-title="Trade Fairs &amp; Horses (+1 NEW_VERB)" data-tip-body="16.76% share (3,751 triggers / 500 games)." />
+            <text class="bar-lbl" x="144" y="83" text-anchor="middle" font-family="Newsreader, serif" font-size="11.5" font-weight="600" fill="#0f766e">16.8</text>
+
+            <rect class="bar-rect" x="174" y="118.3" width="28" height="73.7" rx="2" fill="#2c528c" stroke="#1e2229" stroke-width="1.4" filter="url(#rough)"
+              data-tip-title="Grain-to-Cash Swap (+0 EXTEND_ENUM)" data-tip-body="12.29% share (2,751 triggers). 0 new UI buttons." />
+            <text class="bar-lbl" x="188" y="110" text-anchor="middle" font-family="Newsreader, serif" font-size="11.5" font-weight="600" fill="#2c528c">12.3</text>
+
+            <rect class="bar-rect" x="218" y="123" width="28" height="69" rx="2" fill="#2c528c" stroke="#1e2229" stroke-width="1.4" filter="url(#rough)"
+              data-tip-title="Frontier Rebuild (+0 EXTEND_ENUM)" data-tip-body="11.50% share (2,575 triggers). 0 new buttons + 25k guard." />
+            <text class="bar-lbl" x="232" y="115" text-anchor="middle" font-family="Newsreader, serif" font-size="11.5" font-weight="600" fill="#2c528c">11.5</text>
+
+            <rect class="bar-rect" x="262" y="132.1" width="28" height="59.9" rx="2" fill="#2c528c" stroke="#1e2229" stroke-width="1.4" filter="url(#rough)"
+              data-tip-title="Ally Renegotiation (+0 EXTEND_ENUM)" data-tip-body="9.99% share (2,237 triggers). Cut Northern Han bankruptcy to 0%." />
+            <text class="bar-lbl" x="276" y="124" text-anchor="middle" font-family="Newsreader, serif" font-size="11.5" font-weight="600" fill="#2c528c">10.0</text>
+
+            <rect class="bar-rect" x="306" y="137.5" width="28" height="54.5" rx="2" fill="#168f84" stroke="#1e2229" stroke-width="1.4" filter="url(#rough)"
+              data-tip-title="Censorate Check-and-Balance (+1 NEW_VERB)" data-tip-body="9.09% share (2,035 triggers)." />
+            <text class="bar-lbl" x="320" y="129" text-anchor="middle" font-family="Newsreader, serif" font-size="11.5" font-weight="600" fill="#0f766e">9.1</text>
+
+            <rect class="bar-rect" x="350" y="181" width="28" height="11" rx="2" fill="url(#dotsSlate)" stroke="#1e2229" stroke-width="1.3" filter="url(#rough)"
+              data-tip-title="Vassal Escort Trade (+0 EXTEND_ENUM · valve)" data-tip-body="1.83% share (409 triggers). Leaves TRADE_PROFIT tag." />
+            <text class="bar-lbl" x="364" y="175" text-anchor="middle" font-family="Newsreader, serif" font-size="10.5" fill="#676d78">1.8</text>
+
+            <rect class="bar-rect" x="394" y="187.5" width="28" height="4.5" rx="1.5" fill="url(#dotsSlate)" stroke="#1e2229" stroke-width="1.3"
+              data-tip-title="Vassal Pledge Purse (+0 EXTEND_ENUM · valve)" data-tip-body="0.37% share (82 triggers). Restores deadlocked vassal loyalty." />
+            <text class="bar-lbl" x="408" y="181" text-anchor="middle" font-family="Newsreader, serif" font-size="10.5" fill="#676d78">0.4</text>
+
+            <g font-family="JetBrains Mono, monospace" font-size="10" fill="#1e2229" text-anchor="middle">
+              <text x="56" y="210">Audit</text><text x="100" y="210">Fiscal</text><text x="144" y="210">Fair</text>
+              <text x="188" y="210">Grain</text><text x="232" y="210">Reb.</text><text x="276" y="210">Ally</text>
+              <text x="320" y="210">Bal.</text><text x="364" y="210" fill="#676d78">Esc.*</text><text x="408" y="210" fill="#676d78">Pld.*</text>
+            </g>
+            <text x="232" y="232" text-anchor="middle" font-family="Newsreader, serif" font-size="11.5" fill="#676d78">Teal = +1 button (4) · Indigo = 0-button EXTEND_ENUM (3 core + 2* valves)</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. SECTION D — COUNTERPLAY SKETCHES & ARCHIVAL 3D PLATES (#showcase)
+         ====================================================================== -->
+    <section id="showcase">
+      <div class="sec-head">
+        <span class="sec-kicker" data-i18n="sec_show_k">Emergent Counterplay &amp; Playable Build</span>
+        <h2 class="sec-title"><span data-i18n="sec_show_h">From crisis to counterplay, live in 3D</span></h2>
+        <p class="sec-desc" data-i18n="sec_show_p"></p>
+      </div>
+
+      <div class="panels">
+        <div class="panel">
+          <h3 data-i18n="l1_h">Hollow roster → Audit ⇄ Backlash</h3>
+          <div class="panel-sub">R01–R03 · 486 live calls · 25,000 redline</div>
+          <svg viewBox="0 0 444 138" fill="none">
+            <rect x="10" y="24" width="124" height="58" rx="9" fill="#fff8f6" stroke="#c83b31" stroke-width="1.9" filter="url(#rough)" />
+            <text x="72" y="48" text-anchor="middle" font-family="Kalam, cursive" font-size="16" font-weight="700" fill="#c83b31">33% Hollow</text>
+            <text x="72" y="70" text-anchor="middle" font-family="Newsreader, serif" font-size="11.5" fill="#676d78">phantom payroll</text>
+
+            <rect x="160" y="24" width="124" height="58" rx="9" fill="#f3faf8" stroke="#0f766e" stroke-width="2" filter="url(#rough)" />
+            <text x="222" y="48" text-anchor="middle" font-family="Kalam, cursive" font-size="16" font-weight="700" fill="#0f766e">Roster Audit</text>
+            <text x="222" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.2" fill="#1e2229">real_men const</text>
+
+            <rect x="310" y="24" width="124" height="58" rx="9" fill="#fffdf9" stroke="#1e2229" stroke-width="1.9" filter="url(#rough)" />
+            <text x="372" y="48" text-anchor="middle" font-family="Kalam, cursive" font-size="15.2" font-weight="700" fill="#1e2229">Guard Backlash</text>
+            <text x="372" y="70" text-anchor="middle" font-family="Newsreader, serif" font-size="11.2" fill="#676d78">loyalty - / DELAY</text>
+
+            <path d="M 135 53 L 155 53" stroke="#1e2229" stroke-width="2" /><polygon points="153,48 161,53 153,58" fill="#1e2229" />
+            <path d="M 285 53 L 305 53" stroke="#0f766e" stroke-width="2" /><polygon points="303,48 311,53 303,58" fill="#0f766e" />
+            <path d="M 372 86 Q 297 116 222 88" stroke="#676d78" stroke-width="1.6" stroke-dasharray="5 4" />
+            <text x="222" y="128" text-anchor="middle" font-family="Kalam, cursive" font-size="16" fill="#676d78">triggers 2nd-order REBUILD_TROOPS (25k guard)</text>
+          </svg>
+        </div>
+
+        <div class="panel">
+          <h3 data-i18n="l2_h">Coin drain → Land census ⇄ Unrest</h3>
+          <div class="panel-sub">R05–R06 · 479 live calls · 2,751 grain swaps</div>
+          <svg viewBox="0 0 444 138" fill="none">
+            <rect x="10" y="24" width="124" height="58" rx="9" fill="#fff8f6" stroke="#c83b31" stroke-width="1.9" filter="url(#rough)" />
+            <text x="72" y="48" text-anchor="middle" font-family="Kalam, cursive" font-size="16" font-weight="700" fill="#c83b31">48% Tax Eff.</text>
+            <text x="72" y="70" text-anchor="middle" font-family="Newsreader, serif" font-size="11.5" fill="#676d78">hidden estates</text>
+
+            <rect x="160" y="24" width="124" height="58" rx="9" fill="#f3faf8" stroke="#0f766e" stroke-width="2" filter="url(#rough)" />
+            <text x="222" y="48" text-anchor="middle" font-family="Kalam, cursive" font-size="16" font-weight="700" fill="#0f766e">Fiscal Reform</text>
+            <text x="222" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.2" fill="#1e2229">+14% tax / relief</text>
+
+            <rect x="310" y="24" width="124" height="58" rx="9" fill="#fffdf9" stroke="#1e2229" stroke-width="1.9" filter="url(#rough)" />
+            <text x="372" y="48" text-anchor="middle" font-family="Kalam, cursive" font-size="16" font-weight="700" fill="#1e2229">Gentry Anger</text>
+            <text x="372" y="70" text-anchor="middle" font-family="Newsreader, serif" font-size="11.5" fill="#676d78">unrest +8, loy -4</text>
+
+            <path d="M 135 53 L 155 53" stroke="#1e2229" stroke-width="2" /><polygon points="153,48 161,53 153,58" fill="#1e2229" />
+            <path d="M 285 53 L 305 53" stroke="#0f766e" stroke-width="2" /><polygon points="303,48 311,53 303,58" fill="#0f766e" />
+            <path d="M 372 86 Q 297 116 222 88" stroke="#676d78" stroke-width="1.6" stroke-dasharray="5 4" />
+            <text x="222" y="128" text-anchor="middle" font-family="Kalam, cursive" font-size="16" fill="#676d78">0-button grain-to-cash swap (0.7× / blockaded 0.5×)</text>
+          </svg>
+        </div>
+
+        <div class="panel">
+          <h3 data-i18n="l3_h">Blockade → Trade fair ⇄ 25% Raid</h3>
+          <div class="panel-sub">R05 · 158 live calls · wartime gamble</div>
+          <svg viewBox="0 0 444 138" fill="none">
+            <rect x="10" y="24" width="124" height="58" rx="9" fill="#fff8f6" stroke="#c83b31" stroke-width="1.9" filter="url(#rough)" />
+            <text x="72" y="48" text-anchor="middle" font-family="Kalam, cursive" font-size="14.6" font-weight="700" fill="#c83b31">Salt / Horse Cut</text>
+            <text x="72" y="70" text-anchor="middle" font-family="Newsreader, serif" font-size="11.5" fill="#676d78">war blockade</text>
+
+            <rect x="160" y="24" width="124" height="58" rx="9" fill="#f3faf8" stroke="#0f766e" stroke-width="2" filter="url(#rough)" />
+            <text x="222" y="48" text-anchor="middle" font-family="Kalam, cursive" font-size="16" font-weight="700" fill="#0f766e">Open Fair</text>
+            <text x="222" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.2" fill="#1e2229">3-turn corridor</text>
+
+            <rect x="310" y="24" width="124" height="58" rx="9" fill="#fff8f6" stroke="#c83b31" stroke-width="1.9" filter="url(#rough)" />
+            <text x="372" y="48" text-anchor="middle" font-family="Kalam, cursive" font-size="15.2" font-weight="700" fill="#c83b31">25% Cav Raid</text>
+            <text x="372" y="70" text-anchor="middle" font-family="Newsreader, serif" font-size="11.5" fill="#676d78">destroys fair</text>
+
+            <path d="M 135 53 L 155 53" stroke="#1e2229" stroke-width="2" /><polygon points="153,48 161,53 153,58" fill="#1e2229" />
+            <path d="M 285 53 L 305 53" stroke="#c83b31" stroke-width="2" /><polygon points="303,48 311,53 303,58" fill="#c83b31" />
+            <path d="M 372 86 Q 222 118 72 88" stroke="#676d78" stroke-width="1.6" stroke-dasharray="5 4" />
+            <text x="222" y="128" text-anchor="middle" font-family="Kalam, cursive" font-size="16" fill="#676d78">high-stakes wartime gamble (credit -6, prestige -2.5)</text>
+          </svg>
+        </div>
+
+        <div class="panel">
+          <h3 data-i18n="l4_h">Vassal escort ⇄ Censorate impeach</h3>
+          <div class="panel-sub">R07–R09 · symmetric evidence-tag loop</div>
+          <svg viewBox="0 0 444 138" fill="none">
+            <rect x="10" y="24" width="124" height="58" rx="9" fill="#f3f6fc" stroke="#2c528c" stroke-width="1.9" filter="url(#rough)" />
+            <text x="72" y="48" text-anchor="middle" font-family="Kalam, cursive" font-size="15.6" font-weight="700" fill="#2c528c">Vassal Escort</text>
+            <text x="72" y="70" text-anchor="middle" font-family="Newsreader, serif" font-size="11" fill="#676d78">purse +1400, aut +4</text>
+
+            <rect x="160" y="24" width="124" height="58" rx="9" fill="#faf3df" stroke="#b47422" stroke-width="2" filter="url(#rough)" />
+            <text x="222" y="48" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.8" font-weight="700" fill="#b47422">TRADE_PROFIT</text>
+            <text x="222" y="70" text-anchor="middle" font-family="Newsreader, serif" font-size="11.5" fill="#676d78">ironclad tag</text>
+
+            <rect x="310" y="24" width="124" height="58" rx="9" fill="#f3faf8" stroke="#0f766e" stroke-width="2" filter="url(#rough)" />
+            <text x="372" y="48" text-anchor="middle" font-family="Kalam, cursive" font-size="15.2" font-weight="700" fill="#0f766e">Impeach / Split</text>
+            <text x="372" y="70" text-anchor="middle" font-family="Newsreader, serif" font-size="11.5" fill="#676d78">cuts autonomy -12</text>
+
+            <path d="M 135 53 L 155 53" stroke="#2c528c" stroke-width="2" /><polygon points="153,48 161,53 153,58" fill="#2c528c" />
+            <path d="M 285 53 L 305 53" stroke="#0f766e" stroke-width="2" /><polygon points="303,48 311,53 303,58" fill="#0f766e" />
+            <path d="M 372 86 Q 222 118 72 88" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="5 4" />
+            <text x="222" y="128" text-anchor="middle" font-family="Kalam, cursive" font-size="16" fill="#0f766e">deadlocked vassals call PLEDGE_PURSE to recover loyalty</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Archival Framed 3D Plates -->
+      <div class="cases">
+        <article class="case">
+          <h3 data-i18n="g1_h">1. Compiled Song-ink 3D grand-strategy sandbox</h3>
+          <div class="tag">Xiande 954 · 48×34 Hex · 32 Cities · 41 Corps · Pure-Stdlib Python + Godot WebGL2</div>
+          <div class="case-frame">
+            <img src="./assets/panorama_3d.webp" alt="Compiled 3D Song-ink China grand-strategy sandtable showing 32 historical cities and 5 factions" loading="lazy" />
+          </div>
+          <p class="case-cap" data-i18n="g1_p"></p>
+        </article>
+
+        <article class="case">
+          <h3 data-i18n="g2_h">2. Macro decrees interlocked with tactical hex siege</h3>
+          <div class="tag">Bianzhou &amp; Hulao Pass · Trebuchets · River Pontoons · 0 Accounting Violations</div>
+          <div class="case-frame">
+            <img src="./assets/field_battle_3d.webp" alt="Close-up 3D hex tactical battlefield with armies, trebuchets, river crossing, and Bianzhou walls" loading="lazy" />
+          </div>
+          <p class="case-cap" data-i18n="g2_p"></p>
+        </article>
+
+        <article class="case">
+          <h3 data-i18n="g3_h">3. Zero-server WASM deployment + legality-projected BYOK</h3>
+          <div class="tag">32.58 MB Static Bundle · Self-Hosted Pyodide v0.27.4 · 5.8s Boot · Zero Backend</div>
+          <div class="notes-3">
+            <div>
+              <small>ZERO BACKEND</small>
+              <h4 data-i18n="rt1_h">Static HTML + WASM</h4>
+              <p data-i18n="rt1_p"></p>
+            </div>
+            <div>
+              <small>LEGALITY PROJECTION</small>
+              <h4 data-i18n="rt2_h">BYOK cannot cheat</h4>
+              <p data-i18n="rt2_p"></p>
+            </div>
+            <div>
+              <small>CROWD-EVAL READY</small>
+              <h4 data-i18n="rt3_h">6-step live tutorial</h4>
+              <p data-i18n="rt3_p"></p>
+            </div>
+          </div>
+          <div class="cta-inline">
+            <a class="btn-ink" data-demo-link href="./demo/" target="_blank" rel="noopener" data-i18n="cta_play">Launch Live 3D Build ↗</a>
+            <a class="btn-ghost" href="#results" data-i18n="cta_ledger">Inspect Full Ledger</a>
+          </div>
+        </article>
+
+        <!-- Multi-Genre Showcase: Domain 2 Playable Fengshen Deckbuilder (AegisDeck: Fengshen Edition) -->
+        <article class="case aegis-showcase-card" id="aegisdeck-showcase">
+          <div class="aegis-kicker-row">
+            <span class="aegis-pill-live"><i aria-hidden="true"></i><span data-i18n="ag_kicker">Multi-Genre Proof · Domain 2 Live Build</span></span>
+          </div>
+          <h3 data-i18n="ag_h">4. AegisDeck: Fengshen Edition — 100-Chapter Roguelike Deckbuilder (3-Min Express)</h3>
+          <div class="tag" data-i18n="ag_tag">PG #23910 (100 Ch. · 624k Chars) → 16-Table Atlas · 40 Treasures/Spells · 3-Min Express &amp; 6-Node Modes · $0/Turn WASM</div>
+          <div class="case-frame aegis-plate-frame">
+            <svg viewBox="0 0 880 250" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AegisDeck Fengshen Edition hand-drawn deckbuilder preview showing Chan Disciple vs Tongtian Patriarch, Fantian Seal, Apricot Banner, Luobao Coin, and M0 vs M* toggle">
+              <rect x="6" y="6" width="868" height="238" rx="12" fill="#faf7f0" stroke="#1e2229" stroke-width="1.8" filter="url(#rough)" />
+              <!-- Mini Top Switcher Bar -->
+              <rect x="26" y="20" width="218" height="30" rx="15" fill="#fffdf9" stroke="#c83b31" stroke-width="1.5" />
+              <circle cx="44" cy="35" r="4" fill="#c83b31" />
+              <text x="58" y="39" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#c83b31">Baseline M0 (Before Evo)</text>
+              <text x="260" y="39" text-anchor="middle" font-family="Kalam, cursive" font-size="17" font-weight="700" fill="#676d78">vs.</text>
+              <rect x="276" y="20" width="232" height="30" rx="15" fill="#0f766e" stroke="#0f766e" stroke-width="1.5" />
+              <circle cx="294" cy="35" r="4" fill="#fffdf9" />
+              <text x="307" y="39" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#fffdf9">Evolved M* (RuleForge)</text>
+              <rect x="524" y="20" width="150" height="30" rx="15" fill="#f9ecd3" stroke="#b47422" stroke-width="1.4" />
+              <text x="599" y="39" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#b47422">3-Min Express · 3 Nodes</text>
+              <rect x="688" y="20" width="166" height="30" rx="15" fill="#fffdf9" stroke="#0f766e" stroke-width="1.4" />
+              <text x="771" y="39" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#0f766e">624k-Char PG #23910</text>
+
+              <!-- Left: Sketched Chan Sect Disciple (阐教破阵弟子) -->
+              <g transform="translate(62 62)" filter="url(#rough)">
+                <ellipse cx="64" cy="146" rx="44" ry="7" fill="rgba(30,34,41,0.10)" />
+                <polygon points="64,22 104,40 120,80 104,120 64,136 24,120 8,80 24,40" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="6 4" fill="rgba(15,118,110,0.05)" />
+                <!-- Apricot Yellow Banner -->
+                <line x1="22" y1="30" x2="30" y2="104" stroke="#1e2229" stroke-width="2" />
+                <path d="M22 33 Q6 39 8 58 Q19 55 27 61 Z" fill="#f9ecd3" stroke="#b47422" stroke-width="1.7" />
+                <path d="M36 140 L44 74 Q64 62 84 74 L92 140 Z" fill="#fffdf9" stroke="#1e2229" stroke-width="2.2" />
+                <circle cx="64" cy="54" r="16" fill="#fffdf9" stroke="#1e2229" stroke-width="2.2" />
+                <line x1="52" y1="36" x2="76" y2="36" stroke="#b47422" stroke-width="2.2" stroke-linecap="round" />
+                <circle cx="76" cy="108" r="17" fill="#d9f0ec" stroke="#0f766e" stroke-width="2" />
+                <circle cx="76" cy="108" r="3.5" fill="#c83b31" />
+                <text x="64" y="164" text-anchor="middle" font-family="Kalam, cursive" font-size="16.5" font-weight="700" fill="#1e2229">Chan Disciple · 阐教</text>
+              </g>
+
+              <!-- Center: 3 Fanned Fengshen Treasure Cards -->
+              <g transform="translate(268 78)" filter="url(#rough)">
+                <g transform="rotate(-7 54 68)">
+                  <rect x="0" y="6" width="96" height="122" rx="9" fill="#fff8f7" stroke="#c83b31" stroke-width="2" />
+                  <circle cx="18" cy="24" r="10" fill="#f9ecd3" stroke="#1e2229" stroke-width="1.5" />
+                  <text x="18" y="28" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#1e2229">2</text>
+                  <text x="48" y="54" text-anchor="middle" font-family="Kalam, cursive" font-size="14" font-weight="700" fill="#1e2229">番天印</text>
+                  <rect x="30" y="66" width="36" height="22" rx="3" fill="#fdeae8" stroke="#c83b31" stroke-width="1.8" />
+                  <text x="48" y="114" text-anchor="middle" font-family="Newsreader, serif" font-size="10.8" fill="#3a404b">Fantian Seal</text>
+                </g>
+                <g transform="translate(106 -4)">
+                  <rect x="0" y="6" width="96" height="122" rx="9" fill="#f2faf8" stroke="#0f766e" stroke-width="2.1" />
+                  <circle cx="18" cy="24" r="10" fill="#f9ecd3" stroke="#1e2229" stroke-width="1.5" />
+                  <text x="18" y="28" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#1e2229">1</text>
+                  <text x="48" y="54" text-anchor="middle" font-family="Kalam, cursive" font-size="14" font-weight="700" fill="#1e2229">杏黄旗</text>
+                  <path d="M48 63 L62 69 V80 C62 88 55 93 48 95 C41 93 34 88 34 80 V69 Z" fill="#d9f0ec" stroke="#0f766e" stroke-width="1.8" />
+                  <text x="48" y="114" text-anchor="middle" font-family="Newsreader, serif" font-size="10.8" fill="#3a404b">Apricot Banner</text>
+                </g>
+                <g transform="translate(212 6) rotate(7 48 68)">
+                  <rect x="0" y="6" width="96" height="122" rx="9" fill="#fdf6e6" stroke="#b47422" stroke-width="2" />
+                  <circle cx="18" cy="24" r="10" fill="#d9f0ec" stroke="#0f766e" stroke-width="1.5" />
+                  <text x="18" y="28" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#0f766e">0</text>
+                  <text x="48" y="54" text-anchor="middle" font-family="Kalam, cursive" font-size="14" font-weight="700" fill="#1e2229">落宝金钱</text>
+                  <circle cx="48" cy="79" r="13" fill="#f9ecd3" stroke="#b47422" stroke-width="2" />
+                  <rect x="44" y="75" width="8" height="8" fill="#fffdf9" stroke="#1e2229" stroke-width="1.4" />
+                  <text x="48" y="114" text-anchor="middle" font-family="Newsreader, serif" font-size="10.8" fill="#3a404b">0E Cycle Coin</text>
+                </g>
+              </g>
+
+              <!-- Right: 通天教主 · 诛仙剑阵 -->
+              <g transform="translate(658 56)" filter="url(#rough)">
+                <rect x="2" y="4" width="152" height="26" rx="13" fill="#fff7f6" stroke="#c83b31" stroke-width="1.6" />
+                <text x="78" y="21" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.8" font-weight="700" fill="#c83b31">⚔ Zhuxian Array · 18</text>
+                <ellipse cx="78" cy="150" rx="48" ry="7" fill="rgba(200,59,49,0.14)" />
+                <circle cx="78" cy="88" r="46" stroke="#c83b31" stroke-width="1.8" stroke-dasharray="8 5" />
+                <!-- Mini floating Zhuxian swords -->
+                <line x1="22" y1="54" x2="36" y2="80" stroke="#c83b31" stroke-width="2.4" stroke-linecap="round" />
+                <line x1="134" y1="54" x2="120" y2="80" stroke="#c83b31" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M40 144 L54 80 L78 68 L102 80 L116 144 Z" fill="#fffdf9" stroke="#1e2229" stroke-width="2.4" />
+                <path d="M58 76 L64 46 L72 58 L78 40 L84 58 L92 46 L98 76 Z" fill="#1e2229" stroke="#b47422" stroke-width="1.8" />
+                <circle cx="78" cy="64" r="3.5" fill="#c83b31" />
+                <text x="78" y="168" text-anchor="middle" font-family="Kalam, cursive" font-size="16" font-weight="700" fill="#c83b31">通天教主 · 诛仙阵</text>
+              </g>
+            </svg>
+          </div>
+          <p class="case-cap" data-i18n="ag_p"></p>
+          <div class="notes-3" style="margin-top:16px">
+            <div>
+              <small>PILLAR I · 100 CHAPTERS</small>
+              <h4 data-i18n="ag_n1_h">624k-char Fengshen Atlas</h4>
+              <p data-i18n="ag_n1_p"></p>
+            </div>
+            <div>
+              <small>3-MIN EXPRESS + M0/M*</small>
+              <h4 data-i18n="ag_n2_h">Same-seed M0 vs. M* duel</h4>
+              <p data-i18n="ag_n2_p"></p>
+            </div>
+            <div>
+              <small>$0/TURN GITHUB PAGES</small>
+              <h4 data-i18n="ag_n3_h">Codex + Rules + BYOK</h4>
+              <p data-i18n="ag_n3_p"></p>
+            </div>
+          </div>
+          <div class="cta-inline">
+            <a class="btn-ink aegis-cta" data-aegis-link href="./aegisdeck/" target="_blank" rel="noopener" data-i18n="cta_aegis">Play Fengshen AegisDeck (3-Min Duel) ↗</a>
+            <a class="btn-ghost" data-demo-link href="./demo/" target="_blank" rel="noopener" data-i18n="cta_play">Launch Live 3D Build ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. SECTION E — RECONCILED TELEMETRY LEDGER (details.all)
+         ====================================================================== -->
+    <section id="results">
+      <div class="sec-head">
+        <span class="sec-kicker" data-i18n="sec_res_k">Verified Evidence · Disk-Reconciled</span>
+        <h2 class="sec-title"><span data-i18n="sec_res_h">All verified results</span></h2>
+      </div>
+
+      <details class="all" open>
+        <summary data-i18n="tbl_toggle">Click to collapse / expand verified telemetry tables</summary>
+        <div class="tbl-wrap">
+          <table class="results">
+            <thead>
+              <tr>
+                <th>Suite / Round</th>
+                <th>Curriculum Stage</th>
+                <th class="num">Verbs</th>
+                <th class="num">Games × Turns</th>
+                <th class="num">Wakeups</th>
+                <th class="num">Petitions</th>
+                <th class="num">Gap / Arrears</th>
+                <th class="num">Tokens / Cost</th>
+                <th>Verified Outcome / Compiled Law</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>R01</td><td>Stage 1 · BASE (5 actors)</td><td class="num">16</td><td class="num">3 × 18</td><td class="num">133</td><td class="num">12</td><td class="num">8.27%</td><td class="num">1.93M</td><td>+ Imperial Roster Audit (<code>NEW_VERB</code>, 100% hit)</td>
+              </tr>
+              <tr>
+                <td>R02</td><td>Stage 1 · Verify</td><td class="num">17</td><td class="num">3 × 18</td><td class="num">122</td><td class="num">3</td><td class="num">1.64%</td><td class="num">1.86M</td><td>Audit called 47×; + Frontier Rebuild (<code>+0 btn</code>)</td>
+              </tr>
+              <tr>
+                <td>R03–R04</td><td>Stage 1 · Closure &amp; 24t</td><td class="num">17</td><td class="num">6 × 18–24</td><td class="num">358</td><td class="num">3</td><td class="num"><strong>0.00%</strong></td><td class="num">5.28M</td><td>Closure; MC caught 11.4% arrears → +25k redline; 88% peak cache</td>
+              </tr>
+              <tr>
+                <td>R05</td><td>Stage 2 · ECON &amp; TRADE</td><td class="num">17</td><td class="num">3 × 22</td><td class="num">228</td><td class="num">28</td><td class="num">10.09%</td><td class="num">2.99M</td><td>+ Fiscal Land Census &amp; Trade Corridors (<code>+2 NEW_VERB</code>)</td>
+              </tr>
+              <tr>
+                <td>R06</td><td>Stage 2 · Verify</td><td class="num">19</td><td class="num">3 × 22</td><td class="num">208</td><td class="num">6</td><td class="num"><strong>1.44%</strong></td><td class="num">2.64M</td><td>+ Grain-to-Cash Swap (<code>EXTEND_ENUM</code>, +0 btn)</td>
+              </tr>
+              <tr>
+                <td>R07</td><td>Stage 3 · 7-Actor Court</td><td class="num">19</td><td class="num">3 × 20</td><td class="num">288</td><td class="num">10</td><td class="num">1.04%</td><td class="num">3.51M</td><td>+ Check-and-Balance &amp; Ally Renegotiation</td>
+              </tr>
+              <tr>
+                <td>R08*</td><td>Stage 3 · Verify</td><td class="num">20</td><td class="num">3 × 20</td><td class="num">237*</td><td class="num">5</td><td class="num"><strong>0.84%*</strong></td><td class="num">2.93M</td><td>+ Vassal Escort Trade (<code>EXTEND_ENUM</code>, +0 btn)</td>
+              </tr>
+              <tr>
+                <td>R09 Clean</td><td>Stage 4 · FULL WORLD</td><td class="num">20</td><td class="num">3 × 20</td><td class="num">288</td><td class="num">9</td><td class="num">0.69%</td><td class="num">3.63M</td><td>+ Vassal Pledge Purse (<code>EXTEND_ENUM</code>, +0 btn)</td>
+              </tr>
+              <tr class="rf-row">
+                <td>R10 Final</td><td>Stage 4 · v1.0 Closure</td><td class="num">20/28</td><td class="num">3 × 20</td><td class="num">261</td><td class="num">6</td><td class="num">1.92%</td><td class="num">3.35M</td><td>98.08% self-sufficiency · 0 new missing domains</td>
+              </tr>
+              <tr class="warn-row">
+                <td>T-702 Audit</td><td>Engine w/o 25k Redline</td><td class="num">18</td><td class="num">500 × 20</td><td class="num">—</td><td class="num">—</td><td class="num">33.6% arr.</td><td class="num">$0</td><td>Blocked by MC Ratchet (inflation 2.76)</td>
+              </tr>
+              <tr class="rf-row">
+                <td>Prod v1.0</td><td>5-Faction Native AI + WASM</td><td class="num">20</td><td class="num">500 × 20</td><td class="num">—</td><td class="num">—</td><td class="num">0.4% arr.</td><td class="num">$0 / turn</td><td>Inflation 2.75 · 0 violations · 81/81 tests · 32.58 MB</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tbl-foot" data-i18n="tbl_foot"></p>
+      </details>
+    </section>
+
+    <!-- ======================================================================
+         8. SECTION F — OPEN BENCHMARK, ROADMAP, CLOSING & CITE (#roadmap)
+         ====================================================================== -->
+    <section id="roadmap">
+      <div class="sec-head">
+        <span class="sec-kicker" data-i18n="sec_road_k">Public Research Program · 9.15/10 Protocol</span>
+        <h2 class="sec-title"><span data-i18n="sec_road_h">Open benchmark &amp; six-stage roadmap</span></h2>
+        <p class="sec-desc" data-i18n="sec_road_p"></p>
+      </div>
+
+      <div class="roadmap-3">
+        <div class="road-col live">
+          <small data-i18n="r1_tag">Stage 01 · Live Now</small>
+          <h3 data-i18n="r1_h">RuleForge site &amp; 3D sandbox</h3>
+          <p data-i18n="r1_p"></p>
+          <div class="stat" data-i18n="r1_s">Shipped · 64-table atlas · 81/81 tests</div>
+        </div>
+        <div class="road-col next">
+          <small data-i18n="r2_tag">Stage 02–03 · arXiv + Crowd</small>
+          <h3 data-i18n="r2_h">Causal suite &amp; double-blind arena</h3>
+          <p data-i18n="r2_p"></p>
+          <div class="stat" data-i18n="r2_s">Protocol: 9.15/10 · 0 blocking flaws</div>
+        </div>
+        <div class="road-col vision">
+          <small data-i18n="r3_tag">Stage 04–06 · NeurIPS &amp; Studio</small>
+          <h3 data-i18n="r3_h">StrategyArena &amp; World Compiler</h3>
+          <p data-i18n="r3_p"></p>
+          <div class="stat" data-i18n="r3_s">Target: NeurIPS / CoG · Frontier Leaderboard</div>
+        </div>
+      </div>
+
+      <div class="crowd-note">
+        <div>
+          <h4 data-i18n="col_h">Play the live build, join crowd-eval, or co-run benchmarks</h4>
+          <p data-i18n="col_p"></p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn-ink" data-demo-link href="./demo/" target="_blank" rel="noopener" data-i18n="cta_play">Launch Live 3D Build ↗</a>
+          <button class="btn-ghost" id="copyCollabBtn" type="button" data-i18n="btn_collab">Copy Collaboration Brief</button>
+        </div>
+      </div>
+    </section>
+
+    <p class="closing" data-i18n-html="closing_html"></p>
+
+    <section class="cite" id="cite">
+      <div class="sec-head" style="margin-top:54px;margin-bottom:18px">
+        <h2 class="sec-title"><span data-i18n="sec_cite">Cite</span></h2>
+      </div>
+      <pre id="bibtexCode">@misc{ruleforge2026,
+  title  = {RuleForge: Harness-Native Historical Sandbox Modeling and
+            Compile-Time Multi-Agent Self-Evolution for Strategy Worlds},
+  author = {RuleForge Research Collective},
+  year   = {2026},
+  note   = {Pre-arXiv Research Preview, 64-Table 954 CE Atlas &amp; Zero-Server Pyodide WASM Build}
+}</pre>
+      <button class="copy-link" id="copyCiteBtn" type="button" data-i18n="btn_cite">Copy citation</button>
+    </section>
+
+    <footer class="foot-note" data-i18n="foot">
+      RuleForge Research Preview · Warm Archival Sketchbook Edition · Pure-Static for GitHub Pages &amp; zcodesite
+    </footer>
+  </div>
+
+  <script src="./app.js?v=3"></script>
+</body>
+</html>

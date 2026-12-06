@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>封神·玄纸秘匣 (AegisDeck) — RuleForge 零服务器阐截斗法卡牌</title>
+  <meta
+    name="description"
+    content="封神·玄纸秘匣 (AegisDeck: Fengshen Edition): RuleForge 第二款可玩品类。基于 100 回 62 万字《封神演义》原著图谱与纯浏览器 Pyodide WASM，同种子实玩对比演化前 M0 与编译版 M*。"
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%231c1917'/%3E%3Cpath d='M18 6l10 4v7c0 6.5-4.3 11.2-10 13-5.7-1.8-10-6.5-10-13v-7l10-4z' fill='%230f766e' stroke='%23faf7f0' stroke-width='2'/%3E%3Ccircle cx='18' cy='17' r='3.6' fill='%23c83b31'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Kalam:wght@400;700&family=Ma+Shan+Zheng&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css?v=3" />
+</head>
+<body>
+  <!-- Global Hand-Drawn Sketch Filters -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <defs>
+      <filter id="adRough" x="-12%" y="-12%" width="124%" height="124%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.036" numOctaves="2" seed="11" result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="ad-tip" id="adTip" role="tooltip"></div>
+  <div class="toast-banner" id="toastBanner" role="alert" aria-live="assertive"></div>
+
+  <!-- Pyodide Cold-Boot Overlay -->
+  <div class="boot-overlay" id="bootOverlay" role="status" aria-live="polite">
+    <div class="boot-card">
+      <svg width="48" height="50" viewBox="0 0 48 50" fill="none" aria-hidden="true">
+        <path d="M24 4L42 11V24C42 34 34 42 24 46C14 42 6 34 6 24V11L24 4Z" fill="#f3faf8" stroke="#1c1917" stroke-width="2.6" filter="url(#adRough)" />
+        <polygon points="24,14 33,19.5 33,30.5 24,36 15,30.5 15,19.5" fill="#fffdf9" stroke="#0f766e" stroke-width="2" />
+        <circle cx="24" cy="25" r="4" fill="#c83b31" />
+      </svg>
+      <h1>封神·玄纸秘匣</h1>
+      <p id="bootSubtitle">正在唤醒《封神演义·阐截斗法》零服务器 Python 规则引擎（$0/回合）...</p>
+      <div class="boot-bar"><div class="boot-bar-fill" id="bootBarFill"></div></div>
+      <div class="boot-stage" id="bootStageText">正在初始化 Pyodide WebAssembly 运行时...</div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- 1. TOP BAR: Brand, Signature M0 vs M* Toggle, Seed Lock, Rules/BYOK/Lang -->
+    <header class="topbar">
+      <div class="brand-group">
+        <a class="back-home" href="../" data-i18n="back_home">← RuleForge</a>
+        <div class="brand-seal">
+          <svg width="30" height="32" viewBox="0 0 38 40" fill="none" aria-hidden="true">
+            <path d="M19 3L34 9V20C34 28.5 27.5 34.5 19 37.5C10.5 34.5 4 28.5 4 20V9L19 3Z" fill="#fffdf9" stroke="#1c1917" stroke-width="2.4" filter="url(#adRough)" />
+            <path d="M19 9L28 13V20C28 25.2 24 29.2 19 31.2C14 29.2 10 25.2 10 20V13L19 9Z" fill="#d9f0ec" stroke="#0f766e" stroke-width="1.8" />
+            <circle cx="19" cy="20" r="3.4" fill="#c83b31" />
+          </svg>
+          <span class="brand-title" data-i18n="brand_title">封神·玄纸秘匣</span>
+          <span class="brand-sub" data-i18n="wasm_pill">$0/回合 WASM</span>
+        </div>
+      </div>
+
+      <div class="ab-cluster">
+        <div class="mode-switch" role="radiogroup" aria-label="RuleForge Evolution Mode">
+          <button type="button" class="mode-btn m0" id="btnModeM0" data-mode="baseline" role="radio" aria-checked="false">
+            <span class="m-dot"></span>
+            <span data-i18n="mode_m0">Baseline M0</span>
+          </button>
+          <button type="button" class="mode-btn mstar active" id="btnModeMStar" data-mode="evolved" role="radio" aria-checked="true">
+            <span class="m-dot"></span>
+            <span data-i18n="mode_mstar">Evolved M* (Compiled)</span>
+          </button>
+        </div>
+
+        <div class="seed-box" title="Lock seed to compare M0 vs M* on the exact same run">
+          <span data-i18n="seed_lbl">Seed</span>
+          <input type="number" id="seedInput" value="61022" min="1" max="999999" aria-label="Run Seed" />
+          <button type="button" class="icon-pill-btn" id="btnReplaySeed" data-i18n="btn_replay">Replay</button>
+          <button type="button" class="icon-pill-btn" id="btnRandomSeed" data-i18n="btn_rand">New</button>
+        </div>
+      </div>
+
+      <div class="top-tools">
+        <button type="button" class="tool-btn rules-btn" id="btnOpenRules">
+          <span data-i18n="btn_rules">演化法则</span>
+          <span class="badge-num" id="rulesCountBadge">0</span>
+        </button>
+        <button type="button" class="tool-btn codex-btn" id="btnOpenCodex">
+          <span data-i18n="btn_codex">原著考据</span>
+        </button>
+        <button type="button" class="tool-btn byok-btn" id="btnOpenByok">
+          <span data-i18n="btn_byok">BYOK 军师</span>
+        </button>
+        <button type="button" class="lang-btn" id="btnLangToggle" title="Switch 中文 / EN">EN</button>
+      </div>
+    </header>
+
+    <!-- 2. ACT MAP STEPPER, PACE SWITCHER (3-Min Express vs 6-Node Full) & RELIC STRIP -->
+    <section class="act-strip" aria-label="Act Progression Map">
+      <div class="pace-switch" role="radiogroup" aria-label="Duel Pace">
+        <button type="button" class="pace-btn active" id="btnPaceExpress" data-pace="express" role="radio" aria-checked="true" data-i18n="pace_express">3分钟快闪</button>
+        <button type="button" class="pace-btn" id="btnPaceStandard" data-pace="standard" role="radio" aria-checked="false" data-i18n="pace_standard">六关完整</button>
+      </div>
+      <div class="act-map" id="actMapBar"></div>
+      <div class="relic-tray" id="relicTray"></div>
+      <div class="turn-meta" id="turnMetaBadge">第 1 回合 · 节点 1/3</div>
+    </section>
+
+    <!-- 3. TACTICAL COMBAT ARENA -->
+    <main class="arena-frame" id="arenaFrame">
+      <span class="arena-corner-mark tl" id="arenaRuleTag">RULEFORGE · EVOLVED M*</span>
+      <span class="arena-corner-mark tr" id="arenaSeedTag">SEED #101 · I1–I6 VERIFIED</span>
+
+      <!-- Left: Hero Tactician -->
+      <div class="combatant-stage" id="heroStage">
+        <div class="float-layer" id="heroFloatLayer"></div>
+        <div class="actor-visual-wrap" id="heroVisualWrap"></div>
+        <div class="actor-name-row">
+          <span class="actor-name" id="heroName">Aegis Tactician</span>
+        </div>
+        <div class="vitals-row">
+          <div class="hp-bar hero-hp">
+            <div class="hp-fill" id="heroHpFill" style="width:100%"></div>
+            <div class="hp-text" id="heroHpText">70 / 70</div>
+          </div>
+          <div class="block-badge zero" id="heroBlockBadge" title="Block absorbs incoming attack damage">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6l7-3z"/></svg>
+            <span id="heroBlockVal">0</span>
+          </div>
+        </div>
+        <div class="status-row" id="heroStatusRow"></div>
+      </div>
+
+      <!-- Center: RuleForge Evolved Verbs & Combat Chronicle -->
+      <div class="center-hub">
+        <div class="mode-callout evolved" id="modeCallout">
+          <span id="modeCalloutTitle">Evolved M* Active</span>
+          <span id="modeCalloutBadge">0 I1–I6 Violations</span>
+        </div>
+
+        <div class="director-bar" id="directorBar">
+          <span class="dir-lbl" data-i18n="dir_lbl">Director Threat</span>
+          <span class="dir-budget" id="dirBudgetVal">4/4</span>
+          <span class="dir-action" id="dirLastAction">Standing watch.</span>
+        </div>
+
+        <div class="tactical-verbs-box">
+          <div class="box-kicker">
+            <span data-i18n="verbs_kicker">Tactical RuleForge Verbs</span>
+            <span id="verbsCountHint"></span>
+          </div>
+          <div class="verbs-grid" id="evolvedVerbsGrid"></div>
+          <div class="active-laws-row" id="activeLawsRow"></div>
+        </div>
+
+        <div class="combat-log" id="combatLog" aria-live="polite"></div>
+      </div>
+
+      <!-- Right: Enemy / Enemies with Intent Telegraphs -->
+      <div class="enemies-cluster" id="enemiesCluster"></div>
+    </main>
+
+    <!-- 4. BOTTOM COMMAND DOCK: Energy, Draw Pile, Fanned Card Hand, End Turn & Piles -->
+    <section class="command-dock" aria-label="Player Hand and Piles">
+      <div class="dock-side">
+        <div class="energy-orb" id="energyOrb" title="Energy available this turn">
+          <span class="energy-val" id="energyVal">3/3</span>
+          <span class="energy-lbl" data-i18n="energy_lbl">Energy</span>
+        </div>
+        <button type="button" class="pile-btn" id="btnDrawPile">
+          <span data-i18n="pile_draw">Draw</span>
+          <span class="pile-count" id="drawCount">0</span>
+        </button>
+      </div>
+
+      <div class="hand-zone" id="handZone" aria-label="Card Hand"></div>
+
+      <div class="dock-side">
+        <button type="button" class="end-turn-btn" id="btnEndTurn">
+          <span data-i18n="btn_end_turn">End Turn</span>
+          <small>[E]</small>
+        </button>
+        <button type="button" class="pile-btn" id="btnDiscardPile">
+          <span data-i18n="pile_discard">Discard</span>
+          <span class="pile-count" id="discardCount">0</span>
+        </button>
+        <button type="button" class="pile-btn exhaust-pile" id="btnExhaustPile">
+          <span data-i18n="pile_exhaust">Exhaust</span>
+          <span class="pile-count" id="exhaustCount">0</span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL A: Post-Battle 3-Card Reward Draft -->
+  <div class="modal-backdrop" id="draftModal" role="dialog" aria-modal="true" aria-labelledby="draftModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <h2 id="draftModalTitle" data-i18n="draft_title">Victory! Draft 1 Card to Your Deck</h2>
+          <p id="draftModalSub" data-i18n="draft_sub">Choose a tactical card reward or skip to keep your deck lean.</p>
+        </div>
+      </div>
+      <div class="draft-grid" id="draftCardsGrid"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="btnSkipDraft" data-i18n="draft_skip">Skip Reward &amp; Advance</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL B: Rest / Forge Campfire Node -->
+  <div class="modal-backdrop" id="restModal" role="dialog" aria-modal="true" aria-labelledby="restModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <h2 id="restModalTitle" data-i18n="rest_title">Campfire &amp; Field Forge</h2>
+          <p id="restModalSub" data-i18n="rest_sub">Recover vitality before the Act Boss or refine your deck.</p>
+        </div>
+      </div>
+      <div class="rest-grid" id="restOptionsGrid"></div>
+      <div id="smithPickerWrap" style="display:none;margin-top:16px">
+        <div class="box-kicker" style="margin-bottom:10px">
+          <span data-i18n="smith_pick">Select a Card to Upgrade (+1 Tier)</span>
+          <button type="button" class="icon-pill-btn" id="btnCancelSmith" data-i18n="btn_back">Back</button>
+        </div>
+        <div class="pile-grid" id="smithCardsGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL B2: Step 3 Branching Route Selector -->
+  <div class="modal-backdrop" id="routeModal" role="dialog" aria-modal="true" aria-labelledby="routeModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <h2 id="routeModalTitle" data-i18n="route_title">Fork in the Ink Citadel — Choose Elite Route</h2>
+          <p id="routeModalSub" data-i18n="route_sub">Each Elite yields a Relic and Uncommon/Rare-weighted 3-card draft.</p>
+        </div>
+      </div>
+      <div class="rest-grid" id="routeOptionsGrid"></div>
+    </div>
+  </div>
+
+  <!-- MODAL C: Run Victory / Defeat Summary (with 1-Click M0 vs M* Same-Seed Replay!) -->
+  <div class="modal-backdrop" id="summaryModal" role="dialog" aria-modal="true" aria-labelledby="summaryTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <h2 id="summaryTitle">Run Complete</h2>
+          <p id="summarySub"></p>
+        </div>
+        <button type="button" class="close-x" id="btnCloseSummary" aria-label="Close">×</button>
+      </div>
+      <div class="summary-kpis" id="summaryKpis"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="btnSummaryNewSeed" data-i18n="sum_new_seed">New Random Seed</button>
+        <button type="button" class="btn-primary" id="btnSummarySwitchMode">Replay Same Seed in Baseline M0</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL D: Pile / Deck Inspector -->
+  <div class="modal-backdrop" id="pileModal" role="dialog" aria-modal="true" aria-labelledby="pileModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <h2 id="pileModalTitle">Draw Pile</h2>
+          <p id="pileModalSub"></p>
+        </div>
+        <button type="button" class="close-x" id="btnClosePile" aria-label="Close">×</button>
+      </div>
+      <div class="pile-grid" id="pileCardsGrid"></div>
+    </div>
+  </div>
+
+  <!-- MODAL E: BYOK LLM Tactician Advisor (Strict Browser localStorage + Pi_legal Projection) -->
+  <div class="modal-backdrop" id="byokModal" role="dialog" aria-modal="true" aria-labelledby="byokModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <h2 id="byokModalTitle" data-i18n="byok_title">BYOK AI Tactician Advisor</h2>
+          <p data-i18n="byok_sub">Optional client-side LLM tactical advisor routed strictly through deterministic legality projection Π_legal(u_LLM).</p>
+        </div>
+        <button type="button" class="close-x" id="btnCloseByok" aria-label="Close">×</button>
+      </div>
+      <div class="byok-notice" data-i18n="byok_notice">
+        Privacy &amp; Anti-Cheat Guarantee: Your API key is stored ONLY in this browser's localStorage and sent directly from your browser to your chosen provider—never to any RuleForge server. Every suggested move is projected through Python Π_legal(u_LLM) inside Pyodide so an LLM can never cheat.
+      </div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="byokPreset" data-i18n="byok_preset">Provider Preset</label>
+          <select id="byokPreset">
+            <option value="zhipu">Zhipu GLM (open.bigmodel.cn)</option>
+            <option value="deepseek">DeepSeek (api.deepseek.com)</option>
+            <option value="openai">OpenAI (api.openai.com)</option>
+            <option value="custom">Custom OpenAI-Compatible</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="byokModel" data-i18n="byok_model">Model Name</label>
+          <input type="text" id="byokModel" value="glm-4-flash" placeholder="glm-4-flash / deepseek-chat / gpt-4o-mini" />
+        </div>
+        <div class="form-field full">
+          <label for="byokBaseUrl" data-i18n="byok_url">Chat Completions Endpoint URL</label>
+          <input type="url" id="byokBaseUrl" value="https://open.bigmodel.cn/api/paas/v4/chat/completions" />
+        </div>
+        <div class="form-field full">
+          <label for="byokApiKey" data-i18n="byok_key">API Key (Stored locally in browser only)</label>
+          <input type="password" id="byokApiKey" placeholder="sk-... (optional)" autocomplete="off" />
+        </div>
+      </div>
+      <div class="modal-actions" style="justify-content:space-between">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn-secondary" id="btnByokClear" data-i18n="byok_clear">Clear Key</button>
+          <button type="button" class="btn-secondary" id="btnByokSave" data-i18n="byok_save">Save Locally</button>
+          <button type="button" class="btn-secondary" id="btnByokTestGuard" data-i18n="byok_test_guard">Test Π_legal Guard</button>
+        </div>
+        <button type="button" class="btn-primary" id="btnByokAsk" data-i18n="byok_ask">Ask Tactician (Π_legal Verified)</button>
+      </div>
+      <div class="advisor-output" id="advisorOutput"></div>
+    </div>
+  </div>
+
+  <!-- DRAWER: Dual-Tab RuleForge Evolved Rules & Fengshen Corpus Codex Inspector -->
+  <div class="drawer-backdrop" id="rulesDrawer" role="dialog" aria-modal="true" aria-labelledby="rulesDrawerTitle">
+    <div class="drawer-panel">
+      <div class="modal-head" style="margin-bottom:8px;padding-bottom:10px">
+        <div>
+          <h2 id="rulesDrawerTitle" data-i18n="rules_title">RuleForge 法则与封神考据</h2>
+          <p data-i18n="rules_sub">查看 Phase C 500 局守恒铁闸编译法则，与 100 回 62 万字《封神演义》原著考据。</p>
+        </div>
+        <button type="button" class="close-x" id="btnCloseRules" aria-label="Close">×</button>
+      </div>
+
+      <div class="drawer-tabs" role="tablist">
+        <button type="button" class="drawer-tab active" id="tabBtnLaws" data-drawer-tab="laws" role="tab" aria-selected="true" data-i18n="tab_laws">演化法则 · Gate 3</button>
+        <button type="button" class="drawer-tab" id="tabBtnCodex" data-drawer-tab="codex" role="tab" aria-selected="false" data-i18n="tab_codex">原著考据 · 100回</button>
+      </div>
+
+      <div class="drawer-pane active" id="paneLaws">
+        <div id="rulesGate3Summary"></div>
+        <div class="probe-card">
+          <div class="probe-head">
+            <strong data-i18n="probe_title">实时红队无限连击漏洞探针</strong>
+            <button type="button" class="icon-pill-btn" id="btnRunLoopProbe" data-i18n="probe_btn">在当前规则下运行探针</button>
+          </div>
+          <div class="contrast-seed-bar" id="contrastSeedBar">
+            <span data-i18n="contrast_seeds_lbl">实证 M0 漏洞 → M* 拦停对照种子：</span>
+            <button type="button" class="icon-pill-btn contrast-seed-btn" data-preset-seed="61022">#61022</button>
+            <button type="button" class="icon-pill-btn contrast-seed-btn" data-preset-seed="61023">#61023</button>
+            <button type="button" class="icon-pill-btn contrast-seed-btn" data-preset-seed="61011">#61011</button>
+          </div>
+          <p class="probe-sub" id="probeResultText" data-i18n="probe_hint">实测当前规则（基线 M0 vs 演化版 M*）下，0 费过牌循环能否打出无限连击/一回合秒杀。</p>
+        </div>
+        <div id="rulesLawList" style="display:flex;flex-direction:column;gap:10px"></div>
+      </div>
+
+      <div class="drawer-pane" id="paneCodex">
+        <div id="codexStatsGrid" class="codex-kpis"></div>
+        <div id="codexFilterBar" class="codex-filters"></div>
+        <div id="codexEntryList" class="codex-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./art.js?v=3"></script>
+  <script src="./app.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "bundle": "aegisdeck_web/py_bundle/aegisdeck_bundle.zip",
+  "size_kb": 120.31,
+  "file_count": 19,
+  "evolved_included": true,
+  "causal_rows": 5,
+  "codex_ui_exported": true,
+  "files": [
+    "src/ruleforge_core/__init__.py",
+    "src/ruleforge_core/agent_loop.py",
+    "src/ruleforge_core/compiler.py",
+    "src/ruleforge_core/env.py",
+    "src/ruleforge_core/invariants.py",
+    "src/ruleforge_core/llm_client.py",
+    "src/ruleforge_core/mcp_gateway.py",
+    "src/ruleforge_core/spec_v2.py",
+    "src/ruleforge_core/veil.py",
+    "src/aegisdeck/__init__.py",
+    "src/aegisdeck/atlas.py",
+    "src/aegisdeck/engine.py",
+    "src/aegisdeck/env.py",
+    "src/aegisdeck/models.py",
+    "src/aegisdeck/policies.py",
+    "src/aegisdeck/veil_spec.py",
+    "src/aegisdeck/web_bridge.py",
+    "data/aegisdeck/aegisdeck_catalog.json",
+    "data/aegisdeck/evolved_mechanics_v1.json"
+  ]
+}
