@@ -1,51 +1,74 @@
 /* ==========================================================================
    AegisDeck: Fengshen Edition (封神演义 · 阐截斗法)
-   Style-A Ming Xuan-Paper Gongbi × Dunhuang Mineral Pigment Asset Library
+   Style-B Dark Xuan-Ink & Gilded Talisman (dark_xuan_gilded) Asset Library
    Asset-backed WebP renderer (zero stick-figure character/card SVGs) +
    crisp tactical UI icons & bilingual Fengshen status metadata.
    ========================================================================== */
 (function (global) {
   "use strict";
 
-  const ART_VER = "?v=5";
+  const ART_VER = "?v=6";
 
   const PALETTE = {
-    ink: "#1c1917",
-    inkSoft: "#3a404b",
-    paper: "#fffdf9",
-    cream: "#f5efe1",
-    celadon: "#0f766e",
-    celadonLight: "#d9f0ec",
-    cinnabar: "#c83b31",
-    cinnabarLight: "#fdeae8",
-    ochre: "#b47422",
-    ochreLight: "#f9ecd3",
-    gold: "#c7963e",
-    goldBright: "#f3d286",
-    indigo: "#2c528c",
-    indigoLight: "#e7eef8",
-    slate: "#676d78"
+    ink: "#0c1118",
+    inkSoft: "#c7bfaa",
+    paper: "#111923",
+    cream: "#ece4cf",
+    celadon: "#14b8a6",
+    celadonLight: "#2dd4bf",
+    cinnabar: "#ef4444",
+    cinnabarLight: "#f26255",
+    ochre: "#e6b95c",
+    ochreLight: "#f8dd9a",
+    gold: "#e6b95c",
+    goldBright: "#f8dd9a",
+    indigo: "#86a5e8",
+    indigoLight: "#cfdcff",
+    slate: "#8d98a6"
   };
 
-  /* Verified 16 Style-A Gongbi WebP assets emitted by src/ruleforge_art/foundry_2d.py */
+  /* Verified 12 Style-B dark_xuan_gilded WebP assets emitted by src/ruleforge_art/foundry_2d.py */
   const ASSETS = {
-    arena_juelong: { relpath: "assets/art/arena_juelong.webp", vfx: "law_pulse", sfx: "law_chime" },
-    hero_chan_disciple: { relpath: "assets/art/hero_chan_disciple.webp", vfx: "sword_slash", sfx: "sword_slash" },
-    boss_wen_zhong: { relpath: "assets/art/boss_wen_zhong.webp", vfx: "lightning_whip", sfx: "thunder_whip" },
-    boss_san_xiao: { relpath: "assets/art/boss_san_xiao.webp", vfx: "treasure_burst", sfx: "treasure_chime" },
-    boss_tongtian: { relpath: "assets/art/boss_tongtian.webp", vfx: "sword_slash", sfx: "sword_slash" },
-    elite_zhao_gongming: { relpath: "assets/art/elite_zhao_gongming.webp", vfx: "treasure_burst", sfx: "treasure_chime" },
-    enemy_ten_array_lord: { relpath: "assets/art/enemy_ten_array_lord.webp", vfx: "curse_mist", sfx: "curse_whisper" },
-    enemy_mojia_general: { relpath: "assets/art/enemy_mojia_general.webp", vfx: "seal_slam", sfx: "seal_thud" },
-    card_fantian_seal: { relpath: "assets/art/card_fantian_seal.webp", vfx: "seal_slam", sfx: "seal_thud" },
-    card_yuxu_sword: { relpath: "assets/art/card_yuxu_sword.webp", vfx: "sword_slash", sfx: "sword_slash" },
-    card_xinghuang_banner: { relpath: "assets/art/card_xinghuang_banner.webp", vfx: "banner_ward", sfx: "jade_bell" },
-    card_luobao_coin: { relpath: "assets/art/card_luobao_coin.webp", vfx: "treasure_burst", sfx: "treasure_chime" },
-    card_fire_hood: { relpath: "assets/art/card_fire_hood.webp", vfx: "fire_hood", sfx: "fire_roar" },
-    card_plague_gourd: { relpath: "assets/art/card_plague_gourd.webp", vfx: "curse_mist", sfx: "curse_whisper" },
-    card_taiji_scroll: { relpath: "assets/art/card_taiji_scroll.webp", vfx: "banner_ward", sfx: "law_chime" },
-    card_curse_tribulation: { relpath: "assets/art/card_curse_tribulation.webp", vfx: "curse_mist", sfx: "curse_whisper" }
+    arena_dark_juelong: { relpath: "assets/art/arena_dark_juelong.webp", vfx: "law_pulse", sfx: "law_chime" },
+    hero_chan_dark: { relpath: "assets/art/hero_chan_dark.webp", vfx: "sword_slash", sfx: "sword_slash" },
+    boss_wenzhong_dark: { relpath: "assets/art/boss_wenzhong_dark.webp", vfx: "lightning_whip", sfx: "thunder_whip" },
+    boss_sanxiao_dark: { relpath: "assets/art/boss_sanxiao_dark.webp", vfx: "treasure_burst", sfx: "treasure_chime" },
+    boss_tongtian_dark: { relpath: "assets/art/boss_tongtian_dark.webp", vfx: "sword_slash", sfx: "sword_slash" },
+    enemy_jie_guardian_dark: { relpath: "assets/art/enemy_jie_guardian_dark.webp", vfx: "seal_slam", sfx: "seal_thud" },
+    card_dark_seal: { relpath: "assets/art/card_dark_seal.webp", vfx: "seal_slam", sfx: "seal_thud" },
+    card_dark_sword: { relpath: "assets/art/card_dark_sword.webp", vfx: "sword_slash", sfx: "sword_slash" },
+    card_dark_banner: { relpath: "assets/art/card_dark_banner.webp", vfx: "banner_ward", sfx: "jade_bell" },
+    card_dark_luobao: { relpath: "assets/art/card_dark_luobao.webp", vfx: "treasure_burst", sfx: "treasure_chime" },
+    card_dark_fusion: { relpath: "assets/art/card_dark_fusion.webp", vfx: "treasure_burst", sfx: "treasure_chime" },
+    card_dark_curse: { relpath: "assets/art/card_dark_curse.webp", vfx: "curse_mist", sfx: "curse_whisper" }
   };
+
+  /* Legacy Style-A / v1-bridge art_key aliases -> Style-B assets (keeps the v1 Pyodide bridge rendering until v2 ships) */
+  const LEGACY_ALIAS = {
+    arena_juelong: "arena_dark_juelong",
+    hero_chan_disciple: "hero_chan_dark",
+    boss_wen_zhong: "boss_wenzhong_dark",
+    boss_san_xiao: "boss_sanxiao_dark",
+    boss_tongtian: "boss_tongtian_dark",
+    elite_zhao_gongming: "enemy_jie_guardian_dark",
+    enemy_ten_array_lord: "enemy_jie_guardian_dark",
+    enemy_mojia_general: "enemy_jie_guardian_dark",
+    card_fantian_seal: "card_dark_seal",
+    card_yuxu_sword: "card_dark_sword",
+    card_xinghuang_banner: "card_dark_banner",
+    card_luobao_coin: "card_dark_luobao",
+    card_fire_hood: "card_dark_fusion",
+    card_plague_gourd: "card_dark_curse",
+    card_taiji_scroll: "card_dark_banner",
+    card_curse_tribulation: "card_dark_curse"
+  };
+
+  function canonKey(key) {
+    if (!key) return null;
+    if (ASSETS[key]) return key;
+    const a = LEGACY_ALIAS[key];
+    return a && ASSETS[a] ? a : null;
+  }
 
   function setManifest(manifestObj) {
     if (!manifestObj || !manifestObj.assets) return;
@@ -61,7 +84,7 @@
   }
 
   function assetUrl(artKey) {
-    const entry = ASSETS[artKey] || ASSETS.hero_chan_disciple;
+    const entry = ASSETS[canonKey(artKey) || "hero_chan_dark"] || ASSETS.hero_chan_dark;
     const rel = String(entry.relpath || "").replace(/^\.?\//, "");
     return "./" + rel + ART_VER;
   }
@@ -78,9 +101,7 @@
      1. Hero Gongbi Portrait — 阐教破阵弟子 (Chan Sect Disciple)
      ------------------------------------------------------------------------ */
   function resolveHeroArtKey(opts) {
-    const key = opts && opts.art_key;
-    if (key && ASSETS[key]) return key;
-    return "hero_chan_disciple";
+    return canonKey(opts && opts.art_key) || "hero_chan_dark";
   }
 
   function wardHaloSvg(tone) {
@@ -115,7 +136,13 @@
      2. Fengshen Enemy & Boss Gongbi Portraits (Catalog art_key first + fallback)
      ------------------------------------------------------------------------ */
   function resolveEnemyArtKey(enemy) {
-    if (enemy && enemy.art_key && ASSETS[enemy.art_key]) {
+    const direct = canonKey(enemy && enemy.art_key);
+    if (direct && direct !== "hero_chan_dark") return direct;
+    return canonKey(resolveEnemyArtKeyLegacy(enemy)) || "enemy_jie_guardian_dark";
+  }
+
+  function resolveEnemyArtKeyLegacy(enemy) {
+    if (enemy && enemy.art_key && LEGACY_ALIAS[enemy.art_key]) {
       return enemy.art_key;
     }
     const raw = [enemy && enemy.enemy_id, enemy && enemy.id, enemy && enemy.tier, enemy && enemy.archetype]
@@ -164,7 +191,16 @@
      3. Fengshen Card Gongbi Vignettes (Catalog art_key first + deterministic fallback)
      ------------------------------------------------------------------------ */
   function resolveCardArtKey(card) {
-    if (card && card.art_key && ASSETS[card.art_key]) {
+    const direct = canonKey(card && card.art_key);
+    if (direct) return direct;
+    const cid = String((card && (card.card_id || card.id)) || "").toLowerCase();
+    if (cid.startsWith("fused_")) return "card_dark_fusion";
+    if (cid.startsWith("stolen_")) return "card_dark_luobao";
+    return canonKey(resolveCardArtKeyLegacy(card)) || "card_dark_sword";
+  }
+
+  function resolveCardArtKeyLegacy(card) {
+    if (card && card.art_key && LEGACY_ALIAS[card.art_key]) {
       return card.art_key;
     }
     const type = String((card && (card.card_type || card.type)) || "attack").toLowerCase();
@@ -205,7 +241,7 @@
      ------------------------------------------------------------------------ */
   function getCardVfxSfx(card) {
     const artKey = resolveCardArtKey(card);
-    const assetDef = ASSETS[artKey] || ASSETS.card_yuxu_sword;
+    const assetDef = ASSETS[artKey] || ASSETS.card_dark_sword;
     const cType = String((card && (card.card_type || card.type)) || "attack").toLowerCase();
     const vfxPreset = (card && card.vfx_preset) || assetDef.vfx || (cType === "skill" ? "banner_ward" : "sword_slash");
     const sfxCue = (card && card.sfx_cue) || assetDef.sfx || vfxPreset;
@@ -222,7 +258,7 @@
 
   function getEnemyVfxSfx(enemy) {
     const artKey = resolveEnemyArtKey(enemy);
-    const assetDef = ASSETS[artKey] || ASSETS.enemy_mojia_general;
+    const assetDef = ASSETS[artKey] || ASSETS.enemy_jie_guardian_dark;
     return {
       vfxPreset: (enemy && enemy.vfx_preset) || assetDef.vfx || "sword_slash",
       sfxCue: (enemy && enemy.sfx_cue) || assetDef.sfx || "sword_slash",

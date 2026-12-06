@@ -118,8 +118,8 @@
       card_empty_pile: "This pile is currently empty."
     },
     zh: {
-      doc_title: "封神·玄纸秘匣 (AegisDeck) — RuleForge 零服务器阐截斗法卡牌",
-      brand_title: "封神·玄纸秘匣",
+      doc_title: "封神·玄墨秘匣 (AegisDeck) — RuleForge 零服务器阐截斗法卡牌",
+      brand_title: "封神·玄墨秘匣",
       back_home: "← 返回 RuleForge",
       wasm_pill: "$0/回合 WASM",
       mode_m0: "基线 M0 (演化前)",
@@ -214,7 +214,7 @@
   let lang = "zh";
   let mode = "evolved"; // "baseline" | "evolved"
   let pace = "express"; // "express" (3-node 3-min duel) | "standard" (6-node full)
-  let seed = 61022;
+  let seed = 61012;
   let gameId = null;
   let catalog = null;
   let causalSummary = null;
@@ -340,7 +340,7 @@
     const stageText = document.getElementById("bootStageText");
     const overlay = document.getElementById("bootOverlay");
 
-    worker = new Worker("./pyodide_worker.js?v=5");
+    worker = new Worker("./pyodide_worker.js?v=6");
     worker.onmessage = async (ev) => {
       const msg = ev.data;
       if (!msg) return;
@@ -393,13 +393,13 @@
     const [healthRes, catRes, causalData, codexJson, artManifest] = await Promise.all([
       apiCall("GET", "/health"),
       apiCall("GET", "/catalog"),
-      fetch("./py_bundle/causal_summary.json?v=5")
+      fetch("./py_bundle/causal_summary.json?v=6")
         .then((r) => (r.ok ? r.json() : null))
         .catch(() => null),
-      fetch("./py_bundle/fengshen_codex_ui.json?v=5")
+      fetch("./py_bundle/fengshen_codex_ui.json?v=6")
         .then((r) => (r.ok ? r.json() : null))
         .catch(() => null),
-      fetch("./assets/art/asset_manifest.json?v=5")
+      fetch("./assets/art/asset_manifest.json?v=6")
         .then((r) => (r.ok ? r.json() : null))
         .catch(() => null)
     ]);
@@ -409,6 +409,7 @@
     if (catRes.status === 200) {
       catalog = catRes.data;
     }
+    initFengshenV2();
     if (causalData) {
       causalSummary = causalData;
       if (Array.isArray(causalData.demo_contrast_seeds) && causalData.demo_contrast_seeds.length > 0) {
@@ -455,16 +456,40 @@
     });
   }
 
+  /* Fengshen 2.0 native-mechanic UI layer (fengshen_v2.js): Sky Treasure Clash, Bagua Furnace, Array Gates, Safety+Fun inspector */
+  let v2Inited = false;
+  function initFengshenV2() {
+    if (v2Inited || !window.FengshenV2) return;
+    v2Inited = true;
+    window.FengshenV2.init({
+      apiCall,
+      sendAction: (payload, fx) => sendAction(payload, fx),
+      getLang: () => lang,
+      getVfx: () => vfx,
+      getState: () => state,
+      getCatalog: () => catalog,
+      getGameId: () => gameId,
+      getSelectedHandIndex: () => selectedHandIndex,
+      showToast,
+      playSfx,
+      centerInArena
+    });
+  }
+  function v2Render() {
+    if (window.FengshenV2 && v2Inited && state) window.FengshenV2.render(state);
+  }
+
   async function startNewRun(nextSeed, nextMode, nextPace) {
     if (busy) return;
     busy = true;
     selectedHandIndex = null;
+    if (window.FengshenV2) window.FengshenV2.reset();
     prevState = null;
     mode = nextMode === "baseline" ? "baseline" : "evolved";
     if (nextPace === "express" || nextPace === "standard") {
       pace = nextPace;
     }
-    seed = Math.max(1, Math.min(999999, parseInt(nextSeed, 10) || 61022));
+    seed = Math.max(1, Math.min(999999, parseInt(nextSeed, 10) || 61012));
 
     const seedInp = document.getElementById("seedInput");
     if (seedInp) seedInp.value = String(seed);
@@ -530,6 +555,7 @@
       state = res.data.state;
       renderAll();
       triggerVisualDiffPopups(prevState, state, res.data.events || [], actionPayload, cardFx);
+      if (window.FengshenV2 && v2Inited) window.FengshenV2.onActionResult(prevState, state, res.data.events || [], actionPayload);
     } finally {
       busy = false;
     }
@@ -721,6 +747,7 @@
     renderEnemies();
     renderCommandDock();
     renderPhaseModals();
+    v2Render();
   }
 
   function nodeIconSvg(nodeType) {
@@ -1283,7 +1310,21 @@
     if (!state || state.phase !== "COMBAT") return;
     const hand = (state.player && state.player.hand) || [];
     const card = hand.find((c) => c.hand_index === handIndex);
+    const fs2 = v2Inited ? window.FengshenV2 : null;
+    if (card && fs2 && fs2.isFusionMode()) {
+      fs2.pickCard(card); // Bagua Furnace: hand clicks pick fusion ingredients (even for unplayable Curses)
+      return;
+    }
     if (!card || !card.playable) return;
+    if (fs2 && fs2.interceptCard(card)) return; // 落宝金钱: seize a hovering sky treasure
+    if (fs2 && fs2.wantsGatePick(card) && selectedHandIndex !== handIndex) {
+      selectedHandIndex = handIndex; // Boss Array Gates: pick a Gate (or the shielded Boss body) next
+      renderEnemies();
+      renderCommandDock();
+      v2Render();
+      showToast(lang === "zh" ? "选择目标：点击阵门破阵，或再点此牌/Boss 直击本体（仅 25% 伤害）" : "Pick a target: click a Gate to break the array, or click again / the Boss to hit the shielded body (25% dmg)", "");
+      return;
+    }
 
     const aliveEnemies = (state.enemies || []).filter((e) => e.alive);
     const scope = String(card.target_scope || "").toUpperCase();
@@ -1296,6 +1337,7 @@
       selectedHandIndex = handIndex;
       renderEnemies();
       renderCommandDock();
+      v2Render();
       showToast(t("select_target_hint"), "");
       return;
     }
@@ -1513,7 +1555,7 @@
 
     if (titleEl) {
       titleEl.textContent = phase === "VICTORY" ? t("victory_h") : t("defeat_h");
-      titleEl.style.color = phase === "VICTORY" ? "#0f766e" : "#c83b31";
+      titleEl.style.color = phase === "VICTORY" ? "#2dd4bf" : "#f26255"; /* Style-B dark: jade / cinnabar glow */
     }
     if (subEl) {
       const modeName = mode === "evolved" ? t("mode_mstar") : t("mode_m0");
@@ -2309,6 +2351,30 @@
       }
     });
   }
+
+  /* Dev-only: inject a Fengshen-2.0 mock GameView patch for visual QA when the v2 bridge is unavailable. */
+  window.__AEGIS_DEV = {
+    applyMock(m) {
+      if (!state || !m) return;
+      const bossId = (state.enemies && state.enemies[0] && state.enemies[0].instance_id) || "e_0";
+      const fix = (o) => JSON.parse(JSON.stringify(o).split("$E0").join(bossId));
+      const patch = fix(m.state_patch || {});
+      Object.assign(state, patch);
+      const hp = (m.hand_patch || []);
+      ((state.player && state.player.hand) || []).forEach((c, i) => { if (hp[i]) Object.assign(c, hp[i]); });
+      if (m.enemy_patch && state.enemies && state.enemies[0]) Object.assign(state.enemies[0], fix(m.enemy_patch));
+      renderAll();
+    },
+    getState: () => state,
+    /* Headless seed scan: create a throw-away game and run the Red-Team loop probe for (seed, mode). */
+    async probeSeed(s, m) {
+      const g = await apiCall("POST", "/games", { seed: s, mode: m, pace, boss_id: null });
+      const id = g.data && g.data.game_id;
+      if (!id) return null;
+      const r = await apiCall("POST", `/games/${encodeURIComponent(id)}/simulate_probe`, { probe: "REDTEAM_LOOP" });
+      return r.data || null;
+    }
+  };
 
   wireTooltips();
   wireControls();

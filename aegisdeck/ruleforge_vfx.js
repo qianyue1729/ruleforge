@@ -32,8 +32,8 @@
     foam: "#e3f4f6",
     verdigris: "#1b8a7a",
     sand: "#d49b4b",
-    ink: "#1c1917",
-    paper: "#fffdf9"
+    ink: "#6a4a8a",
+    paper: "#f3ead2"
   };
 
   function prefersReducedMotion() {
@@ -294,6 +294,29 @@
         rings.push({ x, y, r0: 14, r1: 76 * scale, color: MINERAL.gold, width: 3.4, age: 0, life: 0.42 });
         spawnSparks(x, y, 20, [MINERAL.cinnabar, MINERAL.goldBright, MINERAL.gold], 60, 195, 2, 4.2, 0.48);
         hitStop(36);
+      } else if (p === "bagua_vortex") {
+        // Fengshen 2.0 · Bagua Furnace: imploding octagram rings + golden/jade sparks, then a bright flare
+        for (let i = 0; i < 4; i++) {
+          rings.push({ x, y, r0: (150 - i * 26) * scale, r1: 10, color: i % 2 ? MINERAL.celadonGlow : MINERAL.goldBright, width: 3.4 - i * 0.4, age: -i * 0.07, life: 0.55, oct: true });
+        }
+        rings.push({ x, y, r0: 8, r1: 120 * scale, color: MINERAL.goldBright, width: 5, age: -0.5, life: 0.5, oct: true, double: true });
+        spawnSparks(x, y, 34, [MINERAL.goldBright, MINERAL.celadonGlow, MINERAL.gold, MINERAL.paper], 90, 300, 2.2, 5, 0.7);
+        hitStop(48);
+        screenShake(3.5, 3.5, 190);
+      } else if (p === "treasure_seize") {
+        // Fengshen 2.0 · Luobao Jinqian seizes a hovering Treasure out of the sky
+        rings.push({ x, y, r0: 10, r1: 96 * scale, color: MINERAL.goldBright, width: 4.5, age: 0, life: 0.46, double: true });
+        slashes.push({ x, y, angle: -1.2, radius: 74 * scale, color: MINERAL.gold, core: MINERAL.paper, age: 0, life: 0.34 });
+        slashes.push({ x, y, angle: 1.2, radius: 64 * scale, color: MINERAL.celadonGlow, core: MINERAL.paper, age: 0, life: 0.3 });
+        spawnSparks(x, y, 30, [MINERAL.goldBright, MINERAL.gold, MINERAL.paper], 70, 260, 2.4, 5.2, 0.62);
+        hitStop(40);
+      } else if (p === "gate_shatter") {
+        // Fengshen 2.0 · Array Gate broken: cinnabar shock rings + gold shards + camera shake
+        rings.push({ x, y, r0: 10, r1: 128 * scale, color: MINERAL.cinnabar, width: 6, age: 0, life: 0.5, double: true });
+        rings.push({ x, y, r0: 6, r1: 92 * scale, color: MINERAL.goldBright, width: 3.6, age: 0, life: 0.42, oct: true });
+        spawnSparks(x, y, 40, [MINERAL.cinnabar, MINERAL.goldBright, MINERAL.gold, MINERAL.paper], 110, 340, 2.4, 6, 0.66);
+        hitStop(62);
+        screenShake(6, 5, 230);
       }
     }
 
@@ -432,6 +455,7 @@
         rg.age += dt;
         const t = rg.age / rg.life;
         if (t >= 1) { rings.splice(i, 1); continue; }
+        if (t < 0) continue; // delayed ring (staggered presets)
         const ease = 1 - Math.pow(1 - t, 3);
         const r = rg.r0 + (rg.r1 - rg.r0) * ease;
         ctx.save();

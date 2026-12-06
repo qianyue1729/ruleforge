@@ -676,7 +676,7 @@ a.resource.port-link:hover {
   background-color: #f6f0e1;
   background-image:
     linear-gradient(180deg, rgba(250, 247, 240, 0.16) 0%, rgba(250, 247, 240, 0.04) 55%, rgba(250, 247, 240, 0.28) 100%),
-    url("./aegisdeck/assets/art/arena_juelong.webp?v=5");
+    url("./aegisdeck/assets/art/arena_dark_juelong.webp?v=6");
   background-size: cover;
   background-position: center bottom;
   padding: 14px 18px 14px;
@@ -2215,3 +2215,33 @@ footer.foot-note {
     transition: none; transform: none; opacity: 1;
   }
 }
+
+/* ==========================================================================
+   AegisDeck: Fengshen 2.0 exhibition plate — Style B (dark_xuan_gilded) is genre-native and
+   intentionally NOT the warm Xuan-paper portal look. Scoped to #aegisdeck-showcase only.
+   ========================================================================== */
+#aegisdeck-showcase .aegis-gongbi-stage {
+  background-color: #0b121b;
+  background-image:
+    radial-gradient(ellipse at 50% 108%, rgba(230, 185, 92, 0.2) 0%, transparent 55%),
+    linear-gradient(180deg, rgba(8, 12, 19, 0.2) 0%, rgba(8, 12, 19, 0.0) 55%, rgba(8, 12, 19, 0.5) 100%),
+    url("./aegisdeck/assets/art/arena_dark_juelong.webp?v=6");
+  border-color: #b8893a;
+  box-shadow: inset 0 0 0 2px rgba(230, 185, 92, 0.2), 0 10px 30px rgba(12, 17, 24, 0.28);
+}
+#aegisdeck-showcase .ag-pill { background: rgba(10, 15, 23, 0.82); color: #ece4cf; border-color: rgba(230, 185, 92, 0.4); }
+#aegisdeck-showcase .ag-pill.m0 { color: #ff8b80; border-color: rgba(239, 68, 68, 0.55); }
+#aegisdeck-showcase .ag-pill.mstar { background: linear-gradient(180deg, #14b8a6, #0f766e); border-color: #2dd4bf; color: #04110f; }
+#aegisdeck-showcase .ag-pill.gold { background: rgba(230, 185, 92, 0.16); color: #f8dd9a; border-color: rgba(230, 185, 92, 0.6); }
+#aegisdeck-showcase .ag-pill.teal { color: #2dd4bf; border-color: rgba(45, 212, 191, 0.5); background: rgba(10, 15, 23, 0.82); }
+#aegisdeck-showcase .ag-pill-vs { color: #c7bfaa; }
+#aegisdeck-showcase .ag-stage-actor img { filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.7)); }
+#aegisdeck-showcase .ag-stage-name { background: rgba(10, 15, 23, 0.84); color: #f8dd9a; border-color: rgba(230, 185, 92, 0.5); }
+#aegisdeck-showcase .ag-stage-intent { background: rgba(10, 15, 23, 0.9); color: #ff8b80; border-color: #ef4444; }
+#aegisdeck-showcase .ag-mini-card { background: linear-gradient(180deg, #172131, #0f1722); border-color: #b8893a; color: #ece4cf; box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55); }
+#aegisdeck-showcase .ag-mini-card.atk { border-color: #d9493d; }
+#aegisdeck-showcase .ag-mini-card.skl { border-color: #1fae9f; }
+#aegisdeck-showcase .ag-mini-card.pwr { border-color: #e6b95c; }
+#aegisdeck-showcase .ag-mini-card strong { color: #f8dd9a; }
+#aegisdeck-showcase .ag-mini-card small { color: #c7bfaa; }
+#aegisdeck-showcase .ag-mini-cost { background: radial-gradient(circle at 34% 28%, #fff1c4, #e6b95c 60%, #8f631f); color: #1b1304; border-color: #f8dd9a; }

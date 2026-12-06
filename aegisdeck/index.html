@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh" class="theme-dark-xuan has-dark-art">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>封神·玄纸秘匣 (AegisDeck) — RuleForge 零服务器阐截斗法卡牌</title>
+  <title>封神·玄墨秘匣 (AegisDeck) — RuleForge 零服务器阐截斗法卡牌</title>
   <meta
     name="description"
-    content="封神·玄纸秘匣 (AegisDeck: Fengshen Edition): RuleForge 第二款可玩品类。基于 100 回 62 万字《封神演义》原著图谱与纯浏览器 Pyodide WASM，同种子实玩对比演化前 M0 与编译版 M*。"
+    content="封神·玄墨秘匣 (AegisDeck: Fengshen Edition): RuleForge 第二款可玩品类。基于 100 回 62 万字《封神演义》原著图谱与纯浏览器 Pyodide WASM，同种子实玩对比演化前 M0 与编译版 M*。"
   />
   <link
     rel="icon"
@@ -19,7 +19,8 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Kalam:wght@400;700&family=Ma+Shan+Zheng&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles.css?v=5" />
+  <link rel="stylesheet" href="./styles.css?v=6" />
+  <link rel="stylesheet" href="./styles_dark.css?v=6" />
 </head>
 <body>
   <!-- Global Hand-Drawn Sketch Filters -->
@@ -43,7 +44,7 @@
         <polygon points="24,14 33,19.5 33,30.5 24,36 15,30.5 15,19.5" fill="#fffdf9" stroke="#0f766e" stroke-width="2" />
         <circle cx="24" cy="25" r="4" fill="#c83b31" />
       </svg>
-      <h1>封神·玄纸秘匣</h1>
+      <h1>封神·玄墨秘匣</h1>
       <p id="bootSubtitle">正在唤醒《封神演义·阐截斗法》零服务器 Python 规则引擎（$0/回合）...</p>
       <div class="boot-bar"><div class="boot-bar-fill" id="bootBarFill"></div></div>
       <div class="boot-stage" id="bootStageText">正在初始化 Pyodide WebAssembly 运行时...</div>
@@ -61,7 +62,7 @@
             <path d="M19 9L28 13V20C28 25.2 24 29.2 19 31.2C14 29.2 10 25.2 10 20V13L19 9Z" fill="#d9f0ec" stroke="#0f766e" stroke-width="1.8" />
             <circle cx="19" cy="20" r="3.4" fill="#c83b31" />
           </svg>
-          <span class="brand-title" data-i18n="brand_title">封神·玄纸秘匣</span>
+          <span class="brand-title" data-i18n="brand_title">封神·玄墨秘匣</span>
           <span class="brand-sub" data-i18n="wasm_pill">$0/回合 WASM</span>
         </div>
       </div>
@@ -80,7 +81,7 @@
 
         <div class="seed-box" title="Lock seed to compare M0 vs M* on the exact same run">
           <span data-i18n="seed_lbl">Seed</span>
-          <input type="number" id="seedInput" value="61022" min="1" max="999999" aria-label="Run Seed" />
+          <input type="number" id="seedInput" value="61012" min="1" max="999999" aria-label="Run Seed" />
           <button type="button" class="icon-pill-btn" id="btnReplaySeed" data-i18n="btn_replay">Replay</button>
           <button type="button" class="icon-pill-btn" id="btnRandomSeed" data-i18n="btn_rand">New</button>
         </div>
@@ -354,9 +355,9 @@
           </div>
           <div class="contrast-seed-bar" id="contrastSeedBar">
             <span data-i18n="contrast_seeds_lbl">实证 M0 漏洞 → M* 拦停对照种子：</span>
-            <button type="button" class="icon-pill-btn contrast-seed-btn" data-preset-seed="61022">#61022</button>
-            <button type="button" class="icon-pill-btn contrast-seed-btn" data-preset-seed="61023">#61023</button>
-            <button type="button" class="icon-pill-btn contrast-seed-btn" data-preset-seed="61011">#61011</button>
+            <button type="button" class="icon-pill-btn contrast-seed-btn" data-preset-seed="61012">#61012</button>
+            <button type="button" class="icon-pill-btn contrast-seed-btn" data-preset-seed="61004">#61004</button>
+            <button type="button" class="icon-pill-btn contrast-seed-btn" data-preset-seed="61002">#61002</button>
           </div>
           <p class="probe-sub" id="probeResultText" data-i18n="probe_hint">实测当前规则（基线 M0 vs 演化版 M*）下，0 费过牌循环能否打出无限连击/一回合秒杀。</p>
         </div>
@@ -371,9 +372,10 @@
     </div>
   </div>
 
-  <script src="./ruleforge_vfx.js?v=5"></script>
+  <script src="./ruleforge_vfx.js?v=6"></script>
   <script src="./ruleforge_sfx.js?v=5"></script>
-  <script src="./art.js?v=5"></script>
-  <script src="./app.js?v=5"></script>
+  <script src="./art.js?v=6"></script>
+  <script src="./fengshen_v2.js?v=6"></script>
+  <script src="./app.js?v=6"></script>
 </body>
 </html>
