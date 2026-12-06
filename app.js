@@ -68,6 +68,18 @@
       ins_game: "RuleForge 1:1 Counterpart",
       ins_why: "Key architectural delta",
 
+      fp_k: "Mandatory 4-Stage Game-Forging Pipeline",
+      fp_h: "Stage 0 Style & Stack Lock → Visual Foundry Delivery",
+      fp_p: "Every RuleForge game—whether 3D grand-strategy (Xiande 954) or 2D roguelike deckbuilder (AegisDeck Fengshen)—executes the same four locked stages with strict presentation-vs-physics isolation (0.0000 simulation drift).",
+      fp0_h: "Art Style & Tech Stack Lock",
+      fp0_p: "Commit to a visual style bible (Ming Xuan Gongbi / Song Ink 3D) and client runtime stack (Pyodide 2D Canvas vs. Godot WebGL2) before Stage 1.",
+      fp1_h: "1:1 Corpus World Sandbox",
+      fp1_p: "Compile primary texts into auditable SQLite atlases (64-table 954 CE / 16-table Fengshen) sealed behind a strict temporal & narrative veil.",
+      fp2_h: "Compile-Time Rule Evolution",
+      fp2_p: "Let multi-agent friction file 0-AP petitions and compile only laws surviving the 500-seed Gate-3 conservation ratchet (+0 UI bloat).",
+      fp3_h: "Visual Foundry & Static CDN",
+      fp3_p: "Process alpha-matted 2D WebP art (0.49 MB) or Tripo+Blender 3D GLB, wire Canvas 2D VFX + Web Audio SFX, and ship at $0/turn.",
+
       sec_p1_k: "Pillar 1 · Corpus-Grounded World Sandbox",
       sec_p1_h: "10M+ characters of history, modeled 1:1",
       sec_p1_p:
@@ -463,6 +475,18 @@
       ins_std: "标准 Agent Harness 组件",
       ins_game: "RuleForge 1:1 对应模块",
       ins_why: "核心改造与架构差异",
+
+      fp_k: "强制四阶段游戏锻造流水线",
+      fp_h: "Stage 0 风格与技术栈定调 → Visual Foundry 美术与特效交付",
+      fp_p: "无论是 3D 大战略沙盘（显德九五四）还是 2D 肉鸽卡牌（封神·玄纸秘匣），每款 RuleForge 游戏都严格执行四阶段流水线与表现层/物理层绝对隔离（确保规则演进 0.0000 数值漂移）。",
+      fp0_h: "美术风格 × 技术栈锁定",
+      fp0_p: "在建模前锁定风格圣经（明宣工笔矿物重彩 / 宋画青绿 3D）与运行时栈（Pyodide 2D Canvas 或 Godot WebGL2）。",
+      fp1_h: "支柱一 · 1:1 原典沙盘",
+      fp1_p: "解析千万字史料 / 百回封神原典为可审计 SQLite 图谱（64 表 / 16 表），以硬性时间与剧透帷幕封锁幕后信息。",
+      fp2_h: "支柱二 · 编译期规则进化",
+      fp2_p: "多智能体实战提交 0-AP 摩擦奏疏，仅编译活过 500 局 Gate 3 守恒铁闸的新法则（严控按钮膨胀）。",
+      fp3_h: "Stage 3 视觉工坊与静态交付",
+      fp3_p: "经 src/ruleforge_art/ 产出透明通道工笔 WebP（0.49 MB）或 3D GLB，接入 Canvas 2D 粒子与 Web Audio 音效，$0/回合直达 CDN。",
 
       sec_p1_k: "支柱一 · 千万字史料驱动的 1:1 沙箱建模",
       sec_p1_h: "千万字原典史料，1:1 复刻五代沙盘",

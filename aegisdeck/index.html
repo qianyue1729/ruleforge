@@ -19,7 +19,7 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Kalam:wght@400;700&family=Ma+Shan+Zheng&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles.css?v=3" />
+  <link rel="stylesheet" href="./styles.css?v=5" />
 </head>
 <body>
   <!-- Global Hand-Drawn Sketch Filters -->
@@ -97,6 +97,7 @@
         <button type="button" class="tool-btn byok-btn" id="btnOpenByok">
           <span data-i18n="btn_byok">BYOK 军师</span>
         </button>
+        <button type="button" class="mute-btn" id="btnMuteToggle" title="音效开关 / Toggle SFX" aria-label="Toggle Sound" aria-pressed="false"></button>
         <button type="button" class="lang-btn" id="btnLangToggle" title="Switch 中文 / EN">EN</button>
       </div>
     </header>
@@ -114,6 +115,7 @@
 
     <!-- 3. TACTICAL COMBAT ARENA -->
     <main class="arena-frame" id="arenaFrame">
+      <canvas id="vfxCanvas" class="vfx-canvas" aria-hidden="true"></canvas>
       <span class="arena-corner-mark tl" id="arenaRuleTag">RULEFORGE · EVOLVED M*</span>
       <span class="arena-corner-mark tr" id="arenaSeedTag">SEED #101 · I1–I6 VERIFIED</span>
 
@@ -369,7 +371,9 @@
     </div>
   </div>
 
-  <script src="./art.js?v=4"></script>
-  <script src="./app.js?v=4"></script>
+  <script src="./ruleforge_vfx.js?v=5"></script>
+  <script src="./ruleforge_sfx.js?v=5"></script>
+  <script src="./art.js?v=5"></script>
+  <script src="./app.js?v=5"></script>
 </body>
 </html>

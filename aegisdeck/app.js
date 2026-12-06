@@ -80,7 +80,7 @@
       contrast_seeds_lbl: "Verified M0-Exploit → M*-Blocked Seeds:",
       probe_hint: "Test whether 0-cost treasure cycling can trigger an infinite OTK under the currently active rules (Baseline M0 vs Evolved M*).",
       hero_name: "Chan Sect Disciple",
-      act_label: "Fengshen · Chan vs. Jie",
+      act_label: "Fengshen",
       mode_evolved_title: "Evolved M* Compiled Laws Active",
       mode_baseline_title: "Baseline M0 Skeleton (Before Evolution)",
       m0_hint: "Baseline M0 omits evolved stabilizers. Toggle Evolved M* on this exact seed to feel RuleForge's compiled laws!",
@@ -226,6 +226,7 @@
   let busy = false;
   let toastTimer = null;
   let lastProjectedAction = null;
+  let vfx = null;
 
   const pendingRpc = new Map();
   let rpcCounter = 0;
@@ -282,12 +283,64 @@
     });
   }
 
+  function playSfx(cue) {
+    if (window.RuleForgeSFX && typeof window.RuleForgeSFX.play === "function") {
+      window.RuleForgeSFX.play(cue);
+    }
+  }
+
+  function syncMuteButton() {
+    const btn = document.getElementById("btnMuteToggle");
+    if (!btn) return;
+    const muted = Boolean(window.RuleForgeSFX && window.RuleForgeSFX.isMuted());
+    btn.classList.toggle("muted", muted);
+    btn.setAttribute("aria-pressed", String(muted));
+    btn.innerHTML = window.AegisArt ? window.AegisArt.soundIcon(muted) : (muted ? "🔇" : "🔊");
+    btn.title =
+      lang === "zh"
+        ? muted
+          ? "音效已静音（点击开启）"
+          : "音效已开启（点击静音）"
+        : muted
+          ? "SFX Muted (Click to Unmute)"
+          : "SFX On (Click to Mute)";
+  }
+
+  function centerInArena(el) {
+    const arena = document.getElementById("arenaFrame");
+    if (!arena) return { x: 240, y: 180 };
+    const ar = arena.getBoundingClientRect();
+    if (!el) return { x: ar.width * 0.5, y: ar.height * 0.48 };
+    const r = el.getBoundingClientRect();
+    return {
+      x: r.left + r.width * 0.5 - ar.left,
+      y: r.top + r.height * 0.45 - ar.top
+    };
+  }
+
+  function triggerAnimClass(el, cls) {
+    if (!el) return;
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+  }
+
+  function initVfx() {
+    const canvas = document.getElementById("vfxCanvas");
+    const arena = document.getElementById("arenaFrame");
+    if (window.RuleForgeVFX && canvas && arena) {
+      vfx = window.RuleForgeVFX.create(canvas, arena, { ambient: true });
+      vfx.bindCardTilt(document.getElementById("handZone"));
+      vfx.bindCardTilt(document.getElementById("draftCardsGrid"));
+    }
+  }
+
   function initWorker() {
     const bar = document.getElementById("bootBarFill");
     const stageText = document.getElementById("bootStageText");
     const overlay = document.getElementById("bootOverlay");
 
-    worker = new Worker("./pyodide_worker.js?v=3");
+    worker = new Worker("./pyodide_worker.js?v=5");
     worker.onmessage = async (ev) => {
       const msg = ev.data;
       if (!msg) return;
@@ -337,16 +390,22 @@
      Boot Hydration & Game Lifecycle
      ------------------------------------------------------------------------ */
   async function hydrateAfterBoot() {
-    const [healthRes, catRes, causalData, codexJson] = await Promise.all([
+    const [healthRes, catRes, causalData, codexJson, artManifest] = await Promise.all([
       apiCall("GET", "/health"),
       apiCall("GET", "/catalog"),
-      fetch("./py_bundle/causal_summary.json?v=3")
+      fetch("./py_bundle/causal_summary.json?v=5")
         .then((r) => (r.ok ? r.json() : null))
         .catch(() => null),
-      fetch("./py_bundle/fengshen_codex_ui.json?v=3")
+      fetch("./py_bundle/fengshen_codex_ui.json?v=5")
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null),
+      fetch("./assets/art/asset_manifest.json?v=5")
         .then((r) => (r.ok ? r.json() : null))
         .catch(() => null)
     ]);
+    if (artManifest && window.AegisArt && typeof window.AegisArt.setManifest === "function") {
+      window.AegisArt.setManifest(artManifest);
+    }
     if (catRes.status === 200) {
       catalog = catRes.data;
     }
@@ -432,11 +491,34 @@
     }
   }
 
-  async function sendAction(actionPayload) {
+  async function sendAction(actionPayload, fxMeta) {
     if (busy || !gameId) return;
     busy = true;
     selectedHandIndex = null;
     prevState = state ? JSON.parse(JSON.stringify(state)) : null;
+
+    // Capture card & target geometry BEFORE DOM updates so flight trails originate cleanly
+    let cardFx = null;
+    if (actionPayload && actionPayload.kind === "PLAY_CARD" && prevState) {
+      const hand = (prevState.player && prevState.player.hand) || [];
+      const card = hand.find((c) => c.hand_index === actionPayload.card_index);
+      const cardEl = document.querySelector(`[data-hand-idx="${CSS.escape(String(actionPayload.card_index))}"]`);
+      const targetEl = actionPayload.target_id
+        ? document.querySelector(`[data-enemy-vis="${CSS.escape(String(actionPayload.target_id))}"]`)
+        : null;
+      if (card && window.AegisArt) {
+        const meta = window.AegisArt.getCardVfxSfx(card);
+        cardFx = {
+          card,
+          vfxPreset: meta.vfxPreset,
+          sfxCue: meta.sfxCue,
+          trailColor: meta.trailColor,
+          fromRect: (fxMeta && fxMeta.fromRect) || (cardEl ? cardEl.getBoundingClientRect() : null),
+          targetId: actionPayload.target_id || null,
+          targetRect: targetEl ? targetEl.getBoundingClientRect() : null
+        };
+      }
+    }
 
     try {
       const res = await apiCall("POST", `/games/${encodeURIComponent(gameId)}/action`, actionPayload);
@@ -447,14 +529,14 @@
       }
       state = res.data.state;
       renderAll();
-      triggerVisualDiffPopups(prevState, state, res.data.events || []);
+      triggerVisualDiffPopups(prevState, state, res.data.events || [], actionPayload, cardFx);
     } finally {
       busy = false;
     }
   }
 
   /* ------------------------------------------------------------------------
-     Floating Damage / Block / Heal / Evolved Law Popups
+     Floating Damage / Block / Heal / Evolved Law Popups + Canvas VFX & SFX
      ------------------------------------------------------------------------ */
   function spawnFloat(containerEl, text, cls) {
     if (!containerEl) return;
@@ -465,29 +547,95 @@
     setTimeout(() => el.remove(), 1100);
   }
 
-  function triggerVisualDiffPopups(before, after, events) {
+  function emitFloat(anchorEl, fallbackLayer, text, tone) {
+    if (vfx && anchorEl) {
+      const pt = centerInArena(anchorEl);
+      vfx.floatNumber(pt.x, pt.y - 26, text, tone);
+    } else {
+      spawnFloat(fallbackLayer, text, tone);
+    }
+  }
+
+  function triggerVisualDiffPopups(before, after, events, actionPayload, cardFx) {
     if (!before || !after) return;
     const heroLayer = document.getElementById("heroFloatLayer");
     const heroVis = document.getElementById("heroVisualWrap");
+    const heroPt = centerInArena(heroVis);
+    const kind = (actionPayload && actionPayload.kind) || "";
 
+    // 1. Card-play VFX, flight trail, hero lunge & SFX
+    if (kind === "PLAY_CARD" && cardFx) {
+      const cType = String(cardFx.card.card_type || cardFx.card.type || "ATTACK").toLowerCase();
+      const scope = String(cardFx.card.target_scope || "").toUpperCase();
+      playSfx(cardFx.sfxCue);
+
+      if (cType === "attack" && scope !== "SELF") {
+        triggerAnimClass(heroVis, "lunge-right");
+        if (scope === "ALL_ENEMIES") {
+          const aliveEls = Array.from(document.querySelectorAll(".enemy-unit:not(.dead) .actor-visual-wrap"));
+          const targets = aliveEls.length ? aliveEls : Array.from(document.querySelectorAll(".enemy-unit .actor-visual-wrap"));
+          targets.forEach((el) => {
+            const pt = centerInArena(el);
+            if (vfx) {
+              if (cardFx.fromRect) vfx.playCardTrail(cardFx.fromRect, el.getBoundingClientRect(), { color: cardFx.trailColor });
+              vfx.burst(cardFx.vfxPreset, pt.x, pt.y, { scale: 1.05 });
+            }
+          });
+        } else {
+          const targetEl =
+            (cardFx.targetId && document.querySelector(`[data-enemy-vis="${CSS.escape(String(cardFx.targetId))}"]`)) ||
+            document.querySelector(".enemy-unit .actor-visual-wrap");
+          const pt = centerInArena(targetEl);
+          if (vfx) {
+            const toRect = targetEl ? targetEl.getBoundingClientRect() : cardFx.targetRect;
+            if (cardFx.fromRect && toRect) vfx.playCardTrail(cardFx.fromRect, toRect, { color: cardFx.trailColor });
+            vfx.burst(cardFx.vfxPreset, pt.x, pt.y, { scale: 1.05 });
+          }
+        }
+        if (vfx && (cardFx.vfxPreset === "seal_slam" || cardFx.vfxPreset === "fire_hood" || cardFx.vfxPreset === "lightning_whip")) {
+          vfx.screenShake(7, 3, 190);
+        }
+      } else {
+        if (vfx) {
+          if (cardFx.fromRect && heroVis) vfx.playCardTrail(cardFx.fromRect, heroVis.getBoundingClientRect(), { color: cardFx.trailColor });
+          vfx.burst(cardFx.vfxPreset, heroPt.x, heroPt.y, { scale: 0.95 });
+        }
+      }
+    } else if (kind === "END_TURN" || kind === "DRAFT_CARD" || kind === "CAMP_ACTION" || kind === "CHOOSE_ROUTE") {
+      playSfx("card_draw");
+    }
+
+    // 2. Hero HP / Block diffs (including Enemy Turn impacts)
     if (before.player && after.player) {
       const hpDiff = after.player.hp - before.player.hp;
       const blkDiff = after.player.block - before.player.block;
       if (hpDiff < 0) {
-        spawnFloat(heroLayer, String(hpDiff), "dmg");
-        if (heroVis) {
-          heroVis.classList.remove("hit-shake");
-          void heroVis.offsetWidth;
-          heroVis.classList.add("hit-shake");
+        emitFloat(heroVis, heroLayer, String(hpDiff), "dmg");
+        triggerAnimClass(heroVis, "hit-shake");
+        if (kind === "END_TURN") {
+          const attacker =
+            (before.enemies || []).find((e) => e.alive && e.intent && String(e.intent.kind || "").toUpperCase().includes("ATTACK")) ||
+            (before.enemies || []).find((e) => e.alive);
+          if (attacker) {
+            const attEl = document.querySelector(`[data-enemy-vis="${CSS.escape(String(attacker.instance_id))}"]`);
+            triggerAnimClass(attEl, "lunge-left");
+            const eFx = window.AegisArt ? window.AegisArt.getEnemyVfxSfx(attacker) : { vfxPreset: "sword_slash", sfxCue: "sword_slash" };
+            if (vfx) {
+              vfx.burst(eFx.vfxPreset, heroPt.x, heroPt.y, { scale: 1.05 });
+              vfx.screenShake(7, 3, 185);
+            }
+            playSfx(eFx.sfxCue);
+          }
         }
       } else if (hpDiff > 0) {
-        spawnFloat(heroLayer, "+" + hpDiff + " HP", "heal");
+        emitFloat(heroVis, heroLayer, "+" + hpDiff + " HP", "heal");
       }
       if (blkDiff > 0) {
-        spawnFloat(heroLayer, "+" + blkDiff + (lang === "zh" ? " 护盾" : " Block"), "blk");
+        emitFloat(heroVis, heroLayer, "+" + blkDiff + (lang === "zh" ? " 护盾" : " Block"), "blk");
       }
     }
 
+    // 3. Enemy HP / Block diffs
     const beforeEnemies = new Map((before.enemies || []).map((e) => [e.instance_id, e]));
     (after.enemies || []).forEach((e) => {
       const prev = beforeEnemies.get(e.instance_id);
@@ -497,22 +645,39 @@
       const hpDiff = e.hp - prev.hp;
       const blkDiff = e.block - prev.block;
       if (hpDiff < 0) {
-        spawnFloat(layer, String(hpDiff), "dmg");
-        if (vis) {
-          vis.classList.remove("hit-shake");
-          void vis.offsetWidth;
-          vis.classList.add("hit-shake");
-        }
+        emitFloat(vis, layer, String(hpDiff), "dmg");
+        triggerAnimClass(vis, "hit-shake");
+        if (vfx && hpDiff <= -12) vfx.screenShake(6, 2.5, 160);
       } else if (blkDiff > 0) {
-        spawnFloat(layer, "+" + blkDiff, "blk");
+        emitFloat(vis, layer, "+" + blkDiff, "blk");
       }
     });
 
-    if (Array.isArray(events)) {
-      const lawEv = events.find((ev) => ev && (ev.kind === "INVOKE_MECHANIC" || ev.kind === "LAW_TRIGGER"));
-      if (lawEv) {
-        spawnFloat(heroLayer, pickLoc(lawEv, "text") || "Law Triggered", "law");
-      }
+    // 4. Compiled RuleForge Law Trigger Pulse (checks events AND passive law counter delta)
+    const prevLawSum = (before.active_laws || []).reduce((acc, l) => acc + Number(l.triggers_this_combat || 0), 0);
+    const nextLawSum = (after.active_laws || []).reduce((acc, l) => acc + Number(l.triggers_this_combat || 0), 0);
+    const lawEv = Array.isArray(events)
+      ? events.find((ev) => ev && (ev.kind === "INVOKE_MECHANIC" || ev.kind === "LAW_TRIGGER"))
+      : null;
+
+    if (lawEv || nextLawSum > prevLawSum) {
+      const centerPt = centerInArena(null);
+      const vp = (after && after.visual_presentation) || (catalog && catalog.visual_presentation) || {};
+      if (vfx) vfx.burst(vp.law_vfx_preset || "law_pulse", centerPt.x, centerPt.y, { scale: 1.0 });
+      playSfx(vp.law_sfx_cue || "law_chime");
+      const lawLabel =
+        (lawEv && pickLoc(lawEv, "text")) ||
+        (lang === "zh" ? "✦ 编译法则触发" : "✦ Compiled Law Fired");
+      emitFloat(heroVis, heroLayer, lawLabel, "law");
+    }
+
+    // 5. Victory / Defeat audio & celebratory VFX
+    if (after.phase === "VICTORY" && before.phase !== "VICTORY") {
+      const centerPt = centerInArena(null);
+      if (vfx) vfx.burst("treasure_burst", centerPt.x, centerPt.y, { scale: 1.35 });
+      playSfx("victory_gong");
+    } else if (after.phase === "DEFEAT" && before.phase !== "DEFEAT") {
+      playSfx("defeat_bell");
     }
   }
 
@@ -610,7 +775,7 @@
             ? hasCampBranch
               ? lang === "zh"
                 ? `${stepNum}. 阵眼择路 (精英/灵泉)`
-                : `${stepNum}. Array Fork (Elite/Spring)`
+                : `${stepNum}. Array Fork`
               : lang === "zh"
                 ? `${stepNum}. 精英岔路 (A/B)`
                 : `${stepNum}. Elite (A/B)`
@@ -684,7 +849,19 @@
     const p = state.player || {};
     const vis = document.getElementById("heroVisualWrap");
     if (vis) {
-      vis.innerHTML = window.AegisArt.heroSvg({ block: p.block || 0, mode });
+      const vp = (state && state.visual_presentation) || (catalog && catalog.visual_presentation) || {};
+      const heroArtKey = p.art_key || vp.hero_art_key || "hero_chan_disciple";
+      const hasBlock = Number(p.block || 0) > 0;
+      const renderKey = `${heroArtKey}|${hasBlock ? 1 : 0}|${mode}`;
+      if (vis.dataset.renderedKey !== renderKey) {
+        vis.dataset.renderedKey = renderKey;
+        vis.innerHTML = window.AegisArt.heroHtml({
+          art_key: heroArtKey,
+          block: p.block || 0,
+          mode,
+          alt: t("hero_name")
+        });
+      }
     }
     const nameEl = document.getElementById("heroName");
     if (nameEl) nameEl.textContent = t("hero_name");
@@ -885,6 +1062,7 @@
     if (!cluster) return;
     const enemies = state.enemies || [];
     const needsTarget = selectedHandIndex !== null;
+    cluster.classList.toggle("multi", enemies.length > 1);
 
     cluster.innerHTML = enemies
       .map((e) => {
@@ -948,7 +1126,16 @@
                 : `<div class="intent-badge intent-block">${lang === "zh" ? "已击败" : "Defeated"}</div>`
             }
             <div class="actor-visual-wrap" data-enemy-vis="${escapeHtml(e.instance_id)}">
-              ${window.AegisArt.enemySvg({ id: e.enemy_id, name, tier, block: blk })}
+              ${window.AegisArt.enemyHtml({
+                enemy_id: e.enemy_id,
+                id: e.enemy_id,
+                art_key: e.art_key,
+                vfx_preset: e.vfx_preset,
+                sfx_cue: e.sfx_cue,
+                name,
+                tier,
+                block: blk
+              })}
             </div>
             <div class="actor-name-row">
               <span class="actor-name">${escapeHtml(name)}</span>
@@ -1021,7 +1208,7 @@
           <span class="card-type-tag">${escapeHtml(typeLabel)}</span>
         </div>
         <div class="card-title ${card.upgraded ? "card-upgraded" : ""}">${escapeHtml(name)}</div>
-        <div class="card-art-frame">${window.AegisArt.cardArtSvg({ type: cType, id: card.card_id, name })}</div>
+        <div class="card-art-frame">${window.AegisArt.cardArtHtml(card)}</div>
         <div class="card-desc">${escapeHtml(desc)}</div>
         <div class="card-foot">
           <span style="display:inline-flex;gap:4px;flex-wrap:wrap">${kws.join("")}</span>
@@ -1903,6 +2090,7 @@
     });
     const langBtn = document.getElementById("btnLangToggle");
     if (langBtn) langBtn.textContent = lang === "en" ? "中文" : "EN";
+    syncMuteButton();
     renderRulesDrawer();
     renderCodexTab();
     if (state) renderAll();
@@ -2075,8 +2263,21 @@
       );
     });
 
+    // Audio mute toggle
+    const muteBtn = document.getElementById("btnMuteToggle");
+    if (muteBtn) {
+      muteBtn.addEventListener("click", () => {
+        if (window.RuleForgeSFX) {
+          const nextMuted = window.RuleForgeSFX.toggleMute();
+          syncMuteButton();
+          if (!nextMuted) playSfx("ui_click");
+        }
+      });
+    }
+
     // Language toggle
     document.getElementById("btnLangToggle").addEventListener("click", () => {
+      playSfx("ui_click");
       applyLang(lang === "en" ? "zh" : "en");
     });
 
@@ -2111,7 +2312,9 @@
 
   wireTooltips();
   wireControls();
+  initVfx();
   hydrateByokForm();
+  syncMuteButton();
   applyLang("zh");
   initWorker();
 })();

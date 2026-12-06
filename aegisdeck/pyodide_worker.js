@@ -91,7 +91,7 @@ async function boot() {
       "Loading Fengshen pure-stdlib deckbuilder & compiled laws...",
       "正在装载封神百回图谱内核与 RuleForge 编译法则包..."
     );
-    const resp = await fetch("./py_bundle/aegisdeck_bundle.zip?v=3");
+    const resp = await fetch("./py_bundle/aegisdeck_bundle.zip?v=5");
     if (!resp.ok) {
       throw new Error("Failed to fetch aegisdeck_bundle.zip (HTTP " + resp.status + ")");
     }

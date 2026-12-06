@@ -19,7 +19,7 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Kalam:wght@400;700&family=Ma+Shan+Zheng&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles.css?v=3" />
+  <link rel="stylesheet" href="./styles.css?v=5" />
 </head>
 <body>
   <!-- Global Hand-Drawn Sketch Filters & Mineral Hatch Patterns -->
@@ -438,6 +438,41 @@
           </div>
           <div class="sn-chips" id="snChips"></div>
         </aside>
+      </div>
+
+      <!-- 4-Stage RuleForge Game-Forging Pipeline (Stage 0 -> Stage 3) -->
+      <div class="forge-pipeline-band" id="forge-pipeline">
+        <div class="fp-head">
+          <span class="sec-kicker" data-i18n="fp_k">Mandatory 4-Stage Game-Forging Pipeline</span>
+          <h3 data-i18n="fp_h">Stage 0 Style &amp; Stack Lock → Visual Foundry Delivery</h3>
+          <p data-i18n="fp_p"></p>
+        </div>
+        <div class="fp-grid">
+          <div class="fp-step s0">
+            <div class="fp-badge">STAGE 0A · 0B</div>
+            <h4 data-i18n="fp0_h">Art Style &amp; Tech Stack Lock</h4>
+            <p data-i18n="fp0_p"></p>
+            <span class="fp-code">assert_blueprint_locked()</span>
+          </div>
+          <div class="fp-step s1">
+            <div class="fp-badge">STAGE 1 · PILLAR I</div>
+            <h4 data-i18n="fp1_h">1:1 Corpus World Sandbox</h4>
+            <p data-i18n="fp1_p"></p>
+            <span class="fp-code">64-Table / 16-Table SQLite</span>
+          </div>
+          <div class="fp-step s2">
+            <div class="fp-badge">STAGE 2 · PILLAR II</div>
+            <h4 data-i18n="fp2_h">Compile-Time Rule Evolution</h4>
+            <p data-i18n="fp2_p"></p>
+            <span class="fp-code">500-Seed Gate 3 Ratchet</span>
+          </div>
+          <div class="fp-step s3">
+            <div class="fp-badge">STAGE 3 · FOUNDRY</div>
+            <h4 data-i18n="fp3_h">Visual Foundry &amp; Static CDN</h4>
+            <p data-i18n="fp3_p"></p>
+            <span class="fp-code">ruleforge_art · VFX/SFX</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -894,80 +929,46 @@
           <h3 data-i18n="ag_h">4. AegisDeck: Fengshen Edition — 100-Chapter Roguelike Deckbuilder (3-Min Express)</h3>
           <div class="tag" data-i18n="ag_tag">PG #23910 (100 Ch. · 624k Chars) → 16-Table Atlas · 40 Treasures/Spells · 3-Min Express &amp; 6-Node Modes · $0/Turn WASM</div>
           <div class="case-frame aegis-plate-frame">
-            <svg viewBox="0 0 880 250" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AegisDeck Fengshen Edition hand-drawn deckbuilder preview showing Chan Disciple vs Tongtian Patriarch, Fantian Seal, Apricot Banner, Luobao Coin, and M0 vs M* toggle">
-              <rect x="6" y="6" width="868" height="238" rx="12" fill="#faf7f0" stroke="#1e2229" stroke-width="1.8" filter="url(#rough)" />
-              <!-- Mini Top Switcher Bar -->
-              <rect x="24" y="20" width="212" height="30" rx="15" fill="#fffdf9" stroke="#c83b31" stroke-width="1.5" />
-              <circle cx="42" cy="35" r="4" fill="#c83b31" />
-              <text x="54" y="39" font-family="JetBrains Mono, monospace" font-size="10.8" font-weight="700" fill="#c83b31">Baseline M0 (Before Evo)</text>
-              <text x="252" y="39" text-anchor="middle" font-family="Kalam, cursive" font-size="17" font-weight="700" fill="#676d78">vs.</text>
-              <rect x="268" y="20" width="222" height="30" rx="15" fill="#0f766e" stroke="#0f766e" stroke-width="1.5" />
-              <circle cx="286" cy="35" r="4" fill="#fffdf9" />
-              <text x="298" y="39" font-family="JetBrains Mono, monospace" font-size="10.8" font-weight="700" fill="#fffdf9">Evolved M* (RuleForge)</text>
-              <rect x="504" y="20" width="176" height="30" rx="15" fill="#f9ecd3" stroke="#b47422" stroke-width="1.4" />
-              <text x="592" y="39" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#b47422">3-Min Express · 3 Nodes</text>
-              <rect x="692" y="20" width="164" height="30" rx="15" fill="#fffdf9" stroke="#0f766e" stroke-width="1.4" />
-              <text x="774" y="39" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#0f766e">624k-Char PG #23910</text>
-
-              <!-- Left: Sketched Chan Sect Disciple (阐教破阵弟子) -->
-              <g transform="translate(62 62)" filter="url(#rough)">
-                <ellipse cx="64" cy="146" rx="44" ry="7" fill="rgba(30,34,41,0.10)" />
-                <polygon points="64,22 104,40 120,80 104,120 64,136 24,120 8,80 24,40" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="6 4" fill="rgba(15,118,110,0.05)" />
-                <!-- Apricot Yellow Banner -->
-                <line x1="22" y1="30" x2="30" y2="104" stroke="#1e2229" stroke-width="2" />
-                <path d="M22 33 Q6 39 8 58 Q19 55 27 61 Z" fill="#f9ecd3" stroke="#b47422" stroke-width="1.7" />
-                <path d="M36 140 L44 74 Q64 62 84 74 L92 140 Z" fill="#fffdf9" stroke="#1e2229" stroke-width="2.2" />
-                <circle cx="64" cy="54" r="16" fill="#fffdf9" stroke="#1e2229" stroke-width="2.2" />
-                <line x1="52" y1="36" x2="76" y2="36" stroke="#b47422" stroke-width="2.2" stroke-linecap="round" />
-                <circle cx="76" cy="108" r="17" fill="#d9f0ec" stroke="#0f766e" stroke-width="2" />
-                <circle cx="76" cy="108" r="3.5" fill="#c83b31" />
-                <text x="64" y="164" text-anchor="middle" font-family="Kalam, cursive" font-size="16.5" font-weight="700" fill="#1e2229">Chan Disciple · 阐教</text>
-              </g>
-
-              <!-- Center: 3 Fanned Fengshen Treasure Cards -->
-              <g transform="translate(268 78)" filter="url(#rough)">
-                <g transform="rotate(-7 54 68)">
-                  <rect x="0" y="6" width="96" height="122" rx="9" fill="#fff8f7" stroke="#c83b31" stroke-width="2" />
-                  <circle cx="18" cy="24" r="10" fill="#f9ecd3" stroke="#1e2229" stroke-width="1.5" />
-                  <text x="18" y="28" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#1e2229">2</text>
-                  <text x="48" y="54" text-anchor="middle" font-family="Kalam, cursive" font-size="14" font-weight="700" fill="#1e2229">番天印</text>
-                  <rect x="30" y="66" width="36" height="22" rx="3" fill="#fdeae8" stroke="#c83b31" stroke-width="1.8" />
-                  <text x="48" y="114" text-anchor="middle" font-family="Newsreader, serif" font-size="10.8" fill="#3a404b">Fantian Seal</text>
-                </g>
-                <g transform="translate(106 -4)">
-                  <rect x="0" y="6" width="96" height="122" rx="9" fill="#f2faf8" stroke="#0f766e" stroke-width="2.1" />
-                  <circle cx="18" cy="24" r="10" fill="#f9ecd3" stroke="#1e2229" stroke-width="1.5" />
-                  <text x="18" y="28" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#1e2229">1</text>
-                  <text x="48" y="54" text-anchor="middle" font-family="Kalam, cursive" font-size="14" font-weight="700" fill="#1e2229">杏黄旗</text>
-                  <path d="M48 63 L62 69 V80 C62 88 55 93 48 95 C41 93 34 88 34 80 V69 Z" fill="#d9f0ec" stroke="#0f766e" stroke-width="1.8" />
-                  <text x="48" y="114" text-anchor="middle" font-family="Newsreader, serif" font-size="10.8" fill="#3a404b">Apricot Banner</text>
-                </g>
-                <g transform="translate(212 6) rotate(7 48 68)">
-                  <rect x="0" y="6" width="96" height="122" rx="9" fill="#fdf6e6" stroke="#b47422" stroke-width="2" />
-                  <circle cx="18" cy="24" r="10" fill="#d9f0ec" stroke="#0f766e" stroke-width="1.5" />
-                  <text x="18" y="28" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#0f766e">0</text>
-                  <text x="48" y="54" text-anchor="middle" font-family="Kalam, cursive" font-size="14" font-weight="700" fill="#1e2229">落宝金钱</text>
-                  <circle cx="48" cy="79" r="13" fill="#f9ecd3" stroke="#b47422" stroke-width="2" />
-                  <rect x="44" y="75" width="8" height="8" fill="#fffdf9" stroke="#1e2229" stroke-width="1.4" />
-                  <text x="48" y="114" text-anchor="middle" font-family="Newsreader, serif" font-size="10.8" fill="#3a404b">0E Cycle Coin</text>
-                </g>
-              </g>
-
-              <!-- Right: 通天教主 · 诛仙剑阵 -->
-              <g transform="translate(658 56)" filter="url(#rough)">
-                <rect x="2" y="4" width="152" height="26" rx="13" fill="#fff7f6" stroke="#c83b31" stroke-width="1.6" />
-                <text x="78" y="21" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.8" font-weight="700" fill="#c83b31">⚔ Zhuxian Array · 18</text>
-                <ellipse cx="78" cy="150" rx="48" ry="7" fill="rgba(200,59,49,0.14)" />
-                <circle cx="78" cy="88" r="46" stroke="#c83b31" stroke-width="1.8" stroke-dasharray="8 5" />
-                <!-- Mini floating Zhuxian swords -->
-                <line x1="22" y1="54" x2="36" y2="80" stroke="#c83b31" stroke-width="2.4" stroke-linecap="round" />
-                <line x1="134" y1="54" x2="120" y2="80" stroke="#c83b31" stroke-width="2.4" stroke-linecap="round" />
-                <path d="M40 144 L54 80 L78 68 L102 80 L116 144 Z" fill="#fffdf9" stroke="#1e2229" stroke-width="2.4" />
-                <path d="M58 76 L64 46 L72 58 L78 40 L84 58 L92 46 L98 76 Z" fill="#1e2229" stroke="#b47422" stroke-width="1.8" />
-                <circle cx="78" cy="64" r="3.5" fill="#c83b31" />
-                <text x="78" y="168" text-anchor="middle" font-family="Kalam, cursive" font-size="16" font-weight="700" fill="#c83b31">通天教主 · 诛仙阵</text>
-              </g>
-            </svg>
+            <div class="aegis-gongbi-stage" role="img" aria-label="AegisDeck Fengshen Edition Style-A Ming Xuan Gongbi live preview showing Chan Disciple vs Tongtian Patriarch on Juelong Ridge with Fantian Seal, Apricot Banner, and Luobao Coin cards">
+              <div class="ag-stage-pills">
+                <span class="ag-pill m0"><i></i>Baseline M0</span>
+                <span class="ag-pill-vs">vs.</span>
+                <span class="ag-pill mstar"><i></i>Evolved M* (RuleForge)</span>
+                <span class="ag-pill gold">Style A · Ming Xuan Gongbi</span>
+                <span class="ag-pill teal">0.49 MB WebP · VFX/SFX</span>
+              </div>
+              <div class="ag-stage-body">
+                <div class="ag-stage-actor hero">
+                  <img src="./aegisdeck/assets/art/hero_chan_disciple.webp?v=5" alt="Chan Sect Disciple Gongbi sprite" loading="lazy" />
+                  <span class="ag-stage-name">阐教破阵弟子 · Chan Disciple</span>
+                </div>
+                <div class="ag-stage-cards">
+                  <div class="ag-mini-card atk">
+                    <span class="ag-mini-cost">2</span>
+                    <img src="./aegisdeck/assets/art/card_fantian_seal.webp?v=5" alt="Fantian Seal card art" loading="lazy" />
+                    <strong>番天印</strong>
+                    <small>Fantian Seal</small>
+                  </div>
+                  <div class="ag-mini-card skl">
+                    <span class="ag-mini-cost">1</span>
+                    <img src="./aegisdeck/assets/art/card_xinghuang_banner.webp?v=5" alt="Apricot Yellow Banner card art" loading="lazy" />
+                    <strong>杏黄旗</strong>
+                    <small>Apricot Banner</small>
+                  </div>
+                  <div class="ag-mini-card pwr">
+                    <span class="ag-mini-cost zero">0</span>
+                    <img src="./aegisdeck/assets/art/card_luobao_coin.webp?v=5" alt="Luobao Coin card art" loading="lazy" />
+                    <strong>落宝金钱</strong>
+                    <small>0E Cycle Coin</small>
+                  </div>
+                </div>
+                <div class="ag-stage-actor boss">
+                  <span class="ag-stage-intent">⚔ 诛仙剑阵 · 18</span>
+                  <img src="./aegisdeck/assets/art/boss_tongtian.webp?v=5" alt="Tongtian Patriarch Gongbi boss sprite" loading="lazy" />
+                  <span class="ag-stage-name boss">通天教主 · Tongtian</span>
+                </div>
+              </div>
+            </div>
           </div>
           <p class="case-cap" data-i18n="ag_p"></p>
           <div class="notes-3" style="margin-top:16px">
@@ -1126,6 +1127,6 @@
     </footer>
   </div>
 
-  <script src="./app.js?v=3"></script>
+  <script src="./app.js?v=5"></script>
 </body>
 </html>
