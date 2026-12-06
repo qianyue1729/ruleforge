@@ -766,7 +766,7 @@
         mode === "evolved"
           ? lang === "zh"
             ? `+${actions.length} 按钮 · ${passiveLaws.length} 项零按钮常驻法则`
-            : `+${actions.length} btn · ${passiveLaws.length} zero-button laws`
+            : `+${actions.length} btn · ${passiveLaws.length} zero-button ${passiveLaws.length === 1 ? "law" : "laws"}`
           : lang === "zh"
             ? "M0：0 项演化法则"
             : "M0: 0 evolved laws";
