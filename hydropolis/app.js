@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    HydroPolis: Anlan Water City (安澜水城 · 治水舆图)
    Zero-Server Pyodide WASM Controller + Style-H1 Map Overlay + Canvas 2D VFX/SFX
    Aligned 1:1 with src/hydropolis/web_bridge.py
@@ -806,7 +806,7 @@
     }
     const meta = codexData.corpus_meta || codexData;
     kpiEl.innerHTML = [
-      { k: `${meta.section_count || 80} 卷`, v: lang === "zh" ? "四库水利合编" : "Kanripo Fascicles" },
+      { k: lang === "zh" ? `${meta.section_count || 80} 卷` : `${meta.section_count || 80} fasc.`, v: lang === "zh" ? "四库水利合编" : "Kanripo Fascicles" },
       { k: Number(meta.total_chars || 714357).toLocaleString(), v: lang === "zh" ? "原典汉字" : "Classical Chars" },
       { k: String(meta.sha256_prefix || "2ee072eb").slice(0, 8), v: lang === "zh" ? "河防通议/一览/农政" : "Veil-Isolated SHA" }
     ].map((x) => `<div class="codex-kpi"><strong>${escapeHtml(x.k)}</strong><span>${escapeHtml(x.v)}</span></div>`).join("");

@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    PortLedger: Citong Maritime Clearinghouse (市舶司 · 刺桐海账)
    Zero-Server Pyodide WASM Controller + Style-P1 Sea Chart + Canvas 2D VFX/SFX
    Aligned 1:1 with src/portledger/web_bridge.py
@@ -812,7 +812,7 @@
     }
     const meta = codexData.corpus_meta || codexData;
     kpiEl.innerHTML = [
-      { k: `${meta.section_count || 17} 卷`, v: lang === "zh" ? "诸蕃志/岛夷/东西洋" : "Kanripo Fascicles" },
+      { k: lang === "zh" ? `${meta.section_count || 17} 卷` : `${meta.section_count || 17} fasc.`, v: lang === "zh" ? "诸蕃志/岛夷/东西洋" : "Kanripo Fascicles" },
       { k: Number(meta.total_chars || 169559).toLocaleString(), v: lang === "zh" ? "原典汉字" : "Classical Chars" },
       { k: String(meta.sha256_prefix || "f869335f").slice(0, 8), v: lang === "zh" ? "四库全书 · 幕前隔离" : "Veil-Isolated SHA" }
     ].map((x) => `<div class="codex-kpi"><strong>${escapeHtml(x.k)}</strong><span>${escapeHtml(x.v)}</span></div>`).join("");
