@@ -2245,3 +2245,661 @@ footer.foot-note {
 #aegisdeck-showcase .ag-mini-card strong { color: #f8dd9a; }
 #aegisdeck-showcase .ag-mini-card small { color: #c7bfaa; }
 #aegisdeck-showcase .ag-mini-cost { background: radial-gradient(circle at 34% 28%, #fff1c4, #e6b95c 60%, #8f631f); color: #1b1304; border-color: #f8dd9a; }
+
+/* ==========================================================================
+   PlayEvolve Flagship Upgrade — World-Side RSI Brand, Dual Shockwave
+   (Capital Markets Unit-Economics Simulator + Academia Paradigm Matrix),
+   and 4-World Live Command Deck
+   ========================================================================== */
+.wordmark-sub {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--celadon);
+  background: var(--celadon-wash);
+  border: 1px solid rgba(15, 118, 110, 0.28);
+  border-radius: 999px;
+  padding: 2px 8px;
+  margin-left: 4px;
+}
+
+.hero-impact-strip {
+  margin: 26px auto 0;
+  max-width: 900px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hi-card {
+  background: var(--paper);
+  border: 1.5px solid var(--hair-strong);
+  border-radius: 12px;
+  padding: 14px 12px 12px;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(30, 34, 41, 0.045);
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.hi-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--celadon);
+}
+
+.hi-card.accent-teal {
+  background: linear-gradient(180deg, #f3faf8, #fffdf9);
+  border-color: rgba(15, 118, 110, 0.42);
+}
+
+.hi-card.accent-ochre {
+  background: linear-gradient(180deg, #fcf6e8, #fffdf9);
+  border-color: rgba(180, 116, 34, 0.42);
+}
+
+.hi-val {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(22px, 2.5vw, 30px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.hi-card.accent-teal .hi-val { color: var(--celadon); }
+.hi-card.accent-ochre .hi-val { color: var(--ochre); }
+
+.hi-lbl {
+  margin-top: 4px;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  line-height: 1.3;
+}
+
+.hi-sub {
+  margin-top: 3px;
+  font-family: var(--mono);
+  font-size: 10.2px;
+  color: var(--muted);
+}
+
+/* Dual Shockwave Section (#shockwave) */
+.shock-section {
+  margin-top: 56px;
+  padding-top: 12px;
+}
+
+.shock-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto 26px;
+}
+
+.shock-tab {
+  appearance: none;
+  background: var(--paper);
+  border: 1.5px solid var(--hair-strong);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.shock-tab:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.shock-tab.active {
+  background: var(--ink);
+  color: #fffdf9;
+  border-color: var(--ink);
+}
+
+.shock-pane {
+  margin-bottom: 30px;
+}
+
+.shock-pane.hidden {
+  display: none;
+}
+
+.shock-banner {
+  background: linear-gradient(135deg, #1b222c 0%, #232c3a 62%, #193132 100%);
+  color: #f8f4ea;
+  border-radius: 16px;
+  padding: 26px 28px;
+  border: 1.5px solid #2e3847;
+  box-shadow: 0 14px 36px rgba(24, 30, 39, 0.16);
+}
+
+.shock-banner-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.shock-badge {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(230, 185, 92, 0.18);
+  color: #f8dd9a;
+  border: 1px solid rgba(230, 185, 92, 0.45);
+  margin-bottom: 8px;
+}
+
+.shock-badge.teal {
+  background: rgba(45, 212, 191, 0.16);
+  color: #5eead4;
+  border-color: rgba(45, 212, 191, 0.45);
+}
+
+.shock-banner h3 {
+  margin: 0 0 6px;
+  font-family: var(--serif);
+  font-size: clamp(22px, 2.5vw, 29px);
+  line-height: 1.2;
+  color: #fffdf9;
+}
+
+.shock-banner .sb-desc {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: rgba(248, 244, 234, 0.82);
+  max-width: 72ch;
+}
+
+/* Interactive Unit Economics Calculator */
+.econ-calc {
+  background: rgba(255, 253, 249, 0.055);
+  border: 1px solid rgba(255, 253, 249, 0.15);
+  border-radius: 13px;
+  padding: 18px 20px;
+  margin-top: 14px;
+}
+
+.econ-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.econ-ctrl label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: rgba(248, 244, 234, 0.88);
+  margin-bottom: 6px;
+}
+
+.econ-ctrl label strong {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: #f8dd9a;
+}
+
+.econ-ctrl input[type="range"] {
+  width: 100%;
+  accent-color: #2dd4bf;
+  cursor: pointer;
+}
+
+.econ-bars {
+  display: grid;
+  gap: 12px;
+}
+
+.econ-row {
+  display: grid;
+  grid-template-columns: 210px 1fr 170px;
+  align-items: center;
+  gap: 12px;
+}
+
+.econ-row-lbl {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: #f8f4ea;
+}
+
+.econ-row-lbl small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 400;
+  color: rgba(248, 244, 234, 0.62);
+}
+
+.econ-track {
+  height: 22px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.econ-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.econ-fill.burn {
+  background: linear-gradient(90deg, #dc4c3e, #f97316);
+}
+
+.econ-fill.playevolve {
+  background: linear-gradient(90deg, #14b8a6, #2dd4bf);
+}
+
+.econ-amt {
+  font-family: var(--mono);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.econ-amt.burn { color: #ff8b80; }
+.econ-amt.playevolve { color: #5eead4; }
+
+.econ-foot {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(255, 253, 249, 0.18);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  color: rgba(248, 244, 234, 0.78);
+}
+
+.econ-saving-pill {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: #06221f;
+  background: #5eead4;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.market-theses {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.mt-card {
+  background: rgba(255, 253, 249, 0.06);
+  border: 1px solid rgba(255, 253, 249, 0.14);
+  border-radius: 12px;
+  padding: 15px 16px;
+}
+
+.mt-card small {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #f8dd9a;
+  text-transform: uppercase;
+}
+
+.mt-card h4 {
+  margin: 5px 0 6px;
+  font-family: var(--serif);
+  font-size: 17px;
+  color: #fffdf9;
+  line-height: 1.25;
+}
+
+.mt-card p {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.52;
+  color: rgba(248, 244, 234, 0.8);
+}
+
+/* Academia Paradigm War Matrix */
+.paradigm-card {
+  background: var(--paper);
+  border: 1.5px solid var(--hair-strong);
+  border-radius: 16px;
+  padding: 24px 26px;
+  box-shadow: 0 10px 28px rgba(30, 34, 41, 0.055);
+}
+
+.paradigm-card h3 {
+  margin: 6px 0 6px;
+  font-family: var(--serif);
+  font-size: clamp(21px, 2.3vw, 27px);
+  color: var(--ink);
+}
+
+.paradigm-card .pc-desc {
+  margin: 0 0 18px;
+  font-family: var(--sans);
+  font-size: 14.2px;
+  color: var(--ink-soft);
+}
+
+.paradigm-wrap {
+  overflow-x: auto;
+  border-radius: 11px;
+  border: 1px solid var(--hair);
+}
+
+table.paradigm-tbl {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-family: var(--sans);
+  font-size: 13px;
+}
+
+table.paradigm-tbl th,
+table.paradigm-tbl td {
+  padding: 11px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--hair);
+  vertical-align: top;
+  line-height: 1.42;
+}
+
+table.paradigm-tbl th {
+  background: #f5f1e7;
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 12.5px;
+}
+
+table.paradigm-tbl th.ours-col {
+  background: #0f766e;
+  color: #fffdf9;
+}
+
+table.paradigm-tbl td.ours-col {
+  background: #eff9f7;
+  color: #0b4f4a;
+  font-weight: 600;
+  border-left: 2px solid rgba(15, 118, 110, 0.35);
+}
+
+table.paradigm-tbl td.dim-col {
+  font-weight: 700;
+  color: var(--ink);
+  background: #fbf8f1;
+  width: 16%;
+}
+
+.acad-bombshells {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.ab-card {
+  background: #fbf8f1;
+  border: 1px solid var(--hair-strong);
+  border-left: 4px solid var(--celadon);
+  border-radius: 10px;
+  padding: 13px 15px;
+}
+
+.ab-card.warn { border-left-color: var(--cinnabar); }
+.ab-card.ochre { border-left-color: var(--ochre); }
+.ab-card.indigo { border-left-color: var(--indigo); }
+
+.ab-card strong {
+  display: block;
+  font-family: var(--sans);
+  font-size: 13.8px;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.ab-card p {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 12.8px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* 4-World Live Command Deck (#cross-genre-proof) */
+.worlds-deck {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+.wd-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border: 1.5px solid var(--hair-strong);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.wd-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(30, 34, 41, 0.11);
+  border-color: var(--celadon);
+}
+
+.wd-card.dark-card {
+  background: #0f1621;
+  border-color: #b8893a;
+  color: #f3ecdb;
+}
+
+.wd-thumb {
+  height: 132px;
+  position: relative;
+  overflow: hidden;
+  background: #1b222c;
+}
+
+.wd-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.wd-thumb.contain-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-size: cover;
+  background-position: center;
+}
+
+.wd-thumb.contain-stage img {
+  width: auto;
+  height: 92%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
+}
+
+.wd-pill {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 3;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(16, 22, 31, 0.9);
+  color: #f8dd9a;
+  border: 1px solid rgba(248, 221, 154, 0.45);
+}
+
+.wd-body {
+  padding: 13px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.wd-body small {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--celadon);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.wd-card.dark-card .wd-body small { color: #f8dd9a; }
+
+.wd-body h4 {
+  margin: 4px 0 5px;
+  font-family: var(--serif);
+  font-size: 16.5px;
+  line-height: 1.22;
+}
+
+.wd-stat {
+  font-family: var(--mono);
+  font-size: 11.2px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  margin-bottom: 10px;
+  flex: 1;
+}
+
+.wd-card.dark-card .wd-stat { color: #d3cbb6; }
+
+.wd-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.wd-play {
+  flex: 1;
+  text-align: center;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--celadon);
+  color: #fffdf9;
+  transition: opacity 0.15s ease;
+}
+
+.wd-card.dark-card .wd-play {
+  background: linear-gradient(180deg, #e6b95c, #b8893a);
+  color: #161006;
+}
+
+.wd-play:hover { opacity: 0.9; }
+
+.wd-more {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  padding: 6px 8px;
+  border: 1px solid var(--hair);
+  border-radius: 8px;
+}
+
+.wd-card.dark-card .wd-more {
+  color: #d3cbb6;
+  border-color: rgba(230, 185, 92, 0.35);
+}
+
+.tbl-subhead {
+  margin: 18px 0 8px;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+@media (max-width: 880px) {
+  .hero-impact-strip,
+  .worlds-deck {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .econ-controls,
+  .market-theses,
+  .acad-bombshells {
+    grid-template-columns: 1fr;
+  }
+  .econ-row {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+  .econ-amt { text-align: left; }
+}
+
+@media (max-width: 560px) {
+  .w {
+    padding: 0 14px 80px;
+  }
+  header.top {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .wordmark-sub {
+    display: none;
+  }
+  .hero-impact-strip,
+  .worlds-deck {
+    grid-template-columns: 1fr;
+  }
+  .shock-banner,
+  .paradigm-card {
+    padding: 18px 14px;
+  }
+  .shock-pane,
+  .paradigm-wrap,
+  .chart-card,
+  .wd-card {
+    min-width: 0;
+    max-width: 100%;
+  }
+}

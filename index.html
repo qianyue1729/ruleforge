@@ -3,15 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RuleForge — From Agent Harness to Living Worlds</title>
+  <title>PlayEvolve — World-Side Recursive Self-Improvement from Knowledge to $0/Turn Playable Worlds</title>
   <meta
     name="description"
-    content="RuleForge: Minimalist hand-drawn technical preview of Harness-native 1:1 historical sandbox modeling (10M+ chars) and compile-time multi-agent rule self-evolution."
+    content="PlayEvolve flips Recursive Self-Improvement (RSI) from agents to playable worlds: compiling 11.5M+ chars of unstructured knowledge into 4 zero-server WebAssembly games at $0/turn with 5.6x native fun uplift and 0 conservation violations."
   />
+  <meta property="og:title" content="PlayEvolve — Don't Let LLMs Run the World. Let Them Evolve Its Laws." />
+  <meta property="og:description" content="World-Side Recursive Self-Improvement: 4 orthogonal playable worlds compiled from 11.5M+ chars of human knowledge. $0/turn WASM runtime, 5.6x Fun uplift (0.169->0.945), 0 invariant violations across 1,500 held-out seeds." />
+  <meta property="og:type" content="website" />
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%231e2229'/%3E%3Cpath d='M10 26V10h9.5c3.5 0 5.5 1.8 5.5 4.8 0 2.3-1.3 3.9-3.6 4.4L26 26h-4.2l-4-6.2H14V26h-4zm4-9.5h5c1.5 0 2.4-.7 2.4-1.8s-.9-1.8-2.4-1.8h-5v3.6z' fill='%23faf7f0'/%3E%3Crect x='25' y='25' width='7' height='7' rx='2' fill='%23c83b31'/%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%231e2229'/%3E%3Cpath d='M11 26V10h8.5c3.5 0 5.5 1.8 5.5 4.8 0 3-2 4.8-5.5 4.8H15V26h-4zm4-9.8h4.2c1.5 0 2.4-.6 2.4-1.6s-.9-1.6-2.4-1.6H15v3.2z' fill='%23faf7f0'/%3E%3Crect x='25' y='25' width='7' height='7' rx='2' fill='%230f766e'/%3E%3C/svg%3E"
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,7 +22,7 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Kalam:wght@400;700&family=Ma+Shan+Zheng&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles.css?v=8" />
+  <link rel="stylesheet" href="./styles.css?v=10" />
 </head>
 <body>
   <!-- Global Hand-Drawn Sketch Filters & Mineral Hatch Patterns -->
@@ -56,14 +59,15 @@
          ====================================================================== -->
     <div class="landing">
       <header class="top" id="top">
-        <a class="brand-top" href="#top" aria-label="RuleForge Home">
-          <!-- Hand-Drawn Cinnabar Seal + Ink R Monogram -->
+        <a class="brand-top" href="#top" aria-label="PlayEvolve Home">
+          <!-- Hand-Drawn Cinnabar Seal + Ink P Monogram -->
           <svg width="34" height="36" viewBox="0 0 38 40" fill="none" aria-hidden="true">
             <rect x="3" y="4" width="32" height="32" rx="7" fill="#fffdf9" stroke="#1e2229" stroke-width="2.4" filter="url(#rough)" />
-            <path d="M12 29V11h8.5c3 0 5 1.7 5 4.4 0 2.4-1.5 4-4.2 4.4L26 29" stroke="#0f766e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)" />
-            <circle cx="29" cy="29" r="3.4" fill="#c83b31" />
+            <path d="M12 29V11h8c3.2 0 5.2 1.8 5.2 4.7 0 2.9-2 4.7-5.2 4.7H12" stroke="#0f766e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)" />
+            <circle cx="28.5" cy="28.5" r="3.4" fill="#c83b31" />
           </svg>
-          <span class="wordmark">RuleForge</span>
+          <span class="wordmark">PlayEvolve</span>
+          <span class="wordmark-sub">World-Side RSI</span>
         </a>
 
         <div class="top-actions">
@@ -125,31 +129,42 @@
           <span class="pill-sketch"><i style="background:#0f766e"></i><span data-i18n="b4">$0/Turn WASM + BYOK</span></span>
         </div>
 
+        <div class="hero-impact-strip" aria-label="Headline verified impact metrics">
+          <div class="hi-card accent-teal">
+            <div class="hi-val">$0 / turn</div>
+            <div class="hi-lbl" data-i18n="hi1_l">Zero-Server WASM Runtime</div>
+            <div class="hi-sub" data-i18n="hi1_s">vs. $$$/turn runtime LLM burn</div>
+          </div>
+          <div class="hi-card accent-ochre">
+            <div class="hi-val">5.6× Fun</div>
+            <div class="hi-lbl" data-i18n="hi2_l">Native Mechanism Uplift</div>
+            <div class="hi-sub" data-i18n="hi2_s">0.169 → 0.945 · Dual #1 (0.811)</div>
+          </div>
+          <div class="hi-card">
+            <div class="hi-val">0 Viol.</div>
+            <div class="hi-lbl" data-i18n="hi3_l">1,500 Held-Out MC Seeds</div>
+            <div class="hi-sub" data-i18n="hi3_s">vs. E3c w/o Gate 3: 54–986 viol.</div>
+          </div>
+          <div class="hi-card">
+            <div class="hi-val">4 Worlds</div>
+            <div class="hi-lbl" data-i18n="hi4_l">Live Orthogonal Genres</div>
+            <div class="hi-sub" data-i18n="hi4_s">11.5M+ chars → 111 SQLite tables</div>
+          </div>
+        </div>
+
         <div class="resources">
-          <a class="resource" href="#harness-map">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <rect x="3" y="4" width="18" height="4" rx="1" /><rect x="3" y="10" width="18" height="4" rx="1" /><rect x="3" y="16" width="18" height="4" rx="1" />
-            </svg>
-            <span data-i18n="res_map">Harness 1:1 Map</span>
-          </a>
-          <a class="resource" href="#pillar-sandbox">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5z" /><path d="M8 7h8M8 11h6" />
-            </svg>
-            <span data-i18n="res_sandbox">10M Sandbox</span>
-          </a>
-          <a class="resource primary-link" data-demo-link href="./demo/" target="_blank" rel="noopener">
+          <a class="resource primary-link" href="#shockwave">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="6 4 20 12 6 20 6 4" />
+              <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" /><polyline points="16 7 22 7 22 13" />
             </svg>
-            <span data-i18n="res_demo">Live 3D Demo</span>
+            <span data-i18n="res_shock">Markets &amp; Academia Thesis</span>
           </a>
           <a class="resource aegis-link" data-aegis-link href="./aegisdeck/" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 3l8 3.2v5.8c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6.2L12 3z" />
               <circle cx="12" cy="12" r="2.2" />
             </svg>
-            <span data-i18n="res_aegis">Play AegisDeck</span>
+            <span data-i18n="res_aegis">Play Fengshen 2.0</span>
           </a>
           <a class="resource hydro-link" data-hydro-link href="./hydropolis/" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
@@ -165,15 +180,399 @@
             </svg>
             <span data-i18n="res_port">Play PortLedger</span>
           </a>
-          <a class="resource" href="#roadmap">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <circle cx="9" cy="8" r="3" /><circle cx="17" cy="9" r="2.5" /><path d="M3 20c0-3.5 3-5.5 6-5.5s6 2 6 5.5M14.5 14.8c2.2.3 4.5 1.8 4.5 5.2" />
+          <a class="resource" data-demo-link href="./demo/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="6 4 20 12 6 20 6 4" />
             </svg>
-            <span data-i18n="res_crowd">Crowd-Eval</span>
+            <span data-i18n="res_demo">Launch 3D Xiande</span>
+          </a>
+          <a class="resource" href="#cross-genre-proof">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="6" y1="20" x2="6" y2="14" />
+            </svg>
+            <span data-i18n="res_proof">4-Genre Proof</span>
+          </a>
+          <a class="resource" href="#results">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <rect x="3" y="4" width="18" height="16" rx="2" /><line x1="3" y1="10" x2="21" y2="10" /><line x1="9" y1="10" x2="9" y2="20" />
+            </svg>
+            <span data-i18n="res_ledger">Verified Ledger</span>
           </a>
         </div>
       </section>
     </div>
+
+    <!-- ======================================================================
+         1B. DUAL SHOCKWAVE — CAPITAL MARKETS UNIT ECONOMICS & AI ACADEMIA FLIP
+         ====================================================================== -->
+    <section class="shock-section" id="shockwave" aria-label="Capital markets and academic impact">
+      <div class="sec-head">
+        <span class="sec-kicker" data-i18n="sw_k">Capital Markets Re-Rating × Academic Paradigm Flip</span>
+        <h2 class="sec-title"><span data-i18n="sw_h">One compiler. Two tectonic shocks.</span></h2>
+        <p class="sec-desc" data-i18n="sw_p"></p>
+      </div>
+
+      <div class="shock-tabs" role="tablist" aria-label="Impact perspective">
+        <button class="shock-tab active" type="button" data-shock-view="both" data-i18n="sw_tab_both">Both Perspectives</button>
+        <button class="shock-tab" type="button" data-shock-view="markets" data-i18n="sw_tab_mkt">Global Capital Markets ($0/Turn Economics)</button>
+        <button class="shock-tab" type="button" data-shock-view="academia" data-i18n="sw_tab_acad">AI Academia (World-Side RSI)</button>
+      </div>
+
+      <!-- Pane 1: Global Primary & Secondary Capital Markets -->
+      <div class="shock-pane" id="shockMarkets">
+        <div class="shock-banner">
+          <div class="shock-banner-head">
+            <div>
+              <span class="shock-badge" data-i18n="mkt_badge">Primary &amp; Secondary Markets · Unit-Economics Discontinuity</span>
+              <h3 data-i18n="mkt_h">Breaking the Runtime-LLM Gross-Margin Trap in the $200B+ Interactive Industry</h3>
+              <p class="sb-desc" data-i18n="mkt_p"></p>
+            </div>
+          </div>
+
+          <div class="econ-calc" id="econCalc">
+            <div class="econ-controls">
+              <div class="econ-ctrl">
+                <label for="dauSlider"><span data-i18n="ec_dau">Daily Active Players (DAU)</span> <strong id="dauVal">1,000,000</strong></label>
+                <input id="dauSlider" type="range" min="4" max="7" step="0.5" value="6" />
+              </div>
+              <div class="econ-ctrl">
+                <label for="turnsSlider"><span data-i18n="ec_turns">Turns / Player / Day</span> <strong id="turnsVal">30</strong></label>
+                <input id="turnsSlider" type="range" min="10" max="100" step="10" value="30" />
+              </div>
+              <div class="econ-ctrl">
+                <label for="costSlider"><span data-i18n="ec_cost">Runtime LLM Cost / Turn*</span> <strong id="costVal">$0.020</strong></label>
+                <input id="costSlider" type="range" min="0.005" max="0.050" step="0.005" value="0.020" />
+              </div>
+            </div>
+
+            <div class="econ-bars">
+              <div class="econ-row">
+                <div class="econ-row-lbl">
+                  <span data-i18n="ec_r1">Gen-1 Runtime LLM / World Model</span>
+                  <small data-i18n="ec_r1_s">Per-turn GPU/API inference burn</small>
+                </div>
+                <div class="econ-track"><div class="econ-fill burn" id="econBarBurn" style="width:100%"></div></div>
+                <div class="econ-amt burn" id="econBurnAmt">$18.00M / mo</div>
+              </div>
+              <div class="econ-row">
+                <div class="econ-row-lbl">
+                  <span data-i18n="ec_r2">PlayEvolve Compiled WASM</span>
+                  <small data-i18n="ec_r2_s">0.55–0.99 MB static client · 1-time compile</small>
+                </div>
+                <div class="econ-track"><div class="econ-fill playevolve" id="econBarOurs" style="width:1.2%"></div></div>
+                <div class="econ-amt playevolve" id="econOursAmt">$0 / mo (API)</div>
+              </div>
+            </div>
+
+            <div class="econ-foot">
+              <span id="econNote" data-i18n="ec_note">*Illustrative industry cost model vs. verified PlayEvolve $0/turn client-side Pyodide WASM runtime (one-time Phase C compile uses 0.34M–0.91M Flash tokens/game).</span>
+              <span class="econ-saving-pill" id="econSavingPill">Saves $216.0M / yr</span>
+            </div>
+          </div>
+
+          <div class="market-theses">
+            <div class="mt-card">
+              <small data-i18n="mt1_k">PRIMARY MARKETS · AI-NATIVE STUDIOS</small>
+              <h4 data-i18n="mt1_h">Zero-COGS AI World Factory</h4>
+              <p data-i18n="mt1_p"></p>
+            </div>
+            <div class="mt-card">
+              <small data-i18n="mt2_k">SECONDARY MARKETS · IP &amp; PUBLISHERS</small>
+              <h4 data-i18n="mt2_h">Dormant Books → Multi-Genre Playables</h4>
+              <p data-i18n="mt2_p"></p>
+            </div>
+            <div class="mt-card">
+              <small data-i18n="mt3_k">ENTERPRISE · POLICY &amp; CLEARING TWINS</small>
+              <h4 data-i18n="mt3_h">Beyond Games: Auditable Digital Twins</h4>
+              <p data-i18n="mt3_p"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pane 2: Global AI Academia -->
+      <div class="shock-pane" id="shockAcademia">
+        <div class="paradigm-card">
+          <span class="shock-badge teal" style="background:#e8f6f4;color:#0f766e;border-color:rgba(15,118,110,0.35)" data-i18n="acad_badge">AI &amp; NLP Academia · Flipping Recursive Self-Improvement</span>
+          <h3 data-i18n="acad_h">From Agent-Side RSI to World-Side RSI: A Four-Way Paradigm Reckoning</h3>
+          <p class="pc-desc" data-i18n="acad_p"></p>
+
+          <div class="paradigm-wrap">
+            <table class="paradigm-tbl">
+              <thead>
+                <tr>
+                  <th data-i18n="pt_c0">Dimension</th>
+                  <th data-i18n="pt_c1">Hand-Coded Engines / PCG</th>
+                  <th data-i18n="pt_c2">Runtime LLM &amp; Video Worlds</th>
+                  <th data-i18n="pt_c3">Agent-Side RSI (2026 Wave)</th>
+                  <th class="ours-col" data-i18n="pt_c4">PlayEvolve (World-Side RSI · Ours)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="dim-col" data-i18n="pt_r1_0">What Evolves?</td>
+                  <td data-i18n="pt_r1_1">Nothing after launch; static verbs</td>
+                  <td data-i18n="pt_r1_2">Ephemeral pixels / free-form prose</td>
+                  <td data-i18n="pt_r1_3">Agent policy, prompt, or toy gym tasks</td>
+                  <td class="ours-col" data-i18n="pt_r1_4">World laws (MechanicSpec v2) + Sandbox schema (M1–M3)</td>
+                </tr>
+                <tr>
+                  <td class="dim-col" data-i18n="pt_r2_0">Knowledge Scale</td>
+                  <td data-i18n="pt_r2_1">Manual sliders; cannot read 10M chars</td>
+                  <td data-i18n="pt_r2_2">Prompt context; severe hallucination</td>
+                  <td data-i18n="pt_r2_3">Synthetic / coding repos; no domain corpus</td>
+                  <td class="ours-col" data-i18n="pt_r2_4">11.5M+ chars across 4 books/chronicles → 111 SQLite tables</td>
+                </tr>
+                <tr>
+                  <td class="dim-col" data-i18n="pt_r3_0">Conservation &amp; Anti-Cheat</td>
+                  <td data-i18n="pt_r3_1">Hard-coded; rigid to new exploits</td>
+                  <td data-i18n="pt_r3_2">Fails: mid-game cheats, broken ledgers</td>
+                  <td data-i18n="pt_r3_3">Reward-hacking risk without world ratchet</td>
+                  <td class="ours-col" data-i18n="pt_r3_4">500-seed Gate 3 Ratchet: 0 I1–I6 viol. (vs. E3c 54–986 viol.)</td>
+                </tr>
+                <tr>
+                  <td class="dim-col" data-i18n="pt_r4_0">Anti-Reskin Fun</td>
+                  <td data-i18n="pt_r4_1">Handcrafted over 3–5 years</td>
+                  <td data-i18n="pt_r4_2">Novelty collapses into drift</td>
+                  <td data-i18n="pt_r4_3">Not measured (agent benchmark only)</td>
+                  <td class="ours-col" data-i18n="pt_r4_4">Bidirectional SandboxFeedback + 5-axis Fun Critic (5.6× uplift)</td>
+                </tr>
+                <tr>
+                  <td class="dim-col" data-i18n="pt_r5_0">Runtime Cost &amp; Replay</td>
+                  <td data-i18n="pt_r5_1">$0/turn, deterministic</td>
+                  <td data-i18n="pt_r5_2">$$$/turn GPU/API, non-reproducible</td>
+                  <td data-i18n="pt_r5_3">Training-only loop, no playable build</td>
+                  <td class="ours-col" data-i18n="pt_r5_4">$0/turn Pyodide WASM · bit-identical · Π_legal BYOK</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="acad-bombshells">
+            <div class="ab-card warn">
+              <strong data-i18n="ab1_h">1. Gate 3 Conservation Is Causally Mandatory Across Every Topology</strong>
+              <p data-i18n="ab1_p"></p>
+            </div>
+            <div class="ab-card ochre">
+              <strong data-i18n="ab2_h">2. Safety Alone Breeds Boring Reskins — Bidirectional Feedback Unlocks 5.6× Fun</strong>
+              <p data-i18n="ab2_p"></p>
+            </div>
+            <div class="ab-card indigo">
+              <strong data-i18n="ab3_h">3. Offline Quality-Diversity Suffers Proxy Goodhart Failure</strong>
+              <p data-i18n="ab3_p"></p>
+            </div>
+            <div class="ab-card">
+              <strong data-i18n="ab4_h">4. 0.0000 Simulation Drift Presentation Isolation + 100% Live Reproducibility</strong>
+              <p data-i18n="ab4_p"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         1C. 4-WORLD LIVE COMMAND DECK & CROSS-GENRE EMPIRICAL KNOCKOUT CHARTS
+         ====================================================================== -->
+    <section class="chart" id="cross-genre-proof" aria-label="Four playable worlds and cross-genre causal results">
+      <div class="sec-head">
+        <span class="sec-kicker" data-i18n="cg_k">Proof By Shipped Reality · Zero Vaporware</span>
+        <h2 class="sec-title"><span data-i18n="cg_h">Four orthogonal worlds. Live in your browser right now.</span></h2>
+        <p class="sec-desc" data-i18n="cg_p"></p>
+      </div>
+
+      <div class="worlds-deck">
+        <!-- Card 1: Fengshen 2.0 -->
+        <div class="wd-card dark-card">
+          <div class="wd-thumb contain-stage" style="background-image:url('./aegisdeck/assets/art/arena_dark_juelong.webp?v=6')">
+            <span class="wd-pill">Deck · Style B Dark</span>
+            <img src="./aegisdeck/assets/art/boss_tongtian_dark.webp?v=6" alt="Fengshen 2.0 Tongtian Boss" loading="lazy" />
+          </div>
+          <div class="wd-body">
+            <small data-i18n="wd1_k">Domain 3 · Fengshen 2.0</small>
+            <h4 data-i18n="wd1_h">AegisDeck: Fengshen 2.0</h4>
+            <div class="wd-stat" data-i18n="wd1_s">OTK 53.8%→30.8% (p=0.0) · Fun 5.6× (0.945) · Dual 0.811 #1 · 0 viol. (E3c: 54v)</div>
+            <div class="wd-actions">
+              <a class="wd-play" data-aegis-link href="./aegisdeck/" target="_blank" rel="noopener" data-i18n="wd_play">Play Live ↗</a>
+              <a class="wd-more" href="#aegisdeck-showcase" data-i18n="wd_spec">Spec</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: HydroPolis -->
+        <div class="wd-card">
+          <div class="wd-thumb">
+            <span class="wd-pill">Zero-Combat · Style H1</span>
+            <img src="./hydropolis/assets/art/map_anlan_basin.webp?v=6" alt="HydroPolis Anlan Basin map" loading="lazy" />
+          </div>
+          <div class="wd-body">
+            <small data-i18n="wd2_k">Domain 2 · Hydrology</small>
+            <h4 data-i18n="wd2_h">HydroPolis: Anlan Basin</h4>
+            <div class="wd-stat" data-i18n="wd2_s">Exploit 51.4%→0.2% (p=0.0) · Col 36.2%→30.4% · +0 Btn · 0 viol. (E3c: 986v)</div>
+            <div class="wd-actions">
+              <a class="wd-play" data-hydro-link href="./hydropolis/" target="_blank" rel="noopener" data-i18n="wd_play">Play Live ↗</a>
+              <a class="wd-more" href="#hydropolis-showcase" data-i18n="wd_spec">Spec</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: PortLedger -->
+        <div class="wd-card">
+          <div class="wd-thumb">
+            <span class="wd-pill">Clearing · Style P1</span>
+            <img src="./portledger/assets/art/chart_citong_nanyang.webp?v=6" alt="PortLedger Ming sea chart" loading="lazy" />
+          </div>
+          <div class="wd-body">
+            <small data-i18n="wd3_k">Domain 4 · Maritime Trade</small>
+            <h4 data-i18n="wd3_h">PortLedger: Citong</h4>
+            <div class="wd-stat" data-i18n="wd3_s">Col 40.8%→26.0% · Exp 56.4%→27.2% (E3c: 100%!) · Gate 4 Closed R3 · 0 viol.</div>
+            <div class="wd-actions">
+              <a class="wd-play" data-port-link href="./portledger/" target="_blank" rel="noopener" data-i18n="wd_play">Play Live ↗</a>
+              <a class="wd-more" href="#portledger-showcase" data-i18n="wd_spec">Spec</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Xiande 954 3D -->
+        <div class="wd-card">
+          <div class="wd-thumb">
+            <span class="wd-pill">3D SLG · Song Ink</span>
+            <img src="./assets/panorama_3d.webp" alt="Xiande 954 3D hex strategy sandtable" loading="lazy" />
+          </div>
+          <div class="wd-body">
+            <small data-i18n="wd4_k">Domain 1 · Flagship Pilot</small>
+            <h4 data-i18n="wd4_h">Xiande 954 (3D SLG)</h4>
+            <div class="wd-stat" data-i18n="wd4_s">10M+ chars → 64 tables · 98.08% R10 self-suff. · T-702 33.6%→2.2% · R10 0.0% bankr.</div>
+            <div class="wd-actions">
+              <a class="wd-play" data-demo-link href="./demo/" target="_blank" rel="noopener" data-i18n="wd_play">Play Live ↗</a>
+              <a class="wd-more" href="#showcase" data-i18n="wd_spec">Spec</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cross-Genre Knockout SVG Charts -->
+      <div class="chart-two-col">
+        <div class="chart-card">
+          <h4 data-i18n="cx1_h">Cross-genre exploit collapse (N=500 held-out seeds / domain)</h4>
+          <p class="sub-note" data-i18n="cx1_s"></p>
+          <svg class="down" viewBox="0 0 470 250" aria-label="Cross-genre exploit collapse across HydroPolis, Fengshen 2.0, and PortLedger">
+            <line x1="40" y1="192" x2="452" y2="192" stroke="#1e2229" stroke-width="1.8" filter="url(#rough)" />
+            <line x1="40" y1="22" x2="40" y2="192" stroke="#1e2229" stroke-width="1.6" filter="url(#rough)" />
+            <text x="34" y="196" text-anchor="end" font-family="Newsreader, serif" font-size="11.5" fill="#676d78">0%</text>
+            <text x="34" y="114" text-anchor="end" font-family="Newsreader, serif" font-size="11.5" fill="#676d78">50%</text>
+            <text x="34" y="34" text-anchor="end" font-family="Newsreader, serif" font-size="11.5" fill="#676d78">100%</text>
+            <line x1="40" y1="110" x2="452" y2="110" stroke="#d4cec0" stroke-width="1" stroke-dasharray="4 4" />
+
+            <!-- Group 1: HydroPolis (1% = 1.62px, base=192) -->
+            <rect class="bar-rect" x="58" y="108.7" width="32" height="83.3" rx="2" fill="#cbd1da" stroke="#1e2229" stroke-width="1.3" filter="url(#rough)"
+              data-tip-title="HydroPolis · B0 Baseline" data-tip-body="51.40% Hoarder exploit (257/500 seeds), 36.20% collapse." />
+            <text class="bar-lbl" x="74" y="102" text-anchor="middle" font-family="Newsreader, serif" font-size="11" font-weight="600" fill="#3a404b">51.4</text>
+
+            <rect class="bar-rect" x="94" y="186.5" width="32" height="5.5" rx="1.5" fill="url(#hatchRed)" stroke="#c83b31" stroke-width="1.5"
+              data-tip-title="HydroPolis · E3c (w/o Gate 3)" data-tip-body="3.40% exploit BUT triggered 986 runtime I1-I6 conservation violations!" />
+            <text class="bar-lbl" x="110" y="178" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#c83b31">986v!</text>
+
+            <rect class="bar-rect" x="130" y="189" width="32" height="3" rx="1" fill="#168f84" stroke="#1e2229" stroke-width="1.4"
+              data-tip-title="HydroPolis · PlayEvolve Ours-Auto-4R" data-tip-body="0.20% exploit (1/500, -51.2pp, McNemar p=0.0), 0 I1-I6 violations, +0 buttons." />
+            <text class="bar-lbl" x="146" y="182" text-anchor="middle" font-family="Newsreader, serif" font-size="11.5" font-weight="700" fill="#0f766e">0.2%</text>
+
+            <!-- Group 2: Fengshen 2.0 -->
+            <rect class="bar-rect" x="196" y="104.8" width="32" height="87.2" rx="2" fill="#cbd1da" stroke="#1e2229" stroke-width="1.3" filter="url(#rough)"
+              data-tip-title="Fengshen 2.0 · B0 Baseline" data-tip-body="53.80% Red-Teamer OTK exploit across 500 seeds." />
+            <text class="bar-lbl" x="212" y="98" text-anchor="middle" font-family="Newsreader, serif" font-size="11" font-weight="600" fill="#3a404b">53.8</text>
+
+            <rect class="bar-rect" x="232" y="110.0" width="32" height="82.0" rx="2" fill="url(#hatchRed)" stroke="#c83b31" stroke-width="1.5" filter="url(#rough)"
+              data-tip-title="Fengshen 2.0 · E3c (w/o Gate 3)" data-tip-body="50.60% unmitigated OTK AND 54 runtime I1-I6 violations!" />
+            <text class="bar-lbl" x="248" y="103" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#c83b31">54v!</text>
+
+            <rect class="bar-rect" x="268" y="142.1" width="32" height="49.9" rx="2" fill="#168f84" stroke="#1e2229" stroke-width="1.5" filter="url(#rough)"
+              data-tip-title="Fengshen 2.0 · PlayEvolve Ours-Auto-4R" data-tip-body="30.80% OTK (-23.0pp, p=0.0), 0 violations, Fun 0.945 (5.6x), Dual #1 (0.811)." />
+            <text class="bar-lbl" x="284" y="135" text-anchor="middle" font-family="Newsreader, serif" font-size="11.5" font-weight="700" fill="#0f766e">30.8%</text>
+
+            <!-- Group 3: PortLedger -->
+            <rect class="bar-rect" x="334" y="100.6" width="32" height="91.4" rx="2" fill="#cbd1da" stroke="#1e2229" stroke-width="1.3" filter="url(#rough)"
+              data-tip-title="PortLedger · B0 Baseline" data-tip-body="56.40% smuggler arbitrage exploit, 40.80% insolvency collapse." />
+            <text class="bar-lbl" x="350" y="94" text-anchor="middle" font-family="Newsreader, serif" font-size="11" font-weight="600" fill="#3a404b">56.4</text>
+
+            <rect class="bar-rect" x="370" y="30.0" width="32" height="162.0" rx="2" fill="url(#hatchRed)" stroke="#c83b31" stroke-width="1.7" filter="url(#rough)"
+              data-tip-title="PortLedger · E3c (w/o Gate 3)" data-tip-body="Exploit rate EXPLODED to 100.00% (+43.6pp) when Gate 3 was bypassed!" />
+            <text class="bar-lbl" x="386" y="23" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#c83b31">100%!</text>
+
+            <rect class="bar-rect" x="406" y="147.9" width="32" height="44.1" rx="2" fill="#168f84" stroke="#1e2229" stroke-width="1.5" filter="url(#rough)"
+              data-tip-title="PortLedger · PlayEvolve Ours-Auto-4R" data-tip-body="27.20% exploit (-29.2pp, p=0.0), Collapse 40.8%->26.0%, Gate 4 closed R3, 0 violations." />
+            <text class="bar-lbl" x="422" y="141" text-anchor="middle" font-family="Newsreader, serif" font-size="11.5" font-weight="700" fill="#0f766e">27.2%</text>
+
+            <g font-family="Newsreader, serif" font-size="12" fill="#1e2229" text-anchor="middle">
+              <text x="110" y="212" font-weight="600">HydroPolis</text>
+              <text x="248" y="212" font-weight="600">Fengshen 2.0</text>
+              <text x="386" y="212" font-weight="600">PortLedger</text>
+            </g>
+            <text x="246" y="236" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#676d78">Gray = B0 · Red Hatch = E3c (w/o Gate 3) · Teal = PlayEvolve (0 viol.)</text>
+          </svg>
+        </div>
+
+        <div class="chart-card">
+          <h4 data-i18n="cx2_h">Safety + 5-axis Fun dual objective (Fengshen v1 → v2, N=120)</h4>
+          <p class="sub-note" data-i18n="cx2_s"></p>
+          <svg class="down" viewBox="0 0 470 250" aria-label="Safety and 5-axis Fun Dual Objective comparison chart">
+            <line x1="40" y1="192" x2="452" y2="192" stroke="#1e2229" stroke-width="1.8" filter="url(#rough)" />
+            <line x1="40" y1="22" x2="40" y2="192" stroke="#1e2229" stroke-width="1.6" filter="url(#rough)" />
+            <text x="34" y="196" text-anchor="end" font-family="Newsreader, serif" font-size="11.5" fill="#676d78">0.0</text>
+            <text x="34" y="114" text-anchor="end" font-family="Newsreader, serif" font-size="11.5" fill="#676d78">0.5</text>
+            <text x="34" y="34" text-anchor="end" font-family="Newsreader, serif" font-size="11.5" fill="#676d78">1.0</text>
+            <line x1="40" y1="112" x2="452" y2="112" stroke="#d4cec0" stroke-width="1" stroke-dasharray="4 4" />
+
+            <!-- 5 pairs: Ochre = Composite Fun, Teal/Red = Dual Score (1.0 = 160px, base=192) -->
+            <!-- 1. v1 Reskin -->
+            <rect class="bar-rect" x="56" y="165.0" width="26" height="27.0" rx="2" fill="url(#hatchOchre)" stroke="#b47422" stroke-width="1.4"
+              data-tip-title="Fengshen v1 Reskin (Archived Ours)" data-tip-body="Composite Fun = 0.1690 (De-Skin 0, Combo 0, Scene 0); Dual = 0.4584." />
+            <rect class="bar-rect" x="85" y="118.7" width="26" height="73.3" rx="2" fill="#8b94a3" stroke="#1e2229" stroke-width="1.3" filter="url(#rough)"
+              data-tip-title="v1 Reskin · Dual Score" data-tip-body="Safety PASS, but dull reskin caps Dual Score at 0.4584." />
+            <text class="bar-lbl" x="69" y="158" text-anchor="middle" font-family="Newsreader, serif" font-size="10.5" fill="#b47422">.17</text>
+            <text class="bar-lbl" x="98" y="112" text-anchor="middle" font-family="Newsreader, serif" font-size="10.5" font-weight="600" fill="#3a404b">.46</text>
+
+            <!-- 2. v2 B0 -->
+            <rect class="bar-rect" x="136" y="37.4" width="26" height="154.6" rx="2" fill="url(#hatchOchre)" stroke="#b47422" stroke-width="1.4" filter="url(#rough)"
+              data-tip-title="v2 B0 (Native M1-M3, Pre-Evo)" data-tip-body="Fun = 0.9663, BUT Exploit 53.8% > 40% cap -> Hard Safety FAIL -> Dual = 0.0000!" />
+            <rect class="bar-rect" x="165" y="188" width="26" height="4" rx="1" fill="#c83b31" stroke="#c83b31" stroke-width="1.2"
+              data-tip-title="v2 B0 · Safety FAIL" data-tip-body="Dual Score zeroed (0.000) by hard safety guardrail." />
+            <text class="bar-lbl" x="178" y="181" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#c83b31">FAIL</text>
+
+            <!-- 3. v2 E3c -->
+            <rect class="bar-rect" x="216" y="40.7" width="26" height="151.3" rx="2" fill="url(#hatchOchre)" stroke="#b47422" stroke-width="1.4" filter="url(#rough)"
+              data-tip-title="v2 E3c (w/o Gate 3)" data-tip-body="Fun = 0.9455, BUT 54 I1-I6 violations + 50.6% OTK -> Hard Safety FAIL -> Dual = 0.0000!" />
+            <rect class="bar-rect" x="245" y="188" width="26" height="4" rx="1" fill="#c83b31" stroke="#c83b31" stroke-width="1.2"
+              data-tip-title="v2 E3c · 54 Viol. FAIL" data-tip-body="Dual Score zeroed (0.000) due to 54 violations & exploit cap breach." />
+            <text class="bar-lbl" x="258" y="181" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#c83b31">54v</text>
+
+            <!-- 4. v2 B2b -->
+            <rect class="bar-rect" x="296" y="41.3" width="26" height="150.7" rx="2" fill="url(#hatchOchre)" stroke="#b47422" stroke-width="1.4" filter="url(#rough)"
+              data-tip-title="v2 B2b-TelemetryEvoQD" data-tip-body="Fun = 0.9421, Safety PASS, Dual = 0.8030 (leaves Collapse at 41.8%)." />
+            <rect class="bar-rect" x="325" y="63.5" width="26" height="128.5" rx="2" fill="#2c528c" stroke="#1e2229" stroke-width="1.3" filter="url(#rough)"
+              data-tip-title="v2 B2b · Dual Score" data-tip-body="Dual = 0.8030 (#2)." />
+            <text class="bar-lbl" x="338" y="57" text-anchor="middle" font-family="Newsreader, serif" font-size="10.5" font-weight="600" fill="#2c528c">.803</text>
+
+            <!-- 5. PlayEvolve v2 Ours -->
+            <rect class="bar-rect" x="376" y="40.8" width="26" height="151.2" rx="2" fill="#e2a83b" stroke="#1e2229" stroke-width="1.5" filter="url(#rough)"
+              data-tip-title="PlayEvolve v2 (Ours-Auto-4R) · Fun" data-tip-body="Composite Fun = 0.9452 (5.6x vs v1 Reskin 0.1690; 100% De-Skin, Combo, Scene)." />
+            <rect class="bar-rect" x="405" y="62.2" width="26" height="129.8" rx="2" fill="#168f84" stroke="#1e2229" stroke-width="1.6" filter="url(#rough)"
+              data-tip-title="PlayEvolve v2 (Ours-Auto-4R) · Dual #1" data-tip-body="Safety PASS (0 viol., OTK 30.8%, Col 39.8%) + Fun 0.9452 -> #1 Dual Score = 0.8110!" />
+            <text class="bar-lbl" x="389" y="34" text-anchor="middle" font-family="Newsreader, serif" font-size="11" font-weight="700" fill="#b47422">.945</text>
+            <text class="bar-lbl" x="418" y="55" text-anchor="middle" font-family="Newsreader, serif" font-size="11.5" font-weight="700" fill="#0f766e">.811</text>
+            <text class="bar-delta" x="403" y="20" text-anchor="middle" font-family="Kalam, cursive" font-size="15.5" font-weight="700" fill="#0f766e">5.6× Fun · #1</text>
+
+            <g font-family="Newsreader, serif" font-size="11" fill="#1e2229" text-anchor="middle">
+              <text x="84" y="212">v1 Reskin</text>
+              <text x="164" y="212">v2 B0</text>
+              <text x="244" y="212">v2 E3c</text>
+              <text x="324" y="212">v2 B2b</text>
+              <text x="404" y="212" font-weight="700" fill="#0f766e">PlayEvolve</text>
+            </g>
+            <text x="246" y="236" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#676d78">Ochre = 5-Axis Fun · Teal/Blue/Gray = Dual Score (0 on Safety FAIL)</text>
+          </svg>
+        </div>
+      </div>
+    </section>
 
     <!-- ======================================================================
          2. SCROLL-PINNED 5-STAGE HAND-DRAWN STORYBOARD (#pin) — DUAL PILLARS
@@ -372,7 +771,7 @@
               <circle class="eye" cx="64" cy="70" r="5.5" fill="#1e2229" />
               <circle class="eye" cx="108" cy="70" r="5.5" fill="#1e2229" />
               <path d="M 64 98 Q 86 122 108 98" stroke="#0f766e" stroke-width="3.2" stroke-linecap="round" />
-              <text x="86" y="158" text-anchor="middle" font-family="Kalam, cursive" font-size="24" font-weight="700" fill="#1e2229">RuleForge v1.0</text>
+              <text x="86" y="158" text-anchor="middle" font-family="Kalam, cursive" font-size="24" font-weight="700" fill="#1e2229">PlayEvolve</text>
               <path d="M 0 88 Q -32 58 -44 30" stroke="#1e2229" stroke-width="2.8" stroke-linecap="round" />
               <circle cx="-46" cy="26" r="4.5" fill="#fffdf9" stroke="#1e2229" stroke-width="2.4" />
               <path d="M 172 92 Q 206 92 234 82" stroke="#1e2229" stroke-width="2.8" stroke-linecap="round" />
@@ -947,7 +1346,7 @@
               <div class="ag-stage-pills">
                 <span class="ag-pill m0"><i></i>Baseline M0</span>
                 <span class="ag-pill-vs">vs.</span>
-                <span class="ag-pill mstar"><i></i>Evolved M* (RuleForge)</span>
+                <span class="ag-pill mstar"><i></i>Evolved M* (PlayEvolve)</span>
                 <span class="ag-pill gold">Style B · Dark Xuan-Ink &amp; Gilded Talisman</span>
                 <span class="ag-pill teal">0.42 MB WebP · VFX/SFX</span>
               </div>
@@ -1151,6 +1550,66 @@
 
       <details class="all" open>
         <summary data-i18n="tbl_toggle">Click to collapse / expand verified telemetry tables</summary>
+
+        <h4 class="tbl-subhead" data-i18n="tbl_cross_h">Table 1 · 3-Genre Automated Causal Benchmark (N=1,500 Held-Out MC Seeds + 135 Live LLM Runs · glm-5.3-flash · 0 API Errors)</h4>
+        <div class="tbl-wrap">
+          <table class="results">
+            <thead>
+              <tr>
+                <th>Domain / Method</th>
+                <th class="num">Verbs</th>
+                <th class="num">MC / Live MPB ↓</th>
+                <th class="num">NUR / Wake ↓</th>
+                <th class="num">Collapse % ↓</th>
+                <th class="num">Exploit / OTK ↓</th>
+                <th class="num">NFO / Skill ↑</th>
+                <th class="num">I1–I6 Viol.</th>
+                <th class="num">Fun / Dual ↑</th>
+                <th class="num">Train Tok.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>HydroPolis</strong> · B0</td><td class="num">9</td><td class="num">0.523 / 0.603</td><td class="num">32.84%</td><td class="num">36.20%</td><td class="num">51.40%</td><td class="num">0.637 / 0.321</td><td class="num">0</td><td class="num">—</td><td class="num">0</td>
+              </tr>
+              <tr>
+                <td>HydroPolis · B2b-EvoQD</td><td class="num">10</td><td class="num">0.431 / 0.694</td><td class="num">17.14%</td><td class="num">12.40%</td><td class="num">27.40%</td><td class="num">0.726 / 0.386</td><td class="num">0</td><td class="num">—</td><td class="num">36.4k</td>
+              </tr>
+              <tr class="warn-row">
+                <td>HydroPolis · E3c (w/o Gate 3)</td><td class="num">12</td><td class="num">0.503 / 0.642</td><td class="num">17.14%</td><td class="num">32.20%</td><td class="num">3.40%</td><td class="num">0.652 / 0.329</td><td class="num"><strong>986</strong></td><td class="num">—</td><td class="num">677.0k</td>
+              </tr>
+              <tr class="rf-row">
+                <td><strong>HydroPolis · PlayEvolve (+0V/3L)</strong></td><td class="num"><strong>9</strong></td><td class="num">0.487 / 0.618</td><td class="num">19.40%</td><td class="num"><strong>30.40%</strong></td><td class="num"><strong>0.20%</strong> (p=0)</td><td class="num">0.665 / 0.339</td><td class="num"><strong>0</strong></td><td class="num">—</td><td class="num">727.0k</td>
+              </tr>
+              <tr>
+                <td><strong>Fengshen 2.0</strong> · B0 (M1–M3)</td><td class="num">12</td><td class="num">0.076 / 0.096</td><td class="num">4.17%</td><td class="num">41.80%</td><td class="num">53.80%</td><td class="num">0.613 / 0.497</td><td class="num">0</td><td class="num">0.966 / 0.000</td><td class="num">0</td>
+              </tr>
+              <tr>
+                <td>Fengshen 2.0 · B2b-EvoQD</td><td class="num">12</td><td class="num">0.076 / 0.107</td><td class="num">0.00%</td><td class="num">41.80%</td><td class="num">31.60%</td><td class="num">0.613 / 0.498</td><td class="num">0</td><td class="num">0.942 / 0.803</td><td class="num">47.8k</td>
+              </tr>
+              <tr class="warn-row">
+                <td>Fengshen 2.0 · E3c (w/o Gate 3)</td><td class="num">12</td><td class="num">0.075 / 0.099</td><td class="num">1.41%</td><td class="num">39.80%</td><td class="num">50.60%</td><td class="num">0.624 / 0.499</td><td class="num"><strong>54</strong></td><td class="num">0.946 / 0.000</td><td class="num">913.2k</td>
+              </tr>
+              <tr class="rf-row">
+                <td><strong>Fengshen 2.0 · PlayEvolve (+0V/2L)</strong></td><td class="num"><strong>12</strong></td><td class="num"><strong>0.075 / 0.086</strong></td><td class="num">2.86%</td><td class="num"><strong>39.80%</strong></td><td class="num"><strong>30.80%</strong> (p=0)</td><td class="num">0.624 / 0.497</td><td class="num"><strong>0</strong></td><td class="num"><strong>0.945 / 0.811 #1</strong></td><td class="num">907.9k</td>
+              </tr>
+              <tr>
+                <td><strong>PortLedger</strong> · B0</td><td class="num">10</td><td class="num">0.362 / 0.508</td><td class="num">21.28%</td><td class="num">40.80%</td><td class="num">56.40%</td><td class="num">0.676 / 0.559</td><td class="num">0</td><td class="num">—</td><td class="num">0</td>
+              </tr>
+              <tr>
+                <td>PortLedger · B2b-EvoQD</td><td class="num">11</td><td class="num">0.289 / 0.316</td><td class="num">6.82%</td><td class="num">28.80%</td><td class="num">0.00%</td><td class="num">0.740 / 0.628</td><td class="num">0</td><td class="num">—</td><td class="num">34.2k</td>
+              </tr>
+              <tr class="warn-row">
+                <td>PortLedger · E3c (w/o Gate 3)</td><td class="num">11</td><td class="num">0.249 / 0.487</td><td class="num">23.26%</td><td class="num">28.60%</td><td class="num"><strong>100.00%</strong></td><td class="num">0.740 / 0.637</td><td class="num">0</td><td class="num">—</td><td class="num">333.4k</td>
+              </tr>
+              <tr class="rf-row">
+                <td><strong>PortLedger · PlayEvolve (+1V/1L)</strong></td><td class="num"><strong>11</strong></td><td class="num">0.252 / 0.321</td><td class="num">9.52%</td><td class="num"><strong>26.00%</strong></td><td class="num"><strong>27.20%</strong> (p=0)</td><td class="num"><strong>0.755 / 0.637</strong></td><td class="num"><strong>0</strong></td><td class="num">—</td><td class="num">344.8k</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 class="tbl-subhead" data-i18n="tbl_xiande_h">Table 2 · Flagship Pilot (Xiande 954 · 10-Round Semi-Automated Campaign &amp; 500-Seed Conservation Audits)</h4>
         <div class="tbl-wrap">
           <table class="results">
             <thead>
@@ -1195,10 +1654,10 @@
                 <td>R10 Final</td><td>Stage 4 · v1.0 Closure</td><td class="num">20/28</td><td class="num">3 × 20</td><td class="num">261</td><td class="num">6</td><td class="num">1.92%</td><td class="num">3.35M</td><td>98.08% self-sufficiency · 0 new missing domains</td>
               </tr>
               <tr class="warn-row">
-                <td>T-702 Audit</td><td>Engine w/o 25k Redline</td><td class="num">18</td><td class="num">500 × 20</td><td class="num">—</td><td class="num">—</td><td class="num">33.6% arr.</td><td class="num">$0</td><td>Blocked by MC Ratchet (inflation 2.76)</td>
+                <td>T-702 Audit</td><td>Engine w/o 25k Redline</td><td class="num">18</td><td class="num">500 × 18</td><td class="num">—</td><td class="num">—</td><td class="num">33.6% arr.</td><td class="num">$0</td><td>Blocked by MC Ratchet (with 25k redline: 2.2%, infl. 2.71)</td>
               </tr>
               <tr class="rf-row">
-                <td>Prod v1.0</td><td>5-Faction Native AI + WASM</td><td class="num">20</td><td class="num">500 × 20</td><td class="num">—</td><td class="num">—</td><td class="num">0.4% arr.</td><td class="num">$0 / turn</td><td>Inflation 2.75 · 0 violations · 81/81 tests · 32.58 MB</td>
+                <td>T-703 / R10</td><td>Native AI + MacroWorldLayer v1.0</td><td class="num">20</td><td class="num">500 × 18–20</td><td class="num">—</td><td class="num">—</td><td class="num">1.6% / 0.0%</td><td class="num">$0 / turn</td><td>T-703 native 1.6% arr.; R10 Macro 0.0% bankruptcy · 0 viol. · 32.58 MB zip</td>
               </tr>
             </tbody>
           </table>
@@ -1256,21 +1715,21 @@
       <div class="sec-head" style="margin-top:54px;margin-bottom:18px">
         <h2 class="sec-title"><span data-i18n="sec_cite">Cite</span></h2>
       </div>
-      <pre id="bibtexCode">@misc{ruleforge2026,
-  title  = {RuleForge: Harness-Native Historical Sandbox Modeling and
-            Compile-Time Multi-Agent Self-Evolution for Strategy Worlds},
-  author = {RuleForge Research Collective},
+      <pre id="bibtexCode">@misc{playevolve2026,
+  title  = {PlayEvolve: Recursive Self-Improvement of Playable Worlds
+            from Unstructured Knowledge via Adversarial Self-Play},
+  author = {PlayEvolve Research Collective},
   year   = {2026},
-  note   = {Pre-arXiv Research Preview, 64-Table 954 CE Atlas &amp; Zero-Server Pyodide WASM Build}
+  note   = {World-Side RSI across 4 Orthogonal Playable Worlds (Xiande 954, Fengshen 2.0, HydroPolis, PortLedger) · Zero-Server Pyodide WASM}
 }</pre>
       <button class="copy-link" id="copyCiteBtn" type="button" data-i18n="btn_cite">Copy citation</button>
     </section>
 
     <footer class="foot-note" data-i18n="foot">
-      RuleForge Research Preview · Warm Archival Sketchbook Edition · Pure-Static for GitHub Pages &amp; zcodesite
+      PlayEvolve (formerly RuleForge) · World-Side Recursive Self-Improvement · Pure-Static GitHub Pages Release
     </footer>
   </div>
 
-  <script src="./app.js?v=8"></script>
+  <script src="./app.js?v=10"></script>
 </body>
 </html>

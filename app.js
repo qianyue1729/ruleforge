@@ -8,31 +8,141 @@
 
   const DATA = {
     en: {
-      doc_title: "RuleForge — From Agent Harness to Living Worlds",
+      doc_title: "PlayEvolve — World-Side Recursive Self-Improvement from Knowledge to $0/Turn Playable Worlds",
       pop_btn: "Master plan",
-      pop_head: "RuleForge · Research to Studio",
+      pop_head: "PlayEvolve · Research to Market",
       pop_sub: "6-Stage Trajectory",
       nav_play: "Live 3D Build",
 
-      hero_kicker: "Agent Harness Customization × 10M-Char Historical Sandbox",
-      hero_l1: "From Agent Harness to",
-      hero_l2: "Living Worlds",
+      hero_kicker: "World-Side Recursive Self-Improvement · 4 Playable Worlds Live at $0/Turn",
+      hero_l1: "Don’t Let LLMs Run Worlds.",
+      hero_l2: "Let Them Evolve the Laws.",
       hero_sub:
-        "We map every layer of a modern Agent Harness—sandbox, AGENTS.md/CLAUDE.md, MCP gateway, and offline verifier—1:1 onto grand-strategy world engineering: modeling 10M+ characters of primary chronicles into a deterministic sandbox and compiling multi-agent friction into verified laws.",
-      hero_authors: "RuleForge Research Collective · Pre-arXiv Public Technical Sketchbook",
+        "PlayEvolve (formerly RuleForge) flips Recursive Self-Improvement (RSI) from agents to playable worlds: ingesting 11.5M+ characters of unstructured human knowledge into deterministic sandboxes, evolving conservation-verified, fun-maximized mechanics via adversarial multi-agent self-play, and compiling four orthogonal genres into zero-server WebAssembly builds at $0/turn.",
+      hero_authors: "PlayEvolve Research Collective · ACL / NeurIPS Technical Monograph & Live World Suite",
       hero_affil:
-        "64-Table 954 CE Historical Atlas · 10-Round Live Evolution (30 Multi-Agent Games · 28.13M Tokens) · 500-Seed Conservation Ratchet · 32.58 MB Zero-Server WASM",
-      b1: "10M+ Chars → 64 Tables",
-      b2: "8-Layer Harness 1:1 Map",
-      b3: "500-Game MC Ratchet",
-      b4: "$0/Turn WASM + BYOK",
+        "4 Orthogonal Genres (SLG · Deck · Hydrology · Trade) · 1,500 Held-Out MC Seeds + 135 Live LLM Runs (0 API Errors) · 5.6× Native Fun Uplift · $0/Turn Pyodide WASM",
+      b1: "11.5M+ Chars → 111 Tables",
+      b2: "World-Side RSI Compiler",
+      b3: "500-Seed Gate 3 Ratchet",
+      b4: "$0/Turn WASM + Π_legal BYOK",
+      hi1_l: "Zero-Server WASM Runtime",
+      hi1_s: "vs. $$$/turn runtime LLM burn",
+      hi2_l: "Native Mechanism Fun Uplift",
+      hi2_s: "0.169 → 0.945 · Dual #1 (0.811)",
+      hi3_l: "1,500 Held-Out MC Seeds",
+      hi3_s: "vs. E3c w/o Gate 3: 54–986 viol.",
+      hi4_l: "Live Orthogonal Genres",
+      hi4_s: "11.5M+ chars → 111 SQLite tables",
+      res_shock: "Markets & Academia Thesis",
+      res_proof: "4-Genre Proof",
+      res_ledger: "Verified Ledger",
       res_map: "Harness 1:1 Map",
       res_sandbox: "10M Sandbox",
-      res_demo: "Live 3D Demo",
+      res_demo: "Launch 3D Xiande",
       res_aegis: "Play Fengshen 2.0",
       res_hydro: "Play HydroPolis",
       res_port: "Play PortLedger",
       res_crowd: "Crowd-Eval",
+
+      sw_k: "Capital Markets Re-Rating × Academic Paradigm Flip",
+      sw_h: "One compiler. Two tectonic shocks.",
+      sw_p:
+        "Every first-generation AI game and world model puts frontier inference inside the runtime loop—destroying software gross margins with per-turn GPU burn while inviting mid-game exploits. PlayEvolve moves intelligence strictly to compile time, simultaneously rewriting game-industry unit economics and flipping AI’s hottest RSI wave from agents to worlds.",
+      sw_tab_both: "Both Perspectives",
+      sw_tab_mkt: "Global Capital Markets ($0/Turn Economics)",
+      sw_tab_acad: "AI Academia (World-Side RSI)",
+
+      mkt_badge: "Primary & Secondary Markets · Unit-Economics Discontinuity",
+      mkt_h: "Breaking the Runtime-LLM Gross-Margin Trap in the $200B+ Interactive Industry",
+      mkt_p:
+        "Traditional AAA development locks $50M–$300M into 3–5 year hand-crafted cycles, while Gen-1 runtime LLM / video world models incur variable API/GPU COGS on every player turn—turning viral growth into runaway compute loss. PlayEvolve pays a one-time compile budget (0.34M–0.91M Flash tokens per domain) and ships a 0.55–0.99 MB deterministic WebAssembly engine with $0/turn marginal inference cost and software-grade gross margins at infinite DAU.",
+      ec_dau: "Daily Active Players (DAU)",
+      ec_turns: "Turns / Player / Day",
+      ec_cost: "Runtime LLM Cost / Turn*",
+      ec_r1: "Gen-1 Runtime LLM / World Model",
+      ec_r1_s: "Variable per-turn GPU/API inference burn",
+      ec_r2: "PlayEvolve Compiled WASM",
+      ec_r2_s: "0.55–0.99 MB static client · 1-time compile",
+      ec_note: "*Illustrative industry benchmark assumption vs. verified PlayEvolve $0/turn client-side Pyodide WASM runtime (Phase C compile uses 0.34M–0.91M Flash tokens/game).",
+      mt1_k: "PRIMARY MARKETS · AI-NATIVE STUDIOS",
+      mt1_h: "Software Gross Margins Return to AI Games",
+      mt1_p: "Eliminating per-turn server GPU burn removes the #1 structural blocker keeping institutional VCs cautious on AI-native gaming—scaling from 10K to 10M DAU without negative unit economics.",
+      mt2_k: "SECONDARY MARKETS · IP & PUBLISHERS",
+      mt2_h: "Unlock Dormant Books & Lore Into Playables",
+      mt2_p: "Compiles multi-million-word novels, chronicles, and IP bibles into genre-native playable builds with 500-seed pre-launch exploit verification—compressing live-ops balance risks from months to hours.",
+      mt3_k: "ENTERPRISE · DIGITAL TWINS & CLEARING",
+      mt3_h: "Beyond Games: Auditable Multi-Agent Simulators",
+      mt3_p: "The exact same zero-dependency kernel compiles finite-volume civic hydrology (HydroPolis) and closed double-entry clearinghouses (PortLedger)—proving general industrial utility.",
+
+      acad_badge: "AI & NLP Academia · Flipping Recursive Self-Improvement",
+      acad_h: "From Agent-Side RSI to World-Side RSI: A Four-Way Paradigm Reckoning",
+      acad_p:
+        "The 2026 RSI wave (Dream-RSI, RSI-Env, EnvHarness) evolves agent policies while worlds stay frozen or synthetic; generative world models (EvoWorld, EvolvingWorld) keep LLMs/video models at runtime with zero conservation guarantees. PlayEvolve establishes World-Side RSI: conflicting veiled agents recursively self-improve the environment’s deterministic laws and sandbox schema itself.",
+      pt_c0: "Dimension",
+      pt_c1: "Hand-Coded Engines / PCG",
+      pt_c2: "Runtime LLM & Video Worlds",
+      pt_c3: "Agent-Side RSI (2026 Wave)",
+      pt_c4: "PlayEvolve (World-Side RSI · Ours)",
+      pt_r1_0: "What Evolves?",
+      pt_r1_1: "Frozen at launch; static action verbs",
+      pt_r1_2: "Ephemeral pixels / free-form prose",
+      pt_r1_3: "Agent policy, prompts, or toy gym tasks",
+      pt_r1_4: "Deterministic world laws (MechanicSpec v2) + Sandbox schema (M1–M3)",
+      pt_r2_0: "Knowledge Scale",
+      pt_r2_1: "Manual sliders; cannot encode 10M chars",
+      pt_r2_2: "Short context; severe hallucination",
+      pt_r2_3: "Synthetic benchmarks / coding repos",
+      pt_r2_4: "11.5M+ chars across 4 primary corpora → 111 audited SQLite tables",
+      pt_r3_0: "Conservation & Anti-Cheat",
+      pt_r3_1: "Hard-coded; brittle to novel exploits",
+      pt_r3_2: "Fails: mid-game cheat writing & ledger drift",
+      pt_r3_3: "Reward-hacking without world conservation gate",
+      pt_r3_4: "500-seed Gate 3 Ratchet: 0 I1–I6 viol. (vs. E3c 54–986 viol.)",
+      pt_r4_0: "Anti-Reskin Fun",
+      pt_r4_1: "Handcrafted over 3–5 years",
+      pt_r4_2: "Novelty collapses into incoherence",
+      pt_r4_3: "Unmeasured (agent score only)",
+      pt_r4_4: "Bidirectional SandboxFeedback + 5-axis Fun Critic (5.6× uplift)",
+      pt_r5_0: "Runtime Cost & Replay",
+      pt_r5_1: "$0/turn, deterministic",
+      pt_r5_2: "$$$/turn GPU/API, non-reproducible",
+      pt_r5_3: "Training loop only, no playable world",
+      pt_r5_4: "$0/turn Pyodide WASM · bit-identical · Π_legal BYOK",
+
+      ab1_h: "1. Gate 3 Conservation Is Causally Mandatory Across Every Topology",
+      ab1_p: "Bypassing Gate 3 (E3c) fails catastrophically in a genre-specific signature across all 3 non-SLG worlds: 986 conservation violations in HydroPolis, 54 violations + 50.6% OTK in Fengshen 2.0, and 100.0% arbitrage explosion in PortLedger—vs. 0 violations for PlayEvolve across all 1,500 held-out seeds.",
+      ab2_h: "2. Safety Alone Breeds Boring Reskins — Bidirectional Feedback Unlocks 5.6× Fun",
+      ab2_p: "Patching Fengshen v1 with punitive caps alone left Fun at 0.169. Closing a formal SandboxFeedbackProposal (M1 Sky Seizure, M2 Bagua Fusion, M3 Boss Array Gates) raised 5-axis Fun 5.6× to 0.9452 and achieved #1 Dual Score (0.8110), while unsafe B0/B1/E3c zero out to 0.000.",
+      ab3_h: "3. Offline Quality-Diversity Suffers a Severe Proxy Goodhart Gap",
+      ab3_p: "In HydroPolis, offline B2b-TelemetryEvoQD overfits MC proxy metrics yet leaves 27.4% hoarder exploit open and degrades live LLM MPB (0.603 → 0.694), whereas adversarial self-play (PlayEvolve) crushes exploit to 0.2% (257→1, McNemar p=0.0).",
+      ab4_h: "4. Zero-Drift Visual Independence & Instant Public Verification",
+      ab4_p: "Stage 3 Visual Foundry decouples each game’s art bible from the portal (Dark Xuan-Ink, Song-Ming Hydraulic, Ming Sea Chart, 3D Song Ink) with exact 0.0000 simulation drift across 500 seeds—inspectable right now in any browser.",
+
+      cg_k: "Proof By Shipped Reality · Zero Vaporware",
+      cg_h: "Four orthogonal worlds. Live in your browser right now.",
+      cg_p:
+        "Don’t take a PDF table on faith: click any of the four worlds below to play both Baseline M0 and Evolved M* on identical locked seeds, inspect 111 audited corpus tables, and run live red-team exploit probes at $0/turn.",
+      wd1_k: "Domain 3 · Fengshen 2.0",
+      wd1_h: "AegisDeck: Fengshen 2.0",
+      wd1_s: "OTK 53.8%→30.8% (p=0.0) · Fun 5.6× (0.945) · Dual 0.811 #1 · 0 viol. (E3c: 54v)",
+      wd2_k: "Domain 2 · Zero-Combat Hydrology",
+      wd2_h: "HydroPolis: Anlan Basin",
+      wd2_s: "Exploit 51.4%→0.2% (p=0.0) · Col 36.2%→30.4% · +0 Btn · 0 viol. (E3c: 986v)",
+      wd3_k: "Domain 4 · Double-Entry Clearing",
+      wd3_h: "PortLedger: Citong",
+      wd3_s: "Col 40.8%→26.0% · Exp 56.4%→27.2% (E3c: 100%!) · Gate 4 Closed R3 · 0 viol.",
+      wd4_k: "Domain 1 · 3D Grand Strategy",
+      wd4_h: "Xiande 954 (3D SLG)",
+      wd4_s: "10M+ chars → 64 tables · 98.08% R10 self-suff. · T-702 33.6%→2.2% · R10 0.0% bankr.",
+      wd_play: "Play Live ↗",
+      wd_spec: "Spec",
+      cx1_h: "Cross-genre exploit collapse (N=500 held-out seeds / domain)",
+      cx1_s: "PlayEvolve slashes exploits across hydrology, deckbuilding, and maritime clearing with 0 violations—while removing Gate 3 (E3c) triggers 986v, 54v, or 100.0% exploit explosion.",
+      cx2_h: "Safety + 5-axis Fun dual objective (Fengshen v1 → v2, N=120)",
+      cx2_s: "Bidirectional SandboxFeedback lifts Fun 5.6× (0.169→0.945); hard safety guardrails zero out B0/B1/E3c so PlayEvolve ranks #1 Dual (0.811).",
+      tbl_cross_h: "Table 1 · 3-Genre Automated Causal Benchmark (N=1,500 Held-Out MC Seeds + 135 Live LLM Runs · glm-5.3-flash · 0 API Errors)",
+      tbl_xiande_h: "Table 2 · Flagship Pilot (Xiande 954 · 10-Round Semi-Automated Campaign & 500-Seed Conservation Audits)",
 
       sec_comic: "Two pillars, sketched in five frames",
       hint_scroll: "keep scrolling ↓",
@@ -54,8 +164,8 @@
           sub: "Even when win-rate shift looked flat (0.4%), our offline 500-seed Monte Carlo gate caught hidden arrears spikes (11.4% in R03; 33.6% in T-702) and forced a 25,000 treasury redline—driving production arrears down to 0.4% with zero violations."
         },
         {
-          cap: 'RuleForge: <span class="teal">compile once, play forever</span>',
-          sub: "Surviving laws compile into pure-stdlib Python running in-browser via 32.58 MB WebGL2 + Pyodide WASM at $0/turn—20 compact verbs carrying 9 interlocking institutions plus an optional legality-projected BYOK diplomatic shell."
+          cap: 'PlayEvolve: <span class="teal">compile once, play forever</span>',
+          sub: "Surviving laws compile into pure-stdlib Python running in-browser across 4 playable worlds via Pyodide WASM at $0/turn—zero backend servers, zero runtime hallucination, plus an optional legality-projected Π_legal BYOK shell."
         }
       ],
 
@@ -143,8 +253,8 @@
       cta_ledger: "Inspect Full Ledger",
       ag_kicker: "Multi-Genre Proof · Domain 2 · Fengshen 2.0 (Style B)",
       ag_h: "4. AegisDeck: Fengshen 2.0 — Corpus-Native Roguelike Deckbuilder",
-      ag_tag: "PG #23910 (100 Ch. · 624k Chars) → 16-Table Atlas · Held-Out N=500: OTK 53.8%→30.8% (p≈0) · Collapse 41.8%→39.8% · Fun 0.169→0.945 (5.6×) · +0 Buttons · 0 Violations (E3c: 54 Viol)",
-      ag_p: "Fengshen 1.0 was a reskinned deckbuilder, so RuleForge 2.0 de-skinned it: three structural mechanics distilled from the novel — Sky Treasure Clash & Seizure (“only Treasures fall, never Weapons”), the Bagua Fusion Furnace (8 canonical element recipes), and Ten-Formation fields with targetable Boss Array Gates — mutate the sandbox schema itself through a SandboxFeedbackProposal. Ours-Auto-4R then evolved zero-button laws under a Safety + Fun dual objective: held-out OTK exploits fell from 53.8% to 30.8% (McNemar p≈0), collapse from 41.8% to 39.8%, composite Fun rose 0.169→0.945 with 0 violations — while bypassing Gate 3 (E3c) tripped 54 I1–I6 violations.",
+      ag_tag: "PG #23910 (100 Ch. · 624k Chars) → 16-Table Atlas (113 A/B/C Rows) · Held-Out N=500: OTK 53.8%→30.8% (p=0.0) · Collapse 41.8%→39.8% · Fun 0.169→0.945 (5.6×) · Dual 0.811 #1 · +0 Buttons · 0 Violations (E3c: 54 Viol)",
+      ag_p: "Fengshen 1.0 was a reskinned deckbuilder, so PlayEvolve (v2) de-skinned it: three structural mechanics distilled from the novel — Sky Treasure Clash & Seizure (“only Treasures fall, never Weapons”), the Bagua Fusion Furnace (8 canonical element recipes), and Ten-Formation fields with targetable Boss Array Gates — mutate the sandbox schema itself through a SandboxFeedbackProposal. Ours-Auto-4R then evolved zero-button laws under a Safety + Fun dual objective: held-out OTK exploits fell from 53.8% to 30.8% (McNemar p=0.0; seed #61012 drops 11→7 cards/turn), collapse from 41.8% to 39.8%, composite Fun rose 0.169→0.945 (5.6×) with 0 violations — while bypassing Gate 3 (E3c) tripped 54 I1–I6 violations.",
       ag_n1_h: "Sky Treasure Clash & Seizure",
       ag_n1_p: "Enemies launch hovering Treasures (Pearl Umbrella, Dinghai Pearl, Hunyuan Jindou); Luobao Jinqian seizes them as one-shot super-cards — Weapons fizzle, by canon.",
       ag_n2_h: "Bagua Fusion Furnace",
@@ -207,11 +317,11 @@
       btn_collab: "Copy Collaboration Brief",
 
       closing_html:
-        'Repurpose the <span class="teal">Agent Harness</span> to model ten-million-character reality 1:1 — let multi-agent friction <span class="red">break</span> every blind spot offline, and <span class="teal">compile</span> only the laws that survive.',
+        'Stop prompting runtime game masters. Flip <span class="teal">Recursive Self-Improvement</span> from agents to worlds — let adversarial self-play <span class="red">break</span> every loophole offline, and <span class="teal">compile</span> playable worlds that run forever at $0/turn.',
       sec_cite: "Cite",
       btn_cite: "Copy citation",
       copied: "Copied ✓",
-      foot: "RuleForge Research Preview · Warm Archival Sketchbook Edition · Pure-Static for GitHub Pages & zcodesite",
+      foot: "PlayEvolve (formerly RuleForge) · World-Side Recursive Self-Improvement · Pure-Static GitHub Pages Release",
 
       roadmap_items: [
         { num: "01", color: "#0f766e", title: "RuleForge Sketchbook & Live 3D Sandbox", pill: "You are here", pillCls: "live", desc: "Harness 1:1 mapper, 64-table 954 CE atlas, 10-round telemetry & 32.58 MB zero-server WASM build.", href: "#top", current: true },
@@ -440,31 +550,141 @@
     },
 
     zh: {
-      doc_title: "RuleForge — 从 Agent Harness 到活的历史策略世界",
+      doc_title: "PlayEvolve — 世界侧递归自改进：从非结构化知识编译 $0/回合 可玩世界",
       pop_btn: "六步路线图",
-      pop_head: "RuleForge · 从学术到创业",
+      pop_head: "PlayEvolve · 从学术到市场",
       pop_sub: "六阶段演进蓝图",
       nav_play: "直玩 3D 网页版",
 
-      hero_kicker: "Agent Harness 分层定制 × 千万字史料 1:1 沙盘建模",
-      hero_l1: "把 Agent Harness 铸成",
-      hero_l2: "活的策略世界",
+      hero_kicker: "世界侧递归自改进（World-Side RSI）· 四大异构可玩世界 · $0/回合 零后端实机",
+      hero_l1: "别让大模型接管世界。",
+      hero_l2: "让它自进化世界法则。",
       hero_sub:
-        "把现代 Agent Harness 的每一层骨架（沙箱、AGENTS.md/CLAUDE.md、MCP 网关与离线 Verifier）1:1 映射到游戏研发：一边用 ZCode 研读千万字原典史料 1:1 建模确定性沙盘，一边让多智能体在编译期把博弈摩擦进化为经 500 局守恒铁闸验证的法度。",
-      hero_authors: "RuleForge 研究计划 · arXiv 公开技术手稿主页",
+        "PlayEvolve（原 RuleForge）将 2026 年最炙手可热的递归自改进（RSI）从「进化智能体」彻底翻转至「进化世界本身」：吞吐逾 1,150 万字非结构化典籍编译为确定性沙箱，以对抗多智能体自博弈递归演化守恒且好玩的底层机制，最终零服务器编译交付四款正交可玩游戏（$0/回合 无限并发）。",
+      hero_authors: "PlayEvolve 研究团队 · ACL / NeurIPS 技术专著与四世界公开实机矩阵",
       hero_affil:
-        "64 表公元 954 年历史世界图谱 · 10 轮真机自进化（30 局多 Agent · 2,813 万 Token） · 500 局守恒铁闸 · 32.58 MB 零服务器实机版",
-      b1: "千万字史料 → 64 表图谱",
-      b2: "Harness 8 层 1:1 映射",
-      b3: "500 局守恒铁闸",
-      b4: "$0/回合 WASM + BYOK",
+        "4 大正交品类（3D SLG · 卡牌 · 零战斗水利 · 复式海贸）· 1,500 保留种子 + 135 局实机（0 报错）· 5.6× 原生趣味跃升 · $0/回合 Pyodide WASM",
+      b1: "1,150 万字典籍 → 111 张表",
+      b2: "世界侧 RSI 规则编译器",
+      b3: "500 局 Gate 3 守恒铁闸",
+      b4: "$0/回合 WASM + Π_legal BYOK",
+      hi1_l: "零服务器 WASM 实机",
+      hi1_s: "对比运行时大模型逐回合烧钱",
+      hi2_l: "原生机制趣味跃升",
+      hi2_s: "0.169 → 0.945 · 双目标 #1 (0.811)",
+      hi3_l: "1,500 留出种子零违例",
+      hi3_s: "对比去 Gate 3 (E3c): 54–986 违例",
+      hi4_l: "4 款异构世界现已直玩",
+      hi4_s: "1,150 万字原典 → 111 张 SQLite 表",
+      res_shock: "资本市场与学术冲击",
+      res_proof: "四品类硬核实证",
+      res_ledger: "全量核验账本",
       res_map: "Harness 1:1 映射",
       res_sandbox: "千万字沙盘",
-      res_demo: "实机 3D 试玩",
+      res_demo: "启动 3D 显德 954",
       res_aegis: "试玩封神 2.0",
       res_hydro: "试玩安澜水城",
       res_port: "试玩刺桐海账",
       res_crowd: "参与众包评测",
+
+      sw_k: "一二级市场估值重塑 × 学术界范式震荡",
+      sw_h: "一套编译器，同时改写游戏经济学与 AI 范式",
+      sw_p:
+        "第一代 AI 游戏与视频世界模型把昂贵推理锁死在运行时循环里——玩家越活跃算力亏损越大，且局内漏洞与幻觉横生。PlayEvolve 将大模型智能严格前移至编译期，一边打穿 2,000 亿美元互动娱乐产业的毛利困局，一边把学术界 RSI 浪潮从智能体侧翻转至世界侧。",
+      sw_tab_both: "双重视角总览",
+      sw_tab_mkt: "全球一二级市场（$0/回合 单位经济学）",
+      sw_tab_acad: "国际 AI 学术界（世界侧 RSI 范式）",
+
+      mkt_badge: "一二级市场重估逻辑 · $0/回合 单位经济学拐点",
+      mkt_h: "彻底终结运行时大模型游戏的「负毛利魔咒」",
+      mkt_p:
+        "传统 3A 游戏动辄砸入 5,000 万至 3 亿美元、历时 3–5 年手工平衡；而第一代运行时 AI 游戏/世界模型每回合都在烧 GPU/API 变动成本——用户规模越大反而越亏钱。PlayEvolve 仅需极低的一次性编译算力（单品类 34 万–91 万 Flash Token），即产出 0.55–0.99 MB 确定性 WebAssembly 成品，边际推理成本彻底归零（$0/回合），让 AI 原生游戏重获近 100% 软件级高毛利。",
+      ec_dau: "日活跃玩家规模（DAU）",
+      ec_turns: "单玩家日均回合数",
+      ec_cost: "运行时大模型单回合成本*",
+      ec_r1: "第一代运行时 LLM / 世界模型",
+      ec_r1_s: "每回合变动 GPU / API 算力消耗",
+      ec_r2: "PlayEvolve 编译型 WASM 引擎",
+      ec_r2_s: "0.55–0.99 MB 纯静态客户端 · 一次编译终身运行",
+      ec_note: "*运行时成本为行业测算基准假设；PlayEvolve 实测浏览器 Pyodide WASM 运行时推理成本严格为 $0/回合（一次性编译仅耗 34.5 万–90.8 万 Flash Token/款）。",
+      mt1_k: "一级市场 · AI 原生工作室",
+      mt1_h: "把软件级高毛利还给 AI 游戏",
+      mt1_p: "彻底消除按回合计费的推理 COGS，移除一线机构对 AI 原生游戏最大的单位经济学顾虑——从 1 万到 1,000 万 DAU 零算力雪崩。",
+      mt2_k: "二级市场 · 头部大厂与 IP 资产盘活",
+      mt2_h: "沉睡百万字 IP 典籍 → 多品类可玩世界",
+      mt2_p: "把小说、史料与世界观设定集在数日内编译为多品类实机，并用 500 种子上线前守恒铁闸提前消灭经济崩盘与刷分外挂（51.4%→0.2%，53.8%→30.8%）。",
+      mt3_k: "产业外溢 · 政企政策与金融清算数字孪生",
+      mt3_h: "超越娱乐：可审计的多智能体仿真内核",
+      mt3_p: "完全同一套纯标准库内核已跑通零战斗流域水文（安澜水城）与复式记账海贸清算（刺桐海账），直接外溢至供应链、流域治理与金融风控沙箱。",
+
+      acad_badge: "国际 AI / NLP 学术界 · 翻转递归自改进（RSI）",
+      acad_h: "从 Agent-Side RSI 到 World-Side RSI：四条路线的正面对决",
+      acad_p:
+        "2026 年主流 RSI 研究（Dream-RSI、RSI-Env、EnvHarness）只在固定或玩具环境里迭代智能体策略；生成式世界模型（EvoWorld、EvolvingWorld）把大模型留在运行时而缺乏守恒与反作弊保证。PlayEvolve 开辟「世界侧 RSI」：让受认知帷幕约束的对抗智能体直接递归进化世界法则与沙箱 Schema 本身。",
+      pt_c0: "核心维度",
+      pt_c1: "传统手工引擎 / PCG",
+      pt_c2: "运行时 LLM / 视频世界模型",
+      pt_c3: "智能体侧 RSI（2026 主流）",
+      pt_c4: "PlayEvolve（世界侧 RSI · 本文）",
+      pt_r1_0: "究竟在进化什么？",
+      pt_r1_1: "上线即锁死，动作菜单静态不变",
+      pt_r1_2: "瞬态像素流 / 自由漂移文本",
+      pt_r1_3: "智能体策略、Prompt 或玩具题库",
+      pt_r1_4: "确定性世界法则（MechanicSpec v2）+ 沙箱原语 Schema（M1–M3）",
+      pt_r2_0: "知识吞吐规模",
+      pt_r2_1: "手工拍滑条，难消化千万字文献",
+      pt_r2_2: "受限于上下文，高幻觉漂移",
+      pt_r2_3: "合成代码库/题库，缺真实领域语料",
+      pt_r2_4: "4 部真实文献 1,150 万字+ → 111 张可溯源审计 SQLite 表",
+      pt_r3_0: "守恒与防作弊铁闸",
+      pt_r3_1: "硬编码，面对新组合漏洞脆弱",
+      pt_r3_2: "失效：局内写小作文作弊、账目崩坏",
+      pt_r3_3: "缺世界级守恒门控，易发奖励作弊",
+      pt_r3_4: "500 种子 Gate 3 铁闸：1,500 种子 0 违例（去铁闸 E3c 爆 54–986 违例）",
+      pt_r4_0: "反换皮与趣味优化",
+      pt_r4_1: "依赖 3–5 年昂贵人工打磨",
+      pt_r4_2: "新鲜感迅速退化为逻辑崩坏",
+      pt_r4_3: "不评估（仅看智能体跑分）",
+      pt_r4_4: "双向 SandboxFeedback + 5 维趣味评委（5.6× 趣味跃升）",
+      pt_r5_0: "运行成本与复现性",
+      pt_r5_1: "$0/回合，确定性复现",
+      pt_r5_2: "逐回合昂贵 GPU/API，无法逐位复现",
+      pt_r5_3: "仅训练闭环，无公开可玩成品",
+      pt_r5_4: "$0/回合 Pyodide WASM · 逐位可复现 · Π_legal 防作弊 BYOK",
+
+      ab1_h: "1. 跨品类因果铁证：撤掉 Gate 3 守恒铁闸必遭灾难性失控",
+      ab1_p: "在三个正交非 SLG 拓扑上，跳过 Gate 3（E3c）均以品类特有的方式彻底崩盘：安澜水城爆出 986 次守恒违例、封神 2.0 爆出 54 次违例且 OTK 居高不下（50.6%）、刺桐海账套利漏洞直接飙至 100.0%；而 PlayEvolve 1,500 留出种子全量 0 违例。",
+      ab2_h: "2. 只求安全只会炼出无聊换皮——双向沙箱回馈解锁 5.6× 趣味跃升",
+      ab2_p: "封神 v1 仅靠惩罚封顶虽安全但 5 维趣味仅 0.169。引入双向 SandboxFeedbackProposal（M1 空中夺宝 / M2 八卦合牌 / M3 大阵阵门）后，综合趣味暴涨 5.6× 至 0.9452 并斩获双目标第一（0.8110），而不安全的 B0/B1/E3c 双目标直接清零。",
+      ab3_h: "3. 离线质量多样性（QD）遭遇严重的代理指标 Goodhart 失效",
+      ab3_p: "在安澜水城中，纯离线 B2b-TelemetryEvoQD 过拟合 MC 代理指标，仍放任 27.4% 囤水套利并把真实大模型 MPB 恶化至 0.694（比基线还差）；而对抗自博弈（PlayEvolve）将套利彻底压至 0.2%（257→1，McNemar p=0.0）。",
+      ab4_h: "4. 0.0000 模拟漂移的视觉解耦与 100% 浏览器现场复验",
+      ab4_p: "Stage 3 Visual Foundry 让每款游戏拥有独立于官网的品类原生美术（暗墨鎏金、青绿水文、明代海图、宋画 3D），500 种子重跑漂移严格为 0.0000，任何审稿人与投资人打开网页即可现场检验。",
+
+      cg_k: "实机即证 · 拒绝 PPT 空气项目",
+      cg_h: "四大异构世界，此刻浏览器直玩",
+      cg_p:
+        "不必只信论文表格：点击下方任意一款实机游戏，均可锁定同一随机种子一键切换「基线 M0 vs 自进化 M*」、查阅 111 张考据图谱并现场点击红队漏洞探针（全程 $0/回合）。",
+      wd1_k: "品类 3 · 封神 2.0 肉鸽卡牌",
+      wd1_h: "封神·玄墨秘匣 2.0",
+      wd1_s: "OTK 53.8%→30.8% (p=0.0) · 趣味 5.6× (0.945) · 双目标 #1 (0.811) · 0 违例 (E3c: 54v)",
+      wd2_k: "品类 2 · 零战斗连续水利",
+      wd2_h: "安澜水城 · 治水舆图",
+      wd2_s: "囤水套利 51.4%→0.2% (p=0.0) · 崩盘 36.2%→30.4% · +0 钮 · 0 违例 (E3c: 986v)",
+      wd3_k: "品类 4 · 复式海贸清算",
+      wd3_h: "市舶司 · 刺桐海账",
+      wd3_s: "崩盘 40.8%→26.0% · 走私 56.4%→27.2% (E3c: 100%!) · R3 自动收口 · 0 违例",
+      wd4_k: "品类 1 · 3D 历史大战略",
+      wd4_h: "显德 954（3D SLG）",
+      wd4_s: "千万字史料 → 64 表 · R10 自足率 98.08% · T-702 33.6%→2.2% · R10 0.0% 破产",
+      wd_play: "立即直玩 ↗",
+      wd_spec: "详览",
+      cx1_h: "三品类留出种子漏洞压降对照（每域 N=500 留出种子）",
+      cx1_s: "PlayEvolve 在水利、卡牌、海贸三域全面压降漏洞且保持 0 违例；撤掉 Gate 3（E3c）则触发 986 违例、54 违例或 100.0% 漏洞爆炸。",
+      cx2_h: "安全 + 5 维趣味双目标跃升（封神 v1 → v2，N=120）",
+      cx2_s: "双向 SandboxFeedback 使趣味暴涨 5.6×（0.169→0.945）；硬安全护栏将越界/违例方法（B0/B1/E3c）双目标清零，PlayEvolve 夺得第一（0.811）。",
+      tbl_cross_h: "表 1 · 三品类全自动因果对照总表（1,500 留出 MC 种子 + 135 局真实大模型对局 · glm-5.3-flash · 0 报错）",
+      tbl_xiande_h: "表 2 · 旗舰先导（《显德 954》10 轮半自动演化与 500 种子守恒压测账本）",
 
       sec_comic: "五幕手绘，看懂双支柱核心思想",
       hint_scroll: "继续向下滚动 ↓",
@@ -486,8 +706,8 @@
           sub: "即便胜率偏移仅 0.4%，离线 500 局蒙特卡洛仍提前抓出了 R03（11.4%）与 T-702（33.6%）的隐蔽破产雷区，强制写入 25,000 国库留底红线，把正式引擎欠饷率压至 0.4%（0 账目违例）。"
         },
         {
-          cap: 'RuleForge：<span class="teal">编译一次，零成本畅玩永远</span>',
-          sub: "活过铁闸的新制编译进纯标准库 Python，打包为 32.58 MB 零服务器 WebGL2 + Pyodide 网页实机（$0/回合）——20 个克制动词承载 9 项咬合制度，可选经合法投影校验的个人 API 外交外壳。"
+          cap: 'PlayEvolve：<span class="teal">编译一次，零成本畅玩永远</span>',
+          sub: "活过铁闸的新制编译进纯标准库 Python，跨越四大品类打包为零服务器 Pyodide WASM 网页实机（$0/回合）——零后端算力烧钱、零局内幻觉，可选经合法投影 Π_legal 护航的个人 API 外壳。"
         }
       ],
 
@@ -575,8 +795,8 @@
       cta_ledger: "查看完整实测账本",
       ag_kicker: "跨品类泛化实证 · 第二款可玩游戏 · 封神 2.0（乙式暗金风）",
       ag_h: "4. 封神 2.0 · 阐截斗法 (AegisDeck) — 原典机制肉鸽卡牌（3 分钟快闪）",
-      ag_tag: "PG #23910 百回 624,177 字 → 16 表图谱 · 500 留出种子：OTK 53.8%→30.8% (p≈0) · 崩盘 41.8%→39.8% · 趣味 0.169→0.945（5.6×）· +0 按钮 · 0 违例（E3c：54 违例）",
-      ag_p: "封神 1.0 只是换皮的卡牌游戏，RuleForge 2.0 把它“去皮”：从原著提炼三个结构性机制——落宝夺宝（“只落法宝，不落兵器”）、八卦炉合祭炼宝（8 个典籍五行配方）、十绝阵场地与可指定的 Boss 大阵阵门——并通过 SandboxFeedbackProposal 反向改写沙盒本身。Ours-Auto-4R 随后在“安全 + 趣味”双目标下演化出零按钮法则：500 留出种子 OTK 漏洞 53.8%→30.8%（McNemar p≈0），崩盘 41.8%→39.8%，综合趣味 0.169→0.945，0 违例；而跳过 Gate 3 的消融 E3c 触发 54 次 I1–I6 违例。",
+      ag_tag: "PG #23910 百回 624,177 字 → 16 表图谱（113 条 A/B/C 考据）· 500 留出种子：OTK 53.8%→30.8% (p=0.0) · 崩盘 41.8%→39.8% · 趣味 0.169→0.945（5.6×）· 双目标 0.811 #1 · +0 按钮 · 0 违例（E3c：54 违例）",
+      ag_p: "封神 1.0 只是换皮的卡牌游戏，PlayEvolve（v2）把它彻底「去皮」：从原著提炼三个结构性机制——落宝夺宝（「只落法宝，不落兵器」）、八卦炉合祭炼宝（8 个典籍五行配方）、十绝阵场地与可指定的 Boss 大阵阵门——并通过 SandboxFeedbackProposal 反向改写沙箱本身。Ours-Auto-4R 随后在「安全 + 趣味」双目标下演化出零按钮法则：500 留出种子 OTK 漏洞 53.8%→30.8%（McNemar p=0.0；种子 #61012 由 11 张压至 7 张）、崩盘 41.8%→39.8%、综合趣味 0.169→0.945（5.6×）且 0 违例；而跳过 Gate 3 的消融 E3c 触发 54 次 I1–I6 违例。",
       ag_n1_h: "落宝夺宝 · 天际法宝争夺",
       ag_n1_p: "敌方祭起混元珍珠伞、定海珠、混元金斗悬于天际；落宝金钱可将其夺为一次性神牌——而兵器按原著必然落空。",
       ag_n2_h: "八卦炉 · 合祭炼宝",
@@ -639,11 +859,11 @@
       btn_collab: "复制合作 / 众包联络模板",
 
       closing_html:
-        '把 <span class="teal">Agent Harness</span> 改造成千万字史料 1:1 建模引擎——让多智能体在编译期<span class="red">撞碎</span>旧规则，只把活过守恒铁闸的<span class="teal">法度编译下来</span>。',
+        '告别烧钱且易作弊的运行时大模型裁判。把 <span class="teal">递归自改进（RSI）</span> 从智能体翻转至世界本身——让对抗自博弈在编译期<span class="red">撞碎</span>一切漏洞，把<span class="teal">零成本畅玩永远</span>的可玩世界编译出来。',
       sec_cite: "引用",
       btn_cite: "复制 BibTeX 引用",
       copied: "已复制 ✓",
-      foot: "RuleForge 公开研究预览 · 温润宣纸手绘极简版 · 纯静态适配 GitHub Pages 与 zcodesite",
+      foot: "PlayEvolve（原 RuleForge）· 世界侧递归自改进 · GitHub Pages 纯静态公开发布版",
 
       roadmap_items: [
         { num: "01", color: "#0f766e", title: "RuleForge 手绘官网与 3D 沙盘", pill: "当前所在", pillCls: "live", desc: "Harness 1:1 映射台、64 表 954 史料图谱、10 轮真机数据与 32.58 MB 零服务器实机版。", href: "#top", current: true },
@@ -880,18 +1100,12 @@
   let activeAtlasIdx = 0;
 
   /* ------------------------------------------------------------------------
-     1. Smart Live Demo Link Resolution
+     1. Relative Live Demo Link Resolution (works identically on GitHub Pages & staged local preview)
      ------------------------------------------------------------------------ */
   function resolveDemoHref() {
-    const h = window.location.hostname;
-    return h === "127.0.0.1" || h === "localhost" ? "http://127.0.0.1:8788/" : "./demo/";
+    return "./demo/";
   }
   function resolveAegisHref() {
-    const h = window.location.hostname;
-    const p = window.location.port;
-    if ((h === "127.0.0.1" || h === "localhost") && p !== "8792") {
-      return "http://127.0.0.1:8792/aegisdeck/";
-    }
     return "./aegisdeck/";
   }
   document.querySelectorAll("[data-demo-link]").forEach((a) => {
@@ -899,6 +1113,69 @@
   });
   document.querySelectorAll("[data-aegis-link]").forEach((a) => {
     a.setAttribute("href", resolveAegisHref());
+  });
+
+  /* ------------------------------------------------------------------------
+     1B. Dual-Shockwave Perspective Switcher & Interactive $0/Turn Unit-Economics Simulator
+     ------------------------------------------------------------------------ */
+  const shockMarketsEl = document.getElementById("shockMarkets");
+  const shockAcademiaEl = document.getElementById("shockAcademia");
+  document.querySelectorAll("[data-shock-view]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const view = btn.getAttribute("data-shock-view") || "both";
+      document.querySelectorAll("[data-shock-view]").forEach((b) => b.classList.toggle("active", b === btn));
+      if (shockMarketsEl) shockMarketsEl.classList.toggle("hidden", view === "academia");
+      if (shockAcademiaEl) shockAcademiaEl.classList.toggle("hidden", view === "markets");
+    });
+  });
+
+  const dauSlider = document.getElementById("dauSlider");
+  const turnsSlider = document.getElementById("turnsSlider");
+  const costSlider = document.getElementById("costSlider");
+  const dauValEl = document.getElementById("dauVal");
+  const turnsValEl = document.getElementById("turnsVal");
+  const costValEl = document.getElementById("costVal");
+  const econBurnAmt = document.getElementById("econBurnAmt");
+  const econOursAmt = document.getElementById("econOursAmt");
+  const econBarBurn = document.getElementById("econBarBurn");
+  const econSavingPill = document.getElementById("econSavingPill");
+
+  function fmtUSD(v) {
+    if (v >= 1e9) return "$" + (v / 1e9).toFixed(2) + "B";
+    if (v >= 1e6) return "$" + (v / 1e6).toFixed(2) + "M";
+    if (v >= 1e3) return "$" + (v / 1e3).toFixed(1) + "K";
+    return "$" + v.toFixed(0);
+  }
+
+  function updateEconCalc() {
+    if (!dauSlider || !turnsSlider || !costSlider) return;
+    const dau = Math.round(Math.pow(10, parseFloat(dauSlider.value)));
+    const turns = parseInt(turnsSlider.value, 10) || 30;
+    const costPerTurn = parseFloat(costSlider.value) || 0.02;
+    const monthlyBurn = dau * turns * 30 * costPerTurn;
+    const yearlySave = monthlyBurn * 12;
+
+    if (dauValEl) dauValEl.textContent = dau.toLocaleString("en-US");
+    if (turnsValEl) turnsValEl.textContent = String(turns);
+    if (costValEl) costValEl.textContent = "$" + costPerTurn.toFixed(3);
+    if (econBurnAmt) {
+      econBurnAmt.textContent = fmtUSD(monthlyBurn) + (lang === "zh" ? " / 月" : " / mo");
+    }
+    if (econOursAmt) {
+      econOursAmt.textContent = lang === "zh" ? "$0 / 月（推理）" : "$0 / mo (API)";
+    }
+    if (econBarBurn) {
+      const pct = Math.min(100, Math.max(18, (Math.log10(Math.max(1000, monthlyBurn)) - 3) * 16.5));
+      econBarBurn.style.width = pct.toFixed(1) + "%";
+    }
+    if (econSavingPill) {
+      econSavingPill.textContent =
+        (lang === "zh" ? "年省推理成本 " : "Saves ") + fmtUSD(yearlySave) + (lang === "zh" ? " / 年" : " / yr");
+    }
+  }
+
+  [dauSlider, turnsSlider, costSlider].forEach((el) => {
+    if (el) el.addEventListener("input", updateEconCalc);
   });
 
   /* ------------------------------------------------------------------------
@@ -1249,10 +1526,10 @@
 
   wireCopy("copyCollabBtn", () =>
     [
-      "[RuleForge Collaboration / Benchmark Interest]",
-      "Track: (1) Double-Blind Crowd Playtest (E8) / (2) Harness & MechanicSpec v2 Open-Source / (3) Foundation-Model Lab Benchmark",
-      "Model / Organization: <Your Name / Lab>",
-      "Notes: Interested in RuleForge 1:1 historical sandbox modeling & compile-time self-evolution."
+      "[PlayEvolve — Research / Studio / Venture Inquiry]",
+      "Track: (1) Academic Benchmark & ACL/NeurIPS Review / (2) Studio IP-to-World Pilot / (3) Primary & Secondary Market Briefing / (4) Double-Blind Crowd Playtest (E8)",
+      "Name / Organization: <Your Name / Lab / Fund / Studio>",
+      "Notes: Interested in PlayEvolve World-Side RSI & $0/turn Pyodide WASM world compilation."
     ].join("\n")
   );
 
@@ -1282,6 +1559,7 @@
     renderLayerList();
     renderAtlasTabs();
     renderStage(activeStage < 0 ? 0 : activeStage, true);
+    updateEconCalc();
   }
 
   if (langBtn) {
